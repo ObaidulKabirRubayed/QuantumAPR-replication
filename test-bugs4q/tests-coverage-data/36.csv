@@ -1,0 +1,17 @@
+file,statement,line,covered,excluded
+/src/bugs4q/36/buggy_36.py,4,4,1,0
+/src/bugs4q/36/buggy_36.py,5,5,1,0
+/src/bugs4q/36/buggy_36.py,8,8,1,0
+/src/bugs4q/36/buggy_36.py,10,10,1,0
+/src/bugs4q/36/buggy_36.py,11,11,1,0
+/src/bugs4q/36/buggy_36.py,12,12,1,0
+/src/bugs4q/36/buggy_36.py,14,14,1,0
+/src/bugs4q/36/buggy_36.py,15,15,1,0
+/src/bugs4q/36/buggy_36.py,24,24,1,0
+/src/bugs4q/36/buggy_36.py,16,16,0,0
+/src/bugs4q/36/buggy_36.py,18,18,0,0
+/src/bugs4q/36/buggy_36.py,19,19,0,0
+/src/bugs4q/36/buggy_36.py,20,20,0,0
+/src/bugs4q/36/buggy_36.py,21,21,0,0
+/src/bugs4q/36/buggy_36.py,22,22,0,0
+/src/bugs4q/36/buggy_36.py,25,25,0,0

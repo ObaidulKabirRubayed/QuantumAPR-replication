@@ -1,0 +1,328 @@
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02763 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if __name__ != '__main__':
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.03466 s] survived
+[*] Mutation score [0.40248 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 15374
+Job started at 2025-09-09 16:56:04
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 16:56:05
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02704 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if __name__ != '__main__':
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.05007 s] survived
+[*] Mutation score [0.59483 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 16251
+Job started at 2025-09-09 17:27:56
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:27:57
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02377 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if __name__ != '__main__':
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01908 s] survived
+[*] Mutation score [0.50971 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 18588
+Job started at 2025-09-09 17:31:22
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:23
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.03483 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if __name__ != '__main__':
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.04897 s] survived
+[*] Mutation score [0.31845 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 26110
+Job started at 2025-09-09 22:27:34
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:27:35
+DONE!

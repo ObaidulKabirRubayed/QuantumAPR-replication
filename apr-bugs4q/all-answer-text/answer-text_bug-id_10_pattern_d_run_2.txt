@@ -1,0 +1,14 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+# Use the Phase gate (p), the canonical replacement for the deprecated u1 gate.
+# This avoids decomposition into U3 and preserves the intended phase operation.
+qc.p(0.24, 0)
+
+print(qc.decompose())
+```
+fix_description: Replaced deprecated U1 usage with the Phase gate (p), which represents the same operation without decomposing to U3. This keeps the circuit in terms of phase/rotation gates and avoids the undesired U3 decomposition.
+---

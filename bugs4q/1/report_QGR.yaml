@@ -1,0 +1,248 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 22.727272727272727
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 !!python/module:buggy_1 ''
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.007124185562133789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.007374763488769531
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.007857799530029297
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.005023479461669922
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.0051920413970947266
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.006366729736328125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.0055310726165771484
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 8
+  status: survived
+  tests_run: 1
+  time: 0.007822513580322266
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.00537109375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 10
+  status: survived
+  tests_run: 1
+  time: 0.006292104721069336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.005339622497558594
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 12
+  status: survived
+  tests_run: 1
+  time: 0.007597208023071289
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 17, in test_b1\n    self.fail('TypeError not raised')\nAssertionError:\
+    \ TypeError not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 13
+  status: killed
+  tests_run: 1
+  time: 0.0064885616302490234
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 17, in test_b1\n    self.fail('TypeError not raised')\nAssertionError:\
+    \ TypeError not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 14
+  status: killed
+  tests_run: 1
+  time: 0.008249282836914062
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 17, in test_b1\n    self.fail('TypeError not raised')\nAssertionError:\
+    \ TypeError not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 15
+  status: killed
+  tests_run: 1
+  time: 0.006262779235839844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 16
+  status: survived
+  tests_run: 1
+  time: 0.0067784786224365234
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 17
+  status: survived
+  tests_run: 1
+  time: 0.004966259002685547
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 18
+  status: survived
+  tests_run: 1
+  time: 0.005574941635131836
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 19
+  status: survived
+  tests_run: 1
+  time: 0.005168914794921875
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 20
+  status: survived
+  tests_run: 1
+  time: 0.006171464920043945
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 17, in test_b1\n    self.fail('TypeError not raised')\nAssertionError:\
+    \ TypeError not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 21
+  status: killed
+  tests_run: 1
+  time: 0.006085395812988281
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 17, in test_b1\n    self.fail('TypeError not raised')\nAssertionError:\
+    \ TypeError not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 22
+  status: killed
+  tests_run: 1
+  time: 0.005866289138793945
+number_of_tests: 1
+targets:
+- buggy_1.py
+tests:
+- name: test_b1
+  target: null
+  time: 0.0015532970428466797
+time_stats:
+  create_mutant_module: 0.002440929412841797
+  create_target_ast: 0.00043773651123046875
+  mutate_module: 0.43050622940063477
+  run_tests_with_mutant: 0.14656901359558105
+total_time: 0.43292951583862305

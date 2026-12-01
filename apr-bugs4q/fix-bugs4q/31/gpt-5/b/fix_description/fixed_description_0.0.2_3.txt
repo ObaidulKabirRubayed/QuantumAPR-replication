@@ -1,0 +1,1 @@
+Qiskit prints bitstrings in big-endian classical register order (c2 c1 c0). The original measurement mapped qubits to identically indexed classical bits, yielding '011'. By reversing the classical indices in the measurement (measure [0,1,2] -> [2,1,0]), we align the displayed count with the expected '110'.

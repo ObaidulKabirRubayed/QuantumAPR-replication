@@ -1,0 +1,1 @@
+The QuantumCircuit method 'iden' was removed/renamed in newer Qiskit versions. Replace 'circuit.iden(0)' with 'circuit.id(0)' to apply the identity gate. Also narrowed the import to 'QuantumCircuit' for clarity.

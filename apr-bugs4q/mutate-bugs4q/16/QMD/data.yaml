@@ -1,0 +1,49 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/16/test_b16.py\"\
+    , line 27, in test_b16\n    self.assertNotEqual(str(sim_result_get_statevector),\
+    \ '[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j\
+    \ 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j\
+    \ 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j\
+    \ 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\\
+    n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j\
+    \ 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j\
+    \ 0.        +0.j 0.70710678+0.j]')\nAssertionError: '[0.70710678+0.j 0.      \
+    \  +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.    \
+    \    +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.  \
+    \      +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n\
+    \ 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j\
+    \ 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j\
+    \ 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j\
+    \ 0.70710678+0.j]' == '[0.70710678+0.j 0.        +0.j 0.        +0.j 0.      \
+    \  +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n 0. \
+    \       +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.\
+    \        +0.j 0.        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.\
+    \        +0.j 0.        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.\
+    \        +0.j\\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\\\
+    n 0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'\n"
+  killer: test_b16 (test_b16.Test)
+  module: python/module:buggy_16 ''
+  mutations:
+  - lineno: 14
+    operator: QMD
+  number: 1
+  status: killed
+  tests_run: 1
+  time: 0.01598811149597168
+number_of_tests: 1
+targets:
+- buggy_16.py
+tests:
+- name: test_b16
+  target: null
+  time: 0.4722929000854492
+time_stats:
+  create_mutant_module: 0.00012969970703125
+  create_target_ast: 0.003404378890991211
+  mutate_module: 0.04362058639526367
+  run_tests_with_mutant: 0.016331195831298828
+total_time: 0.5699548721313477

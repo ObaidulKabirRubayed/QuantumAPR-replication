@@ -1,0 +1,1 @@
+Qiskit prints bitstrings in little-endian order (c2 c1 c0). The original measurement mapped q0->c0, q1->c1, q2->c2, resulting in '011'. Reversed the qubit list in the measurement (q2,q1,q0 -> c0,c1,c2) so that the printed bitstring becomes '110' as expected.

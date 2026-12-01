@@ -1,0 +1,19 @@
+----- fixed_code -----
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+# Use the modern 'delay' instruction instead of the removed 'wait' gate.
+circuit.delay(1, qubit, unit='us')
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+
+----- fix_description -----
+Replaced the removed/unsupported wait gate with the modern delay instruction (circuit.delay), specifying a time unit. Also removed deprecated simulator extension imports. The delay operation is timing-only and has no effect on the statevector, so the circuit now executes without raising AttributeError or NotImplementedError.

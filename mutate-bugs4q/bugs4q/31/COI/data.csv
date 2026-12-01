@@ -1,0 +1,2 @@
+target,test,number_of_tests,time_to_run_tests_on_non_mutated_code,time_to_create_targets_ast,time_to_create_mutated_modules,time_to_run_tests_on_mutated_modules,time_to_generate_mutated_asts,time_to_mutate_module,total_time,mutation_id,line_number,operator,status,killer,exception_traceback,number_of_tests_executed,time_to_run_tests_on_mutated_module
+buggy_31.py,test_b31,1,0.5517947673797607,0.01916956901550293,0.0038285255432128906,10.02679967880249,0.07625102996826172,10.126048803329468,11.038518905639648,1,41,COI,timeout,,,,10.026605129241943

@@ -1,0 +1,29 @@
+----- fixed_code -----
+from qiskit import Aer, QuantumCircuit, assemble
+from qiskit.visualization import array_to_latex
+
+# Creating a quantum circuit with two qubits
+qc = QuantumCircuit(2)
+
+# Prepare |01> from the default |00> using only unitary operations (required by unitary_simulator)
+qc.x(1)  # |0> on qubit 0, |1> on qubit 1
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0, 1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# display(qc.draw())
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+Replaced non-unitary initialize/reset operations with a unitary preparation of |01> by applying X on qubit 1. The unitary_simulator accepts only unitary instructions; initialize (and reset) are non-unitary and caused the "Invalid qobj 'initialize' instruction" error. Also switched to explicit imports for clarity.

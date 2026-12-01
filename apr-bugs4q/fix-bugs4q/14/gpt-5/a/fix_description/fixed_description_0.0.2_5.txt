@@ -1,0 +1,2 @@
+- Replaced ~StateFn(obs) with StateFn(obs, is_measurement=True) to compute ⟨ψ|O|ψ⟩ correctly for non-Hermitian O (adjoint would yield O†).
+- Inserted PauliExpectation before CircuitSampler so the observable is decomposed into measurable Hermitian Pauli terms; this preserves complex coefficients and makes QASM sampling match the statevector eval (up to shot noise).

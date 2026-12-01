@@ -1,0 +1,1 @@
+Replaced invalid initialize calls with a unitary preparation. initialize expects a statevector (e.g., [1,0] or [0,1]) and is non-unitary, which the unitary simulator cannot handle. To set |0> on qubit 0 and |1> on qubit 1 while remaining compatible with the unitary simulator, removed initialize/reset and applied an X gate to qubit 1.

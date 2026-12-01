@@ -1,0 +1,4 @@
+- Replaced deprecated/removed execute() with AerSimulator.run() + transpile().
+- Set simulator to statevector method to support save_statevector instructions.
+- Gave each save_statevector a unique label and retrieved them via result.data(0) instead of get_statevector(), which only returns a single final statevector.
+- Collected the saved states into the statevectors list in the order they were saved.

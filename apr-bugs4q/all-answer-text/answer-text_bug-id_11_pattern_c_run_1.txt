@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+
+# Do not bind 'x' before inspecting parameters/global_phase,
+# so that 'x' remains symbolic and appears in the parameter view.
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The inplace parameter binding replaced the global_phase parameter 'x' with a numeric value, removing it from circuit.parameters and printing 0.001. By avoiding inplace binding before inspection, 'x' remains symbolic, so it appears in the ParameterView and circuit.global_phase prints as 'x', matching the expected behavior.
+---

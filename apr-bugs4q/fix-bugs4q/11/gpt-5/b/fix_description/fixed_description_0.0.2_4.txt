@@ -1,0 +1,1 @@
+The issue was caused by in-place parameter assignment, which replaced the symbolic global phase Parameter(x) with the numeric value 0.001. This removed Parameter(x) from the circuit's parameter view and changed circuit.global_phase to 0.001. The fix creates a bound copy (inplace=False) so the original circuit retains the symbolic global phase and parameters as expected.

@@ -1,0 +1,1 @@
+Replaced the nonexistent Result.get_data call with Result.get_counts to retrieve measurement counts directly. Aggregation now uses counts.get(..., 0) to avoid KeyErrors when a key is absent. Also guarded division by zero when computing p.

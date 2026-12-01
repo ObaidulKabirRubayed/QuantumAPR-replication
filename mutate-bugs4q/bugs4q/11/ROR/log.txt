@@ -1,0 +1,64 @@
+[*] Start mutation process:
+   - targets: buggy_11.py
+   - tests: test_b11.py
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+[*] 1 tests passed:
+   - test_b11 [0.01067 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_11: 
+--------------------------------------------------------------------------------
+   9:     print(circuit.parameters)
+  10:     print(circuit.global_phase)
+  11:     return circuit.global_phase
+  12: 
+- 13: if __name__ == '__main__':
++ 13: if __name__ != '__main__':
+  14:     main()
+--------------------------------------------------------------------------------
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+[0.02475 s] survived
+[*] Mutation score [0.33356 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 18630
+Job started at 2025-09-09 17:31:23
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:24
+DONE!
+[*] Start mutation process:
+   - targets: buggy_11.py
+   - tests: test_b11.py
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+[*] 1 tests passed:
+   - test_b11 [0.01840 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_11: 
+--------------------------------------------------------------------------------
+   9:     print(circuit.parameters)
+  10:     print(circuit.global_phase)
+  11:     return circuit.global_phase
+  12: 
+- 13: if __name__ == '__main__':
++ 13: if __name__ != '__main__':
+  14:     main()
+--------------------------------------------------------------------------------
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+[0.04219 s] survived
+[*] Mutation score [0.29211 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 26147
+Job started at 2025-09-09 22:27:35
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:27:36
+DONE!

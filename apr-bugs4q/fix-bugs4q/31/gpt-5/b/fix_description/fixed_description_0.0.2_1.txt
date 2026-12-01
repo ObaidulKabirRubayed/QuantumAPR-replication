@@ -1,0 +1,1 @@
+Qiskit returns bitstrings in classical register order (most significant bit on the left). Measuring q0->c0, q1->c1, q2->c2 yields '011' for state q2 q1 q0 = 0 1 1. To get the expected '110' key, the measurement mapping is reversed so that q0->c2, q1->c1, q2->c0: circuit.measure([0,1,2], [2,1,0]). This aligns the output bitstring with the user's expected ordering.

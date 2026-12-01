@@ -1,0 +1,1 @@
+Converted the expectation expression to a Pauli-basis measurement using PauliExpectation before sampling. This decomposes the non-Hermitian observable into Hermitian Pauli terms that can be measured on the QASM simulator, ensuring the sampled result matches the analytic eval outcome (up to shot noise).

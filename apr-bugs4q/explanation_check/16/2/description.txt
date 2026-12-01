@@ -1,0 +1,1 @@
+Removed the barrier and measurement operations before running the statevector simulator. Measurements collapse the quantum state to a computational basis state, causing the simulator to return |11111> or |00000> instead of the intended GHZ superposition. By simulating the circuit without measurements, the correct GHZ statevector is obtained.

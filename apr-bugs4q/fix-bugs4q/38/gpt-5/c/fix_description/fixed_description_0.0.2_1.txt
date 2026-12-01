@@ -1,0 +1,3 @@
+- The error was caused by multiple save_statevector instructions using the default label "statevector", which creates duplicate keys in the result payload.
+- Assigned unique labels to each save_statevector call and retrieved them via result.data(0), assembling the list of saved statevectors.
+- Avoided get_statevector(), which is intended for a single statevector and not applicable when multiple saves are present.

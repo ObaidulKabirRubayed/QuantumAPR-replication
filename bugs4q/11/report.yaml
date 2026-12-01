@@ -1,0 +1,38 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 !!python/module:buggy_11 ''
+  mutations:
+  - lineno: 13
+    operator: COI
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.012481689453125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 13
+    operator: ROR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.01246500015258789
+number_of_tests: 1
+targets:
+- buggy_11.py
+tests:
+- name: test_b11
+  target: null
+  time: 0.004254579544067383
+time_stats:
+  create_mutant_module: 0.007961273193359375
+  create_target_ast: 0.0004703998565673828
+  mutate_module: 0.9009666442871094
+  run_tests_with_mutant: 0.025466442108154297
+total_time: 0.9061100482940674

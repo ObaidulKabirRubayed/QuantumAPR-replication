@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import XGate
+
+qc = QuantumCircuit(3)
+
+# Create a controlled-X (CX) with an open control (ctrl_state=0) and a label.
+cx_gate = XGate().control(1, label='Label', ctrl_state=0)
+qc.append(cx_gate, [0, 1])
+
+# Create a double-controlled X (CCX/Toffoli) with custom ctrl_state and label.
+ccx_gate = XGate().control(2, label='Label', ctrl_state=1)
+qc.append(ccx_gate, [0, 1, 2])
+
+----- fix_description -----
+The QuantumCircuit.ccx method in some versions does not accept label or ctrl_state, causing a TypeError. Replaced direct ccx/cx calls with appending explicitly constructed controlled-X gates using XGate().control(...), which natively supports label and ctrl_state. This preserves intended behavior while avoiding unsupported parameters on QuantumCircuit methods.

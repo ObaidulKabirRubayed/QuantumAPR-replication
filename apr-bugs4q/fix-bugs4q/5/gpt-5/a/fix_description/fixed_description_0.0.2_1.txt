@@ -1,0 +1,1 @@
+from_qasm_str is a classmethod that returns a new QuantumCircuit; calling it on an empty instance does not populate that instance. Changed the code to use QuantumCircuit.from_qasm_str(qasm) and assign the result to qc, ensuring the circuit is built from the provided QASM and printed correctly.

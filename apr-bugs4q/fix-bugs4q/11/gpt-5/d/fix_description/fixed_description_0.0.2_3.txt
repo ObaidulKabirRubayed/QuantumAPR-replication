@@ -1,0 +1,1 @@
+assign_parameters with inplace=True replaced the Parameter x in the original circuit, removing it from circuit.parameters and setting the global phase to a numeric value. Switched to inplace=False so the binding happens on a copy, preserving Parameter(x) in the original circuit and keeping circuit.global_phase as x.

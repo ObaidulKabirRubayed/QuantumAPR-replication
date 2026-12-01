@@ -1,0 +1,1 @@
+The builder was constructing a ShiftPhase instruction object without adding it to the schedule, resulting in an empty instruction list. Replaced the class constructor call (ShiftPhase) with the builder API call (shift_phase), which appends the parameterized frame change to the schedule as intended.

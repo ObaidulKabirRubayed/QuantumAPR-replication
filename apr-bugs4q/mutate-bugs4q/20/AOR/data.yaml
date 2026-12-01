@@ -1,0 +1,38 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_20 ''
+  mutations:
+  - lineno: 13
+    operator: AOR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.009970426559448242
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 14
+    operator: AOR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.009756803512573242
+number_of_tests: 1
+targets:
+- buggy_20.py
+tests:
+- name: test_b20
+  target: null
+  time: 0.18540549278259277
+time_stats:
+  create_mutant_module: 0.0002510547637939453
+  create_target_ast: 0.003622293472290039
+  mutate_module: 0.07516050338745117
+  run_tests_with_mutant: 0.020234346389770508
+total_time: 0.3209683895111084

@@ -1,0 +1,1 @@
+Replaced the non-existent Result.get_data call with Result.get_counts to access measurement outcomes. Also stored counts in a variable and used dict.get to avoid KeyError when a specific bitstring is absent. This resolves the AttributeError and keeps histogram plotting consistent.

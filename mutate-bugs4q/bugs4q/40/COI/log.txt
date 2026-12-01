@@ -1,0 +1,40 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+Simulation failed and returned the following error message:
+ERROR: Failed to load qobj: Invalid qobj "initialize" instruction ("params" is incorrect length).
+Simulation failed and returned the following error message:
+ERROR: Failed to load qobj: Invalid qobj "initialize" instruction ("params" is incorrect length).
+[*] Start mutation process:
+   - targets: buggy_40.py
+   - tests: test_b40.py
+[*] 1 tests passed:
+   - test_b40 [0.33811 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_40: 
+--------------------------------------------------------------------------------
+  30:     qobj = assemble(qc)
+  31:     unitary = usim.run(qobj).result().get_unitary()
+  32:     array_to_latex(unitary, pretext='\\text{Circuit = }\n')
+  33: 
+- 34: if __name__ == '__main__':
++ 34: if not (__name__ == '__main__'):
+  35:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.65367 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 22367
+Job started at 2025-09-09 22:26:13
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:15
+DONE!

@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import XGate
+
+qc = QuantumCircuit(3)
+
+# Use controlled X gates directly to support label and ctrl_state on all versions
+cx_gate = XGate().control(num_ctrl_qubits=1, label='Label', ctrl_state=0)
+qc.append(cx_gate, [0, 1])
+
+ccx_gate = XGate().control(num_ctrl_qubits=2, label='Label', ctrl_state=1)
+qc.append(ccx_gate, [0, 1, 2])
+
+----- fix_description -----
+Replaced unsupported QuantumCircuit.ccx(label=..., ctrl_state=...) call with explicit controlled XGate constructions. By creating controlled versions of XGate and appending them to the circuit, we can pass both label and ctrl_state reliably, even for gates whose QuantumCircuit methods don’t accept these parameters.

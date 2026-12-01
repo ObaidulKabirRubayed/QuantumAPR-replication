@@ -1,0 +1,1 @@
+The parameter was being bound in place, replacing the global_phase Parameter with a numeric value and removing it from circuit.parameters. Switched to inplace=False so the original circuit remains parameterized (showing Parameter(x) and x), while a separate bound copy is created if needed.

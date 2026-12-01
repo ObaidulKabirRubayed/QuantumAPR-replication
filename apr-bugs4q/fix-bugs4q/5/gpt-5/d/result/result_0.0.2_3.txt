@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+
+----- fix_description -----
+from_qasm_str is a classmethod that returns a new QuantumCircuit and does not modify an existing instance. The code now assigns the returned circuit to qc (using the classmethod directly), ensuring qc.qasm() prints the expected QASM string.

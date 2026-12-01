@@ -1,0 +1,1 @@
+Replaced deprecated u1 with the equivalent native rotation gate rz to avoid its decomposition into u3. This aligns with modern Qiskit, where phase/rotation gates (p/rz) are preferred and do not decompose into u3 when calling decompose().

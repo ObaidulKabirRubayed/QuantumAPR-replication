@@ -1,0 +1,1921 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_20.py
+   - tests: test_b20.py
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c13ae40>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff7f49b1c0>
+[*] 1 tests passed:
+   - test_b20 [0.37304 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.03226 s] survived
+   - [#   2] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01058 s] survived
+   - [#   3] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c051440>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0e3600>
+[0.01016 s] survived
+   - [#   4] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee37680>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee4dd80>
+[0.02048 s] survived
+   - [#   5] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01235 s] survived
+   - [#   6] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01287 s] survived
+   - [#   7] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01129 s] survived
+   - [#   8] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00816 s] survived
+   - [#   9] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00958 s] survived
+   - [#  10] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0f7580>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0515c0>
+[0.01004 s] survived
+   - [#  11] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01019 s] survived
+   - [#  12] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00942 s] survived
+   - [#  13] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00801 s] survived
+   - [#  14] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee36900>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee28fc0>
+[0.00988 s] survived
+   - [#  15] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c063440>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0411c0>
+[0.01107 s] survived
+   - [#  16] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01505 s] survived
+   - [#  17] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01155 s] survived
+   - [#  18] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00701 s] survived
+   - [#  19] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ededc40>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee18780>
+[0.00780 s] survived
+   - [#  20] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00955 s] survived
+   - [#  21] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00699 s] survived
+   - [#  22] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00927 s] survived
+   - [#  23] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c056e00>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0f8e40>
+[0.00850 s] survived
+   - [#  24] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01054 s] survived
+   - [#  25] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01386 s] survived
+   - [#  26] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.02466 s] survived
+   - [#  27] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00926 s] survived
+   - [#  28] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01017 s] survived
+   - [#  29] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00710 s] survived
+   - [#  30] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00764 s] survived
+   - [#  31] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01047 s] survived
+   - [#  32] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed82100>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed918c0>
+[0.02213 s] survived
+   - [#  33] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01396 s] survived
+   - [#  34] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01131 s] survived
+   - [#  35] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00931 s] survived
+   - [#  36] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed4fec0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0fa680>
+[0.00927 s] survived
+   - [#  37] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01467 s] survived
+   - [#  38] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01114 s] survived
+   - [#  39] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed33a00>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed25ac0>
+[0.00863 s] survived
+   - [#  40] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed28280>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0618c0>
+[0.01698 s] survived
+   - [#  41] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01493 s] survived
+   - [#  42] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01756 s] survived
+   - [#  43] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.03814 s] survived
+   - [#  44] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01993 s] survived
+   - [#  45] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee3fcc0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee3fb80>
+[0.01834 s] survived
+   - [#  46] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01707 s] survived
+   - [#  47] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01044 s] survived
+   - [#  48] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01128 s] survived
+   - [#  49] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01885 s] survived
+   - [#  50] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00877 s] survived
+   - [#  51] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01031 s] survived
+   - [#  52] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecc06c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecb4080>
+[0.01035 s] survived
+   - [#  53] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01162 s] survived
+   - [#  54] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00776 s] survived
+   - [#  55] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01019 s] survived
+   - [#  56] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.04053 s] survived
+   - [#  57] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01228 s] survived
+   - [#  58] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01413 s] survived
+   - [#  59] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecd91c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecd9440>
+[0.01001 s] survived
+   - [#  60] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.05144 s] survived
+   - [#  61] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8edb2fc0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0f77c0>
+[0.00793 s] survived
+   - [#  62] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00758 s] survived
+   - [#  63] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01071 s] survived
+   - [#  64] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00735 s] survived
+   - [#  65] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01041 s] survived
+   - [#  66] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00718 s] survived
+   - [#  67] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec97e80>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec974c0>
+[0.01553 s] survived
+   - [#  68] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c178200>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0ad700>
+[0.00918 s] survived
+   - [#  69] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00817 s] survived
+   - [#  70] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ede0580>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c13d2c0>
+[0.00880 s] survived
+   - [#  71] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01039 s] survived
+   - [#  72] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00990 s] survived
+   - [#  73] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00975 s] survived
+   - [#  74] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00845 s] survived
+   - [#  75] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01092 s] survived
+   - [#  76] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01014 s] survived
+   - [#  77] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00717 s] survived
+   - [#  78] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee5e3c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0b2180>
+[0.00715 s] survived
+   - [#  79] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0b2e00>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecb7d40>
+[0.00597 s] survived
+   - [#  80] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00659 s] survived
+   - [#  81] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed80680>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed802c0>
+[0.00695 s] survived
+   - [#  82] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed80f40>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed61d40>
+[0.00777 s] survived
+   - [#  83] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00862 s] survived
+   - [#  84] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec917c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecb2c40>
+[0.00747 s] survived
+   - [#  85] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00638 s] survived
+   - [#  86] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c05c7c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee21f40>
+[0.00809 s] survived
+   - [#  87] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8edbe880>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed805c0>
+[0.00799 s] survived
+   - [#  88] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.02094 s] survived
+   - [#  89] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00976 s] survived
+   - [#  90] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00782 s] survived
+   - [#  91] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01268 s] survived
+   - [#  92] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0f71c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed6ef40>
+[0.00697 s] survived
+   - [#  93] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01101 s] survived
+   - [#  94] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01423 s] survived
+   - [#  95] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01578 s] survived
+   - [#  96] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01492 s] survived
+   - [#  97] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.02189 s] survived
+   - [#  98] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8edd6440>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8edd7a80>
+[0.03090 s] survived
+   - [#  99] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.02155 s] survived
+   - [# 100] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.06475 s] survived
+   - [# 101] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01351 s] survived
+   - [# 102] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8eddee80>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ee28d00>
+[0.01336 s] survived
+   - [# 103] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01449 s] survived
+   - [# 104] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01038 s] survived
+   - [# 105] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00577 s] survived
+   - [# 106] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecfa940>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0d7880>
+[0.00612 s] survived
+   - [# 107] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00616 s] survived
+   - [# 108] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed17480>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec83380>
+[0.00610 s] survived
+   - [# 109] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00835 s] survived
+   - [# 110] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c0724c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8edff300>
+[0.00620 s] survived
+   - [# 111] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00837 s] survived
+   - [# 112] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00729 s] survived
+   - [# 113] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01053 s] survived
+   - [# 114] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00660 s] survived
+   - [# 115] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed4fa40>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed2ea80>
+[0.00894 s] survived
+   - [# 116] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed4f600>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6c178d00>
+[0.02200 s] survived
+   - [# 117] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00988 s] survived
+   - [# 118] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.01328 s] survived
+   - [# 119] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecf4300>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ecfa4c0>
+[0.00754 s] survived
+   - [# 120] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00681 s] survived
+   - [# 121] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.tdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00570 s] survived
+   - [# 122] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.z(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00674 s] survived
+   - [# 123] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.x(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00631 s] survived
+   - [# 124] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.y(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8eca37c0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8eca3880>
+[0.00737 s] survived
+   - [# 125] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.id(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec71ec0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec74b40>
+[0.00582 s] survived
+   - [# 126] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.s(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ec79dc0>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8ed10600>
+[0.00655 s] survived
+   - [# 127] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sx(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00602 s] survived
+   - [# 128] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.t(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00601 s] survived
+   - [# 129] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.sdg(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00639 s] survived
+   - [# 130] QGR buggy_20: 
+--------------------------------------------------------------------------------
+   5:     my_backend = Aer.get_backend('qasm_simulator')
+   6:     qr = qk.QuantumRegister(2)
+   7:     cr = qk.ClassicalRegister(2)
+   8:     qc = qk.QuantumCircuit(qr, cr)
+-  9:     print(qc.h(qr[0]))
++  9:     print(qc.i(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+--------------------------------------------------------------------------------
+[0.00576 s] survived
+[*] Mutation score [5.90789 s]: 0.0%
+   - all: 130
+   - killed: 0 (0.0%)
+   - survived: 130 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 28413
+Job started at 2025-09-09 22:28:22
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:30
+DONE!

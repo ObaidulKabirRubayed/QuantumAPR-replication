@@ -1,0 +1,5 @@
+----- fixed_code -----
+
+
+----- fix_description -----
+The provided code snippet had two issues leading to the unexpected measurement result: (1) it used the legacy QasmSimulator with the statevector method, which historically had issues respecting measurement permutations, and (2) the measurement call permuted both the qubit and classical bit lists identically, which effectively resulted in an identity mapping, leaving the '1' in the least significant classical bit. To fix this, we should (a) use the modern AerSimulator backend (which correctly handles permutations), and (b) correctly map the qubits to the intended classical bits so that qubit 0 maps to classical bit 1. Below is the corrected code:

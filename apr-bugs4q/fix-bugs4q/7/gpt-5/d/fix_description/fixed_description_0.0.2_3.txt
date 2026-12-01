@@ -1,0 +1,5 @@
+Ensured qubit order is preserved when substituting a controlled gate with its base gate by:
+- Creating an explicit wire mapping (wires) between the temporary DAG and the node’s qargs.
+- Applying the base gate on the local wires that correspond to the node’s non-control wires via the inverse mapping.
+- Removing duplicate unctl_dag initializations.
+This prevents wire shuffling during DAG substitution and yields the expected placement of the GHZ gate with the control line left idle.

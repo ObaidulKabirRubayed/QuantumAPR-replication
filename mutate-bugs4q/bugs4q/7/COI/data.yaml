@@ -1,0 +1,41 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 50.0
+mutations:
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/7/test_b7.py\"\
+    , line 40, in test_b7\n    ret1, ret2, ret3 = main()\n  File \"buggy_7\", line\
+    \ 38, in main\nUnboundLocalError: local variable 'unctl_dag' referenced before\
+    \ assignment\n"
+  killer: test_b7 (test_b7.Test)
+  module: &id001 python/module:buggy_7 ''
+  mutations:
+  - lineno: 21
+    operator: COI
+  number: 1
+  status: killed
+  tests_run: 1
+  time: 0.01547694206237793
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 40
+    operator: COI
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.018308639526367188
+number_of_tests: 1
+targets:
+- buggy_7.py
+tests:
+- name: test_b7
+  target: null
+  time: 0.03147244453430176
+time_stats:
+  create_mutant_module: 0.008520126342773438
+  create_target_ast: 0.002991199493408203
+  mutate_module: 0.1233968734741211
+  run_tests_with_mutant: 0.03461790084838867
+total_time: 0.17973732948303223

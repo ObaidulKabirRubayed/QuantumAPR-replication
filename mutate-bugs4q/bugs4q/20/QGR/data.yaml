@@ -1,0 +1,1318 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_20 ''
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.03226280212402344
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.010580301284790039
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.010156631469726562
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.020482540130615234
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.012348413467407227
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.012870550155639648
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.011294126510620117
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 8
+  status: survived
+  tests_run: 1
+  time: 0.008161783218383789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.00957632064819336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 10
+  status: survived
+  tests_run: 1
+  time: 0.010041236877441406
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.010192394256591797
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 12
+  status: survived
+  tests_run: 1
+  time: 0.009416580200195312
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 13
+  status: survived
+  tests_run: 1
+  time: 0.008011579513549805
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 14
+  status: survived
+  tests_run: 1
+  time: 0.009881019592285156
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 15
+  status: survived
+  tests_run: 1
+  time: 0.011072158813476562
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 16
+  status: survived
+  tests_run: 1
+  time: 0.01505279541015625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 17
+  status: survived
+  tests_run: 1
+  time: 0.011546611785888672
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 18
+  status: survived
+  tests_run: 1
+  time: 0.007011890411376953
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 19
+  status: survived
+  tests_run: 1
+  time: 0.007802248001098633
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 20
+  status: survived
+  tests_run: 1
+  time: 0.009552001953125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 21
+  status: survived
+  tests_run: 1
+  time: 0.006994009017944336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 22
+  status: survived
+  tests_run: 1
+  time: 0.009271621704101562
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 23
+  status: survived
+  tests_run: 1
+  time: 0.008496761322021484
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 24
+  status: survived
+  tests_run: 1
+  time: 0.010540962219238281
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 25
+  status: survived
+  tests_run: 1
+  time: 0.01386404037475586
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 26
+  status: survived
+  tests_run: 1
+  time: 0.02465510368347168
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 27
+  status: survived
+  tests_run: 1
+  time: 0.0092620849609375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 28
+  status: survived
+  tests_run: 1
+  time: 0.01016545295715332
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 29
+  status: survived
+  tests_run: 1
+  time: 0.00709986686706543
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 30
+  status: survived
+  tests_run: 1
+  time: 0.007640838623046875
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 31
+  status: survived
+  tests_run: 1
+  time: 0.010466575622558594
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 32
+  status: survived
+  tests_run: 1
+  time: 0.022129058837890625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 33
+  status: survived
+  tests_run: 1
+  time: 0.013964414596557617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 34
+  status: survived
+  tests_run: 1
+  time: 0.011305093765258789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 35
+  status: survived
+  tests_run: 1
+  time: 0.009305477142333984
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 36
+  status: survived
+  tests_run: 1
+  time: 0.009266376495361328
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 37
+  status: survived
+  tests_run: 1
+  time: 0.01466512680053711
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 38
+  status: survived
+  tests_run: 1
+  time: 0.011136293411254883
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 39
+  status: survived
+  tests_run: 1
+  time: 0.008629322052001953
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 40
+  status: survived
+  tests_run: 1
+  time: 0.016979455947875977
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 41
+  status: survived
+  tests_run: 1
+  time: 0.014933347702026367
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 42
+  status: survived
+  tests_run: 1
+  time: 0.017555952072143555
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 43
+  status: survived
+  tests_run: 1
+  time: 0.03813576698303223
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 44
+  status: survived
+  tests_run: 1
+  time: 0.019925594329833984
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 45
+  status: survived
+  tests_run: 1
+  time: 0.018343210220336914
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 46
+  status: survived
+  tests_run: 1
+  time: 0.017067909240722656
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 47
+  status: survived
+  tests_run: 1
+  time: 0.010439872741699219
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 48
+  status: survived
+  tests_run: 1
+  time: 0.011278867721557617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 49
+  status: survived
+  tests_run: 1
+  time: 0.01884937286376953
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 50
+  status: survived
+  tests_run: 1
+  time: 0.008773326873779297
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 51
+  status: survived
+  tests_run: 1
+  time: 0.01031351089477539
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 52
+  status: survived
+  tests_run: 1
+  time: 0.010352849960327148
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 53
+  status: survived
+  tests_run: 1
+  time: 0.011620283126831055
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 54
+  status: survived
+  tests_run: 1
+  time: 0.00775909423828125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 55
+  status: survived
+  tests_run: 1
+  time: 0.010193824768066406
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 56
+  status: survived
+  tests_run: 1
+  time: 0.040526390075683594
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 57
+  status: survived
+  tests_run: 1
+  time: 0.012284517288208008
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 58
+  status: survived
+  tests_run: 1
+  time: 0.014126777648925781
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 59
+  status: survived
+  tests_run: 1
+  time: 0.010009288787841797
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 60
+  status: survived
+  tests_run: 1
+  time: 0.05144453048706055
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 61
+  status: survived
+  tests_run: 1
+  time: 0.00792694091796875
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 62
+  status: survived
+  tests_run: 1
+  time: 0.007582426071166992
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 63
+  status: survived
+  tests_run: 1
+  time: 0.010709762573242188
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 64
+  status: survived
+  tests_run: 1
+  time: 0.007346153259277344
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 65
+  status: survived
+  tests_run: 1
+  time: 0.010409116744995117
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 66
+  status: survived
+  tests_run: 1
+  time: 0.007184267044067383
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 67
+  status: survived
+  tests_run: 1
+  time: 0.015533208847045898
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 68
+  status: survived
+  tests_run: 1
+  time: 0.009181976318359375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 69
+  status: survived
+  tests_run: 1
+  time: 0.00816798210144043
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 70
+  status: survived
+  tests_run: 1
+  time: 0.008801460266113281
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 71
+  status: survived
+  tests_run: 1
+  time: 0.010391712188720703
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 72
+  status: survived
+  tests_run: 1
+  time: 0.009899377822875977
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 73
+  status: survived
+  tests_run: 1
+  time: 0.009747743606567383
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 74
+  status: survived
+  tests_run: 1
+  time: 0.008449316024780273
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 75
+  status: survived
+  tests_run: 1
+  time: 0.010923385620117188
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 76
+  status: survived
+  tests_run: 1
+  time: 0.01013636589050293
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 77
+  status: survived
+  tests_run: 1
+  time: 0.007165670394897461
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 78
+  status: survived
+  tests_run: 1
+  time: 0.0071506500244140625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 79
+  status: survived
+  tests_run: 1
+  time: 0.005970478057861328
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 80
+  status: survived
+  tests_run: 1
+  time: 0.006585359573364258
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 81
+  status: survived
+  tests_run: 1
+  time: 0.006947755813598633
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 82
+  status: survived
+  tests_run: 1
+  time: 0.007767438888549805
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 83
+  status: survived
+  tests_run: 1
+  time: 0.008619308471679688
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 84
+  status: survived
+  tests_run: 1
+  time: 0.0074732303619384766
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 85
+  status: survived
+  tests_run: 1
+  time: 0.006376743316650391
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 86
+  status: survived
+  tests_run: 1
+  time: 0.008094549179077148
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 87
+  status: survived
+  tests_run: 1
+  time: 0.007988691329956055
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 88
+  status: survived
+  tests_run: 1
+  time: 0.020941734313964844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 89
+  status: survived
+  tests_run: 1
+  time: 0.009763956069946289
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 90
+  status: survived
+  tests_run: 1
+  time: 0.007816553115844727
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 91
+  status: survived
+  tests_run: 1
+  time: 0.012675046920776367
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 92
+  status: survived
+  tests_run: 1
+  time: 0.0069696903228759766
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 93
+  status: survived
+  tests_run: 1
+  time: 0.01100778579711914
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 94
+  status: survived
+  tests_run: 1
+  time: 0.014229774475097656
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 95
+  status: survived
+  tests_run: 1
+  time: 0.01578497886657715
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 96
+  status: survived
+  tests_run: 1
+  time: 0.01491546630859375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 97
+  status: survived
+  tests_run: 1
+  time: 0.021891117095947266
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 98
+  status: survived
+  tests_run: 1
+  time: 0.03090381622314453
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 99
+  status: survived
+  tests_run: 1
+  time: 0.021552085876464844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 100
+  status: survived
+  tests_run: 1
+  time: 0.06474924087524414
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 101
+  status: survived
+  tests_run: 1
+  time: 0.013505220413208008
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 102
+  status: survived
+  tests_run: 1
+  time: 0.013364553451538086
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 103
+  status: survived
+  tests_run: 1
+  time: 0.01448822021484375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 104
+  status: survived
+  tests_run: 1
+  time: 0.010375022888183594
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 105
+  status: survived
+  tests_run: 1
+  time: 0.005774259567260742
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 106
+  status: survived
+  tests_run: 1
+  time: 0.006124258041381836
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 107
+  status: survived
+  tests_run: 1
+  time: 0.0061571598052978516
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 108
+  status: survived
+  tests_run: 1
+  time: 0.006103515625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 109
+  status: survived
+  tests_run: 1
+  time: 0.008345842361450195
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 110
+  status: survived
+  tests_run: 1
+  time: 0.006201028823852539
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 111
+  status: survived
+  tests_run: 1
+  time: 0.008374452590942383
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 112
+  status: survived
+  tests_run: 1
+  time: 0.007288455963134766
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 113
+  status: survived
+  tests_run: 1
+  time: 0.010533332824707031
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 114
+  status: survived
+  tests_run: 1
+  time: 0.006597280502319336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 115
+  status: survived
+  tests_run: 1
+  time: 0.008939266204833984
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 116
+  status: survived
+  tests_run: 1
+  time: 0.02200031280517578
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 117
+  status: survived
+  tests_run: 1
+  time: 0.009882926940917969
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 118
+  status: survived
+  tests_run: 1
+  time: 0.013281822204589844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 119
+  status: survived
+  tests_run: 1
+  time: 0.007539033889770508
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 120
+  status: survived
+  tests_run: 1
+  time: 0.006806373596191406
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 121
+  status: survived
+  tests_run: 1
+  time: 0.005698680877685547
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 122
+  status: survived
+  tests_run: 1
+  time: 0.0067408084869384766
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 123
+  status: survived
+  tests_run: 1
+  time: 0.006314277648925781
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 124
+  status: survived
+  tests_run: 1
+  time: 0.007367134094238281
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 125
+  status: survived
+  tests_run: 1
+  time: 0.0058231353759765625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 126
+  status: survived
+  tests_run: 1
+  time: 0.006549835205078125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 127
+  status: survived
+  tests_run: 1
+  time: 0.006020069122314453
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 128
+  status: survived
+  tests_run: 1
+  time: 0.006012439727783203
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 129
+  status: survived
+  tests_run: 1
+  time: 0.00638580322265625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 130
+  status: survived
+  tests_run: 1
+  time: 0.00575709342956543
+number_of_tests: 1
+targets:
+- buggy_20.py
+tests:
+- name: test_b20
+  target: null
+  time: 0.37304258346557617
+time_stats:
+  create_mutant_module: 0.019974708557128906
+  create_target_ast: 0.003293275833129883
+  mutate_module: 5.5256195068359375
+  run_tests_with_mutant: 1.620185136795044
+total_time: 5.907892465591431

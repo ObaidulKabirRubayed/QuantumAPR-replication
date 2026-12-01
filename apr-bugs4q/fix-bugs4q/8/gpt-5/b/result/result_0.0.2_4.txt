@@ -1,0 +1,29 @@
+----- fixed_code -----
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+# Build the 3-qubit operator with qubit indexing matching the qargs order used later:
+# Operator qubit 0 -> qae[0] (control)
+# Operator qubit 1 -> reg_b[0] (target)
+# Operator qubit 2 -> reg_b[1] (target)
+circ = QuantumCircuit(3)
+circ.crz(pi/2, 0, 1)
+circ.crz(pi/4, 0, 2)
+U = Operator(circ)
+
+qae = QuantumRegister(2,'qae')
+reg_b = QuantumRegister(2,'b')
+qc = QuantumCircuit(qae,reg_b)
+
+# Map the operator's qubits [0,1,2] to [qae[0], reg_b[0], reg_b[1]]
+qc.append(U,[qae[0],reg_b[0],reg_b[1]])
+
+uni = Operator(qc)
+print(np.round(uni.data,1))
+qc.draw('mpl')
+
+----- fix_description -----
+The mismatch came from inconsistent qubit ordering between the constructed 3‑qubit Operator and the qubits it was appended to in the 4‑qubit circuit. The original Operator used qubit 2 as the control, but it was appended with qargs [qae[0], reg_b[0], reg_b[1]], which maps Operator qubits [0,1,2] to those circuit qubits in that order. This unintentionally set reg_b[1] as the control. We fixed it by defining the Operator with control on qubit 0 and targets on qubits 1 and 2, matching the qargs mapping, so it implements crz(pi/2, qae[0], reg_b[0]) and crz(pi/4, qae[0], reg_b[1]) as intended.

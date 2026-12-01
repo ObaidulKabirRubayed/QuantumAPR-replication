@@ -1,0 +1,1 @@
+Replaced the deprecated/nonexistent Result.get_data(...) access with Result.get_counts(...). Now the code retrieves the counts dictionary directly and safely accumulates specific bitstring counts using dict.get to avoid KeyError. This resolves the AttributeError and aligns with the current Qiskit API.

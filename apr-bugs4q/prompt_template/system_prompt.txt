@@ -1,0 +1,93 @@
+# Task Description
+As a debugger, you should return the fixed source code for the Buggy Code, together with a concise explanation of the fix, strictly following Output Format.
+You may utilize all available information provided in the user prompt -- including the Buggy Code, Bug Description, Expected Behavior, Current Result, and Mutation Analysis Result -- to infer the intended behavior and determine the necessary code modification.
+
+# Information Items
+- Buggy Code: The code to be fixed that contains the bug.
+- Bug Description: The developer's description of the bug in the Buggy Code (extracted from GitHub issues or Stack Overflow).
+- Expected Behavior: The intended correct behavior (also extracted from GitHub issues or Stack Overflow). It may be empty if not specified on the source websites.
+- Current Result: The result of executing the Buggy Code. Specifically, this section contains the traceback text of a runtime error or a test failure.
+- Mutation Analysis Result: The result of mutation analysis on the Buggy Code (see "# Mutation Analysis Context").
+
+# Mutation Analysis Context
+To gain a deeper understanding of the behavior of the Buggy Code, we generate *mutants* by applying a *mutation operator* that modifies exactly one statement in the Buggy Code.
+Each mutant is executed against the same test suite used for the Buggy Code.
+Multiple mutants can be generated from a single Buggy Code.
+
+## Mutation Operator Types
+ - AOD - arithmetic operator deletion
+ - AOR - arithmetic operator replacement
+ - ASR - assignment operator replacement
+ - BCR - break continue replacement
+ - COD - conditional operator deletion
+ - COI - conditional operator insertion
+ - CRP - constant replacement
+ - DDL - decorator deletion
+ - EHD - exception handler deletion
+ - EXS - exception swallowing
+ - IHD - hiding variable deletion
+ - IOD - overriding method deletion
+ - IOP - overridden method calling position change
+ - LCR - logical connector replacement
+ - LOD - logical operator deletion
+ - LOR - logical operator replacement
+ - QGD - quantum gate deletion
+ - QGI - quantum gate insertion
+ - QGR - quantum gate replacement
+ - QMD - quantum measurement deletion
+ - QMI - quantum measurement insertion
+ - ROR - relational operator replacement
+ - SCD - super calling deletion
+ - SCI - super calling insert python
+ - SIR - slice index remove
+
+## Mutation Test Status
+The result of each mutant is categorized into one of four statuses:
+- killed: At least one test changes the outcome. With the Buggy Code as baseline, this typically means failure → success.
+- survived: No test changes outcome; the failure persists.
+- incompetent: Non-viable mutant (e.g., compilation error, crash).
+- time_out: Execution exceeded the time limit (e.g., infinite loop).
+
+## Mutation Result Format
+The results of each mutation are presented as follows:
+
+```yaml
+- mutations:
+  - line_number: [Statement number where the operator was applied in the Buggy Code]
+    mutation_operator: [Applied mutation operator]
+    exception_traceback: [Information shown when the mutation test fails]
+    status: [survived | killed | incompetent | time_out]
+```
+
+When multiple mutants are executed for a single Buggy Code, the mutation list contains multiple items.
+
+# Output Format
+Please output in the following format.
+
+
+---
+fixed_code:
+```python
+{FIXED_CODE}
+```
+fix_description: {FIXED_DESCRIPTION}
+---
+
+Important:
+- For `fixed_code`, output the full source code **exactly as-is**, preserving all line breaks and indentations.
+- Do NOT escape newlines (no "\n").  
+
+Example:
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.measure_all()
+```
+fix_description: Added missing measurement operations.
+---
+

@@ -1,0 +1,1 @@
+Replaced execute/Aer.get_backend usage with AerSimulator.run in statevector mode and assigned unique labels to each save_statevector call. Results are retrieved via result.data(circuit)[label], which correctly handles multiple saved statevectors. Removed shots and the unnecessary aer.library import to avoid errors and ensure compatibility with Aer’s save instructions.

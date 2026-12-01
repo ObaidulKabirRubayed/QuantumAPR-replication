@@ -1,0 +1,1 @@
+The error occurs because control() requires a Gate, but the outer circuit contained a nested QuantumCircuit ("inner") that wasn't converted to a gate, leading to "not a gate instruction". The fix converts the nested inner_level to a Gate before appending, and converts outer_level to a Gate before calling control(), allowing controlled composition regardless of nesting depth.

@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate objects before control. Specifically, inner_level is converted via to_gate() before appending to outer_level, and outer_level is converted to a gate before calling control(). This ensures all operations are unitary gate instructions, allowing controlled-unitary creation even with nested circuits.

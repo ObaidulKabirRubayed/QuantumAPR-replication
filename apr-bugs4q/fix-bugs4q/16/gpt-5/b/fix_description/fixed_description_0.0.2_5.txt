@@ -1,0 +1,1 @@
+Removed the measurement operation before running the statevector simulator. Measuring collapses the GHZ superposition to a basis state, causing the statevector to show |11111> instead of (|00000> + |11111>)/sqrt(2). By omitting measurement, the simulator returns the correct GHZ statevector.

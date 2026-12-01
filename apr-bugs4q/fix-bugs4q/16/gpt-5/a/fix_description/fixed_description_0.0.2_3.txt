@@ -1,0 +1,1 @@
+Removed measurement operations and classical register before running the statevector simulator. Measurements collapse the quantum state, leading to an incorrect or unsupported result when querying the statevector. Now the simulator returns the expected GHZ state (|00000> + |11111>)/sqrt(2).

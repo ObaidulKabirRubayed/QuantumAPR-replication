@@ -1,0 +1,37 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_39.py
+   - tests: test_b39.py
+[*] Tests failed:
+   - fail in test_b39 (test_b39.TestAerSimulation) - 
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/39/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 28923
+Job started at 2025-09-09 22:28:32
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/39/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 7184
+Job started at 2025-11-03 19:47:16
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/39/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 9257
+Job started at 2025-11-03 20:39:31
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/39/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 11485
+Job started at 2025-11-03 21:04:10
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/39/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 13522
+Job started at 2025-11-03 21:14:38
+Running on: 483d8e6b6d14

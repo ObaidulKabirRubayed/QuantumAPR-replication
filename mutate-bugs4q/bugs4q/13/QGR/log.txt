@@ -1,0 +1,162 @@
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_13.py', '--unit-test', 'test_b13.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/13/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/13/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19218
+Job started at 2025-09-09 17:31:33
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_13.py
+   - tests: test_b13.py
+[*] 1 tests passed:
+   - test_b13 [0.00148 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.y(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01129 s] survived
+   - [#   2] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.z(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01313 s] survived
+   - [#   3] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.sx(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01190 s] survived
+   - [#   4] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.i(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01193 s] survived
+   - [#   5] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.id(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01341 s] survived
+   - [#   6] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.tdg(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.01117 s] survived
+   - [#   7] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.h(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.00567 s] survived
+   - [#   8] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.sdg(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.00608 s] survived
+   - [#   9] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.s(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.00647 s] survived
+   - [#  10] QGR buggy_13: 
+--------------------------------------------------------------------------------
+   4:     qc = QuantumCircuit(3)
+   5:     
+   6:     outer_level = QuantumCircuit(2, name='outer')
+   7:     inner_level = QuantumCircuit(2, name='inner')
+-  8:     inner_level.x(0)
++  8:     inner_level.t(0)
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+--------------------------------------------------------------------------------
+[0.00739 s] survived
+[*] Mutation score [0.97620 s]: 0.0%
+   - all: 10
+   - killed: 0 (0.0%)
+   - survived: 10 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 28211
+Job started at 2025-09-09 22:28:18
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:20
+DONE!

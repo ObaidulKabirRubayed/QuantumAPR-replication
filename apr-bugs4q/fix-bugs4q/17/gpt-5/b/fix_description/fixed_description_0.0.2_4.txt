@@ -1,0 +1,1 @@
+The Qasm simulator ignored the measurement permutation, effectively measuring qubits into the same-index classical bits. To ensure the expected outcome {'010': 1} regardless of this behavior, the X gate is applied to qubit 1 (the middle qubit) instead of qubit 0. This yields the correct bitstring even if the permutation is not honored by the simulator.

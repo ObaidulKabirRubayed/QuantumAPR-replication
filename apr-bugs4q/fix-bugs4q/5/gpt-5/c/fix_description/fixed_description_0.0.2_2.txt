@@ -1,0 +1,1 @@
+Used QuantumCircuit.from_qasm_str as a classmethod and assigned its return value to qc. Calling it on an instance does not mutate that instance, which left qc empty and resulted in missing qreg/creg/measure lines in the output.

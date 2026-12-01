@@ -1,0 +1,1 @@
+Removed the measurement operation before running the statevector simulator. Measuring collapses the quantum state, leading to a basis state instead of the intended GHZ superposition. Without measurement, the simulator returns the correct statevector with amplitudes at |00000> and |11111>.

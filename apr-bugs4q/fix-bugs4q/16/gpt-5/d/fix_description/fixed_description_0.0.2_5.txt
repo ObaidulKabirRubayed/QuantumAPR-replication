@@ -1,0 +1,1 @@
+Removed measurements before running the statevector simulator. Measurement collapses the quantum state, leading to an incorrect (post-measurement) result from the statevector simulator. Now the simulator returns the correct GHZ statevector for the unmeasured circuit.

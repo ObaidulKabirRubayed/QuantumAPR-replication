@@ -1,0 +1,19 @@
+----- fixed_code -----
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+# The 'wait' gate is not supported by Aer/Transpiler. Use a no-op barrier instead.
+circuit.barrier(qubit)
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+
+----- fix_description -----
+Removed the unsupported 'wait' gate (which causes a NotImplementedError during transpilation/simulation) and its import. Replaced it with a barrier (a no-op for simulators) to preserve intended sequencing without requiring decomposition. Also cleaned up imports to only use supported Qiskit modules.

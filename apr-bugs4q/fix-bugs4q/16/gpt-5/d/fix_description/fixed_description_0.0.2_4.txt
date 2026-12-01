@@ -1,0 +1,1 @@
+The incorrect statevector was caused by measuring the qubits before running the statevector simulator, which collapses the quantum state. Removed the classical register and the measurement so the statevector simulator returns the expected GHZ superposition (|00000> + |11111>)/sqrt(2).

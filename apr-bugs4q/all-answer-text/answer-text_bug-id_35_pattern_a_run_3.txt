@@ -1,0 +1,33 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import complete_meas_cal
+
+qreg = qk.QuantumRegister(7)
+
+# Map each virtual qubit to a UNIQUE physical qubit index
+layout = {
+    qreg[0]: 12,
+    qreg[1]: 11,
+    qreg[2]: 13,
+    qreg[3]: 17,
+    qreg[4]: 14,
+    qreg[5]: 15,  # fixed: was 12 (duplicate), now unique
+    qreg[6]: 6
+}
+
+# Choose a backend (use a real device backend for hardware runs)
+backend = qk.Aer.get_backend('qasm_simulator')
+
+########## error mitigation ##########
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal'
+)
+print(meas_calibs[0])
+
+# Transpile with the provided initial layout and backend
+meas_calibs = qk.transpile(meas_calibs, backend=backend, initial_layout=layout)
+```
+fix_description: The error arose from an invalid initial layout where two virtual qubits (qreg[0] and qreg[5]) were both mapped to the same physical qubit (12). This creates an invalid layout and leads the transpiler to fail (manifesting as a DAG error). Fixed by assigning unique physical qubits to every virtual qubit (changed qreg[5] → 15) and explicitly transpiling with a backend. Additionally, switched to explicit import and qk.transpile.
+---

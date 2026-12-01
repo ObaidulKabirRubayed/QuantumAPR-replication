@@ -1,0 +1,410 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 11.11111111111111
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_7 ''
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.014101743698120117
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.015534639358520508
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.025649309158325195
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.027608633041381836
+- exception_traceback: "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:\
+    \ 'NoneType' object has no attribute 'global_phase'\n\nThe above exception was\
+    \ the direct cause of the following exception:\n\nTraceback (most recent call\
+    \ last):\n  File \"/src/bugs4q/7/test_b7.py\", line 40, in test_b7\n    ret1,\
+    \ ret2, ret3 = main()\n  File \"buggy_7\", line 13, in main\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py\"\
+    , line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 59, in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,\
+    \ label=label, ctrl_state=ctrl_state)\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 268, in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File\
+    \ \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: \"Error\
+    \ decomposing node of instruction 'id': 'NoneType' object has no attribute 'global_phase'.\
+    \ Unable to define instruction 'id' in the given basis.\"\n"
+  killer: test_b7 (test_b7.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 5
+  status: killed
+  tests_run: 1
+  time: 0.026918411254882812
+- exception_traceback: "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:\
+    \ 'NoneType' object has no attribute 'global_phase'\n\nThe above exception was\
+    \ the direct cause of the following exception:\n\nTraceback (most recent call\
+    \ last):\n  File \"/src/bugs4q/7/test_b7.py\", line 40, in test_b7\n    ret1,\
+    \ ret2, ret3 = main()\n  File \"buggy_7\", line 13, in main\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py\"\
+    , line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 59, in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,\
+    \ label=label, ctrl_state=ctrl_state)\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 268, in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File\
+    \ \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: \"Error\
+    \ decomposing node of instruction 'id': 'NoneType' object has no attribute 'global_phase'.\
+    \ Unable to define instruction 'id' in the given basis.\"\n"
+  killer: test_b7 (test_b7.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 6
+  status: killed
+  tests_run: 1
+  time: 0.014879941940307617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.017292022705078125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 8
+  status: survived
+  tests_run: 1
+  time: 0.0180666446685791
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.032148122787475586
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 10
+  status: survived
+  tests_run: 1
+  time: 0.027022361755371094
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.014359235763549805
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 12
+  status: survived
+  tests_run: 1
+  time: 0.01648259162902832
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 13
+  status: survived
+  tests_run: 1
+  time: 0.10806941986083984
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 14
+  status: survived
+  tests_run: 1
+  time: 0.019648075103759766
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 15
+  status: timeout
+  tests_run: null
+  time: 10.028935194015503
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 16
+  status: survived
+  tests_run: 1
+  time: 0.017426013946533203
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 17
+  status: survived
+  tests_run: 1
+  time: 0.012531042098999023
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 18
+  status: survived
+  tests_run: 1
+  time: 0.018314838409423828
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 19
+  status: survived
+  tests_run: 1
+  time: 0.016871929168701172
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 20
+  status: survived
+  tests_run: 1
+  time: 0.011857748031616211
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 21
+  status: survived
+  tests_run: 1
+  time: 0.0188446044921875
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 22
+  status: survived
+  tests_run: 1
+  time: 0.017751455307006836
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 23
+  status: survived
+  tests_run: 1
+  time: 0.02488851547241211
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 24
+  status: survived
+  tests_run: 1
+  time: 0.0281527042388916
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 25
+  status: survived
+  tests_run: 1
+  time: 0.016446828842163086
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 26
+  status: survived
+  tests_run: 1
+  time: 0.02427506446838379
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 27
+  status: survived
+  tests_run: 1
+  time: 0.01963043212890625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 28
+  status: timeout
+  tests_run: null
+  time: 10.02107834815979
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 29
+  status: survived
+  tests_run: 1
+  time: 0.01978468894958496
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 30
+  status: survived
+  tests_run: 1
+  time: 0.010856866836547852
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 31
+  status: survived
+  tests_run: 1
+  time: 0.01056981086730957
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 32
+  status: survived
+  tests_run: 1
+  time: 0.014735221862792969
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 33
+  status: survived
+  tests_run: 1
+  time: 0.012569427490234375
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 34
+  status: survived
+  tests_run: 1
+  time: 0.013024330139160156
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 35
+  status: survived
+  tests_run: 1
+  time: 0.01416158676147461
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 36
+  status: survived
+  tests_run: 1
+  time: 0.014121294021606445
+number_of_tests: 1
+targets:
+- buggy_7.py
+tests:
+- name: test_b7
+  target: null
+  time: 0.05356717109680176
+time_stats:
+  create_mutant_module: 0.013081550598144531
+  create_target_ast: 0.003439188003540039
+  mutate_module: 23.875297784805298
+  run_tests_with_mutant: 20.795377254486084
+total_time: 23.992101907730103

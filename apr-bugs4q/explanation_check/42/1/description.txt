@@ -1,0 +1,1 @@
+Replaced the nonexistent Result.get_data usage with Result.get_counts to obtain measurement outcomes. Also used dict.get with default 0 to avoid KeyError when specific bitstrings are absent. This resolves the AttributeError and correctly accumulates counts.

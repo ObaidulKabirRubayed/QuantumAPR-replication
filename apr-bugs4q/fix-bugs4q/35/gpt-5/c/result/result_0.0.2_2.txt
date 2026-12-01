@@ -1,0 +1,25 @@
+----- fixed_code -----
+import qiskit as qk
+from qiskit.ignis.mitigation import complete_meas_cal
+
+qreg = qk.QuantumRegister(7)
+
+# Use a valid initial layout: each virtual qubit maps to a unique physical qubit.
+# Only map the qubits actually used in the calibration (0, 1, 2).
+layout = {
+    qreg[0]: 12,
+    qreg[1]: 11,
+    qreg[2]: 13
+}
+
+########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal')
+print(meas_calibs[0])
+
+# Transpile with the valid initial layout
+qk.compiler.transpile(meas_calibs, initial_layout=layout)
+
+----- fix_description -----
+The error was caused by an invalid initial_layout that mapped two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit (12), which leads to an inconsistent layout and causes the transpiler to fail with a "not a DAG" error. The fix ensures the layout maps only the qubits used in the calibration (0, 1, 2) to unique physical qubits, eliminating the conflict and allowing transpilation to proceed.

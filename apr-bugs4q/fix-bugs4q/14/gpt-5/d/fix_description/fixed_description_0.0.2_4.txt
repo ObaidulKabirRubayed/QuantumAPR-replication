@@ -1,0 +1,1 @@
+Applied PauliExpectation before CircuitSampler so that non-diagonal Pauli terms (e.g., Y) are properly rotated to measurement bases. This allows QASM sampling to correctly estimate the expectation value of the (non-Hermitian) observable by decomposing it into Hermitian parts, making the QASM result consistent with the analytic eval outcome.

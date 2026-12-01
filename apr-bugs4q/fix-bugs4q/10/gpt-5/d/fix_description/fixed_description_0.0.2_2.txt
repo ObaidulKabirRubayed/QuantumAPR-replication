@@ -1,0 +1,1 @@
+Replaced deprecated U1 usage with the Phase gate (p), which represents the same operation without decomposing to U3. This keeps the circuit in terms of phase/rotation gates and avoids the undesired U3 decomposition.

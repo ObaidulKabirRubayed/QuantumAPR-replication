@@ -1,0 +1,1 @@
+Removed initialize calls (non-unitary and invalid parameter usage) which are not supported by the unitary simulator. Since qubits start in |0>, set the second qubit to |1> using the unitary X gate (qc.x(1)), making the circuit compatible with the unitary simulator while achieving the desired initial state |01>.

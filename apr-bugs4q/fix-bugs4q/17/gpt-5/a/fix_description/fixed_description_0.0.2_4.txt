@@ -1,0 +1,1 @@
+Replaced legacy QasmSimulator + backend_options with AerSimulator(method="statevector") and proper transpile/run flow. AerSimulator correctly respects measurement permutations (mapping qubits to classical bits), producing the expected counts {'010': 1}. The previous setup ignored the permutation in certain configurations, yielding incorrect/unchanged results regardless of order.

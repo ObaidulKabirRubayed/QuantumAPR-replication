@@ -1,0 +1,1059 @@
+sys.path:
+    /src/bugs4q/36
+    /usr/local/lib/python39.zip
+    /usr/local/lib/python3.9
+    /usr/local/lib/python3.9/lib-dynload
+    /usr/local/lib/python3.9/site-packages
+    /usr/local/lib/python3.9/site-packages/MutPy-0.6.1-py3.9.egg
+    /usr/local/lib/python3.9/site-packages/astmonkey-0.3.6-py3.9.egg
+    /usr/local/lib/python3.9/site-packages/termcolor-2.5.0-py3.9.egg
+    /usr/local/lib/python3.9/site-packages/pydot-3.0.3-py3.9.egg
+Source matching against modules <ModuleMatcher source_pkgs ['buggy_36']>
+Omit matching: <GlobMatcher omit ['__init__.py', '/src/bugs4q/36/__init__.py']>
+Coverage code matching: <TreeMatcher coverage ['/usr/local/lib/python3.9/site-packages/coverage']>
+Third-party lib matching: <TreeMatcher third ['/root/.local/bin', '/root/.local/lib/python3.9/site-packages', '/usr/local/bin', '/usr/local/lib/python', '/usr/local/lib/python3.9/site-packages']>
+Imported source package 'buggy_36' as '/src/bugs4q/36/buggy_36.py'
+Source in third-party matching: <TreeMatcher source_in_third []>
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/_bootstrap.py': module '_bootstrap' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/_bootstrap_external.py': module '_bootstrap_external' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/codecs.py': module 'codecs' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/encodings/aliases.py': module 'aliases' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/encodings/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/encodings/utf_8.py': module 'utf_8' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/encodings/latin_1.py': module 'latin_1' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/abc.py': module 'abc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/io.py': module 'io' falls outside the --source spec
+Didn't trace already imported file '/usr/local/bin/coverage': module None falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/stat.py': module 'stat' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_collections_abc.py': module '_collections_abc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/genericpath.py': module 'genericpath' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/posixpath.py': module 'posixpath' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/posixpath.py': module 'posixpath' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/os.py': module 'os' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_sitebuiltins.py': module '_sitebuiltins' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_bootlocale.py': module '_bootlocale' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/types.py': module 'types' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/_bootstrap.py': module '_bootstrap' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/_bootstrap_external.py': module '_bootstrap_external' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/warnings.py': module 'warnings' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/machinery.py': module 'machinery' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_heapq.cpython-39-x86_64-linux-gnu.so': module '_heapq' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/heapq.py': module 'heapq' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/keyword.py': module 'keyword' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/operator.py': module 'operator' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/reprlib.py': module 'reprlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/collections/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/collections/abc.py': module 'abc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/functools.py': module 'functools' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/contextlib.py': module 'contextlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/enum.py': module 'enum' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sre_constants.py': module 'sre_constants' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sre_parse.py': module 'sre_parse' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sre_compile.py': module 'sre_compile' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/copyreg.py': module 'copyreg' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/re.py': module 're' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/typing.py': module 'typing' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/abc.py': module 'abc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/importlib/util.py': module 'util' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site.py': module 'site' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/__future__.py': module '__future__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/version.py': module 'version' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/signal.py': module 'signal' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_weakrefset.py': module '_weakrefset' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/threading.py': module 'threading' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/grp.cpython-39-x86_64-linux-gnu.so': module 'grp' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_posixsubprocess.cpython-39-x86_64-linux-gnu.so': module '_posixsubprocess' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/select.cpython-39-x86_64-linux-gnu.so': module 'select' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/math.cpython-39-x86_64-linux-gnu.so': module 'math' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/selectors.py': module 'selectors' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/subprocess.py': module 'subprocess' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/platform.py': module 'platform' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/env.py': module 'env' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_hashlib.cpython-39-x86_64-linux-gnu.so': module '_hashlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_blake2.cpython-39-x86_64-linux-gnu.so': module '_blake2' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/hashlib.py': module 'hashlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/ntpath.py': module 'ntpath' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/exceptions.py': module 'exceptions' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_datetime.cpython-39-x86_64-linux-gnu.so': module '_datetime' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/datetime.py': module 'datetime' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/ast.py': module 'ast' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_opcode.cpython-39-x86_64-linux-gnu.so': module '_opcode' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/opcode.py': module 'opcode' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/dis.py': module 'dis' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/token.py': module 'token' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/tokenize.py': module 'tokenize' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/linecache.py': module 'linecache' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/inspect.py': module 'inspect' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/fnmatch.py': module 'fnmatch' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/urllib/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/urllib/parse.py': module 'parse' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/pathlib.py': module 'pathlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/types.py': module 'types' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/misc.py': module 'misc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/files.py': module 'files' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/weakref.py': module 'weakref' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/copy.py': module 'copy' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/dataclasses.py': module 'dataclasses' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/plugin.py': module 'plugin' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/results.py': module 'results' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/report_core.py': module 'report_core' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/annotate.py': module 'annotate' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/configparser.py': module 'configparser' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/tomlconfig.py': module 'tomlconfig' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/config.py': module 'config' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/disposition.py': module 'disposition' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/pytracer.py': module 'pytracer' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/traceback.py': module 'traceback' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/pprint.py': module 'pprint' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/debug.py': module 'debug' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/sysmon.py': module 'sysmon' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/tracer.cpython-39-x86_64-linux-gnu.so': module 'tracer' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/core.py': module 'core' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/glob.py': module 'glob' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_bisect.cpython-39-x86_64-linux-gnu.so': module '_bisect' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/bisect.py': module 'bisect' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_random.cpython-39-x86_64-linux-gnu.so': module '_random' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_sha512.cpython-39-x86_64-linux-gnu.so': module '_sha512' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/random.py': module 'random' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_socket.cpython-39-x86_64-linux-gnu.so': module '_socket' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/array.cpython-39-x86_64-linux-gnu.so': module 'array' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/socket.py': module 'socket' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_sqlite3.cpython-39-x86_64-linux-gnu.so': module '_sqlite3' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sqlite3/dbapi2.py': module 'dbapi2' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sqlite3/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/string.py': module 'string' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/textwrap.py': module 'textwrap' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/zlib.cpython-39-x86_64-linux-gnu.so': module 'zlib' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_json.cpython-39-x86_64-linux-gnu.so': module '_json' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/json/scanner.py': module 'scanner' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/json/decoder.py': module 'decoder' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/json/encoder.py': module 'encoder' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/json/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/numbits.py': module 'numbits' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/sqlitedb.py': module 'sqlitedb' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/sqldata.py': module 'sqldata' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/data.py': module 'data' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/collector.py': module 'collector' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/context.py': module 'context' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/templite.py': module 'templite' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/html.py': module 'html' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/sysconfig.py': module 'sysconfig' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/bytecode.py': module 'bytecode' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/phystokens.py': module 'phystokens' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/parser.py': module 'parser' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/regions.py': module 'regions' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/python.py': module 'python' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/inorout.py': module 'inorout' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/jsonreport.py': module 'jsonreport' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_struct.cpython-39-x86_64-linux-gnu.so': module '_struct' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/struct.py': module 'struct' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/binascii.cpython-39-x86_64-linux-gnu.so': module 'binascii' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/base64.py': module 'base64' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/lcovreport.py': module 'lcovreport' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/multiprocessing/process.py': module 'process' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_compat_pickle.py': module '_compat_pickle' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/lib-dynload/_pickle.cpython-39-x86_64-linux-gnu.so': module '_pickle' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/pickle.py': module 'pickle' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/multiprocessing/reduction.py': module 'reduction' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/multiprocessing/context.py': module 'context' falls outside the --source spec
+Didn't trace already imported file '/usr/local/bin/coverage': module None falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/multiprocessing/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/multiproc.py': module 'multiproc' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/plugin_support.py': module 'plugin_support' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/report.py': module 'report' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/domreg.py': module 'domreg' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/minicompat.py': module 'minicompat' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/NodeFilter.py': module 'NodeFilter' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/xmlbuilder.py': module 'xmlbuilder' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/xml/dom/minidom.py': module 'minidom' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/xmlreport.py': module 'xmlreport' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/control.py': module 'control' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/__init__.py': module '__init__' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/gettext.py': module 'gettext' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/locale.py': module 'locale' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/optparse.py': module 'optparse' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/shlex.py': module 'shlex' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/execfile.py': module 'execfile' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/site-packages/coverage/cmdline.py': module 'cmdline' falls outside the --source spec
+Didn't trace already imported file '/usr/local/lib/python3.9/_sysconfigdata__linux_x86_64-linux-gnu.py': module '_sysconfigdata__linux_x86_64-linux-gnu' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/threading.py': module 'threading' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/execfile.py': module 'coverage.execfile' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/importlib/util.py': module 'importlib.util' falls outside the --source spec
+Not tracing '<frozen importlib._bootstrap>': original file name is not real
+Not tracing '<frozen importlib._bootstrap_external>': original file name is not real
+Not tracing '/usr/local/lib/python3.9/unittest/__init__.py': module 'unittest' falls outside the --source spec
+Not tracing '<frozen zipimport>': original file name is not real
+Not tracing '/usr/local/lib/python3.9/unittest/result.py': module 'unittest.result' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/util.py': module 'unittest.util' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/collections/__init__.py': module 'collections' falls outside the --source spec
+Not tracing '<string>': original file name is not real
+Not tracing '/usr/local/lib/python3.9/functools.py': module 'functools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/case.py': module 'unittest.case' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/difflib.py': module 'difflib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/re.py': module 're' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/sre_compile.py': module 'sre_compile' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/sre_parse.py': module 'sre_parse' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/enum.py': module 'enum' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/contextlib.py': module 'contextlib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/abc.py': module 'abc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/suite.py': module 'unittest.suite' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/loader.py': module 'unittest.loader' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/types.py': module 'types' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/main.py': module 'unittest.main' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/argparse.py': module 'argparse' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/runner.py': module 'unittest.runner' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/signals.py': module 'unittest.signals' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/weakref.py': module 'weakref' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/posixpath.py': module 'posixpath' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/files.py': module 'coverage.files' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/python.py': module 'coverage.python' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/genericpath.py': module 'genericpath' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/phystokens.py': module 'coverage.phystokens' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/tokenize.py': module 'tokenize' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/unittest/__main__.py': module 'unittest.__main__' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/gettext.py': module 'gettext' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/_collections_abc.py': module 'collections.abc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/os.py': module 'os' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/locale.py': module 'locale' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/shutil.py': module 'shutil' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/bz2.py': module 'bz2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/_compression.py': module '_compression' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/lzma.py': module 'lzma' falls outside the --source spec
+Not tracing '/src/bugs4q/36/test_b36.py': module 'test_b36' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/__init__.py': module 'qiskit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/pkgutil.py': module 'pkgutil' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/exceptions.py': module 'qiskit.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/typing.py': module 'typing' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/__init__.py': module 'qiskit.circuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py': module 'qiskit.circuit.quantumcircuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/__init__.py': module 'numpy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_globals.py': module 'numpy._globals' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_utils/__init__.py': module 'numpy._utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_utils/_convertions.py': module 'numpy._utils._convertions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/exceptions.py': module 'numpy.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/version.py': module 'numpy.version' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_distributor_init.py': module 'numpy._distributor_init' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/__config__.py': module 'numpy.__config__' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/__init__.py': module 'numpy.core' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/multiarray.py': module 'numpy.core.multiarray' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/overrides.py': module 'numpy.core.overrides' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_utils/_inspect.py': module 'numpy._utils._inspect' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_exceptions.py': module 'numpy.core._exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/dtypes.py': module 'numpy.dtypes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/umath.py': module 'numpy.core.umath' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/numerictypes.py': module 'numpy.core.numerictypes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/numbers.py': module 'numbers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_string_helpers.py': module 'numpy.core._string_helpers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_type_aliases.py': module 'numpy.core._type_aliases' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/compat/__init__.py': module 'numpy.compat' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/compat/py3k.py': module 'numpy.compat.py3k' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_dtype.py': module 'numpy.core._dtype' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/numeric.py': module 'numpy.core.numeric' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/shape_base.py': module 'numpy.core.shape_base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/fromnumeric.py': module 'numpy.core.fromnumeric' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_methods.py': module 'numpy.core._methods' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_ufunc_config.py': module 'numpy.core._ufunc_config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/contextvars.py': module 'contextvars' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/arrayprint.py': module 'numpy.core.arrayprint' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_asarray.py': module 'numpy.core._asarray' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/defchararray.py': module 'numpy.core.defchararray' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/records.py': module 'numpy.core.records' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/memmap.py': module 'numpy.core.memmap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/function_base.py': module 'numpy.core.function_base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_machar.py': module 'numpy.core._machar' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py': module 'numpy.core.getlimits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/einsumfunc.py': module 'numpy.core.einsumfunc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_add_newdocs.py': module 'numpy.core._add_newdocs' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_add_newdocs_scalars.py': module 'numpy.core._add_newdocs_scalars' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_dtype_ctypes.py': module 'numpy.core._dtype_ctypes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/core/_internal.py': module 'numpy.core._internal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/ctypes/__init__.py': module 'ctypes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/ctypes/_endian.py': module 'ctypes._endian' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/copyreg.py': module 'copyreg' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_pytesttester.py': module 'numpy._pytesttester' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/__init__.py': module 'numpy.lib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/mixins.py': module 'numpy.lib.mixins' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/scimath.py': module 'numpy.lib.scimath' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/type_check.py': module 'numpy.lib.type_check' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/ufunclike.py': module 'numpy.lib.ufunclike' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/index_tricks.py': module 'numpy.lib.index_tricks' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/matrixlib/__init__.py': module 'numpy.matrixlib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/matrixlib/defmatrix.py': module 'numpy.matrixlib.defmatrix' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/linalg/__init__.py': module 'numpy.linalg' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/linalg/linalg.py': module 'numpy.linalg.linalg' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/twodim_base.py': module 'numpy.lib.twodim_base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/stride_tricks.py': module 'numpy.lib.stride_tricks' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/__init__.py': module 'numpy._typing' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_nested_sequence.py': module 'numpy._typing._nested_sequence' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_nbit.py': module 'numpy._typing._nbit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_char_codes.py': module 'numpy._typing._char_codes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_scalars.py': module 'numpy._typing._scalars' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_shape.py': module 'numpy._typing._shape' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_dtype_like.py': module 'numpy._typing._dtype_like' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/_typing/_array_like.py': module 'numpy._typing._array_like' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/function_base.py': module 'numpy.lib.function_base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/histograms.py': module 'numpy.lib.histograms' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/nanfunctions.py': module 'numpy.lib.nanfunctions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/shape_base.py': module 'numpy.lib.shape_base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/polynomial.py': module 'numpy.lib.polynomial' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/warnings.py': module 'warnings' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/utils.py': module 'numpy.lib.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/arraysetops.py': module 'numpy.lib.arraysetops' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/npyio.py': module 'numpy.lib.npyio' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/format.py': module 'numpy.lib.format' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/_datasource.py': module 'numpy.lib._datasource' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/_iotools.py': module 'numpy.lib._iotools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/arrayterator.py': module 'numpy.lib.arrayterator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/arraypad.py': module 'numpy.lib.arraypad' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/lib/_version.py': module 'numpy.lib._version' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/fft/__init__.py': module 'numpy.fft' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/fft/_pocketfft.py': module 'numpy.fft._pocketfft' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/fft/helper.py': module 'numpy.fft.helper' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/__init__.py': module 'numpy.polynomial' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/polynomial.py': module 'numpy.polynomial.polynomial' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/polyutils.py': module 'numpy.polynomial.polyutils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/_polybase.py': module 'numpy.polynomial._polybase' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/chebyshev.py': module 'numpy.polynomial.chebyshev' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/legendre.py': module 'numpy.polynomial.legendre' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/hermite.py': module 'numpy.polynomial.hermite' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/hermite_e.py': module 'numpy.polynomial.hermite_e' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/polynomial/laguerre.py': module 'numpy.polynomial.laguerre' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/random/__init__.py': module 'numpy.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/random/_pickle.py': module 'numpy.random._pickle' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/secrets.py': module 'secrets' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/hmac.py': module 'hmac' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/random.py': module 'random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/ctypeslib.py': module 'numpy.ctypeslib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/ma/__init__.py': module 'numpy.ma' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/ma/core.py': module 'numpy.ma.core' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/textwrap.py': module 'textwrap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/inspect.py': module 'inspect' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/numpy/ma/extras.py': module 'numpy.ma.extras' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/__init__.py': module 'qiskit.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/quantum_instance.py': module 'qiskit.utils.quantum_instance' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/logging/__init__.py': module 'logging' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/_weakrefset.py': module '_weakrefset' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/__init__.py': module 'qiskit.qobj' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/common.py': module 'qiskit.qobj.common' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/pulse_qobj.py': module 'qiskit.qobj.pulse_qobj' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/qasm_qobj.py': module 'qiskit.qobj.qasm_qobj' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/parameterexpression.py': module 'qiskit.circuit.parameterexpression' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/exceptions.py': module 'qiskit.circuit.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/optionals.py': module 'qiskit.utils.optionals' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/lazy_tester.py': module 'qiskit.utils.lazy_tester' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/classtools.py': module 'qiskit.utils.classtools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/circuit_utils.py': module 'qiskit.utils.circuit_utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/backend_utils.py': module 'qiskit.utils.backend_utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/mitigation/__init__.py': module 'qiskit.utils.mitigation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/mitigation/circuits.py': module 'qiskit.utils.mitigation.circuits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/mitigation/fitters.py': module 'qiskit.utils.mitigation.fitters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/mitigation/_filters.py': module 'qiskit.utils.mitigation._filters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/__init__.py': module 'qiskit.tools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/parallel.py': module 'qiskit.tools.parallel' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/concurrent/__init__.py': module 'concurrent' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/concurrent/futures/__init__.py': module 'concurrent.futures' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/concurrent/futures/_base.py': module 'concurrent.futures._base' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/concurrent/futures/process.py': module 'concurrent.futures.process' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/queue.py': module 'queue' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/multiprocessing/connection.py': module 'multiprocessing.connection' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/tempfile.py': module 'tempfile' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/multiprocessing/util.py': module 'multiprocessing.util' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/multiprocessing/reduction.py': module 'multiprocessing.reduction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/multiprocessing/queues.py': module 'multiprocessing.queues' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/multiprocessing.py': module 'qiskit.utils.multiprocessing' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/psutil/__init__.py': module 'psutil' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/psutil/_common.py': module 'psutil._common' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/psutil/_compat.py': module 'psutil._compat' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/psutil/_pslinux.py': module 'psutil._pslinux' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/psutil/_psposix.py': module 'psutil._psposix' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/events/__init__.py': module 'qiskit.tools.events' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/events/progressbar.py': module 'qiskit.tools.events.progressbar' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/events/pubsub.py': module 'qiskit.tools.events.pubsub' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/user_config.py': module 'qiskit.user_config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/platform.py': module 'platform' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/glob.py': module 'glob' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/fnmatch.py': module 'fnmatch' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/monitor/__init__.py': module 'qiskit.tools.monitor' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/monitor/job_monitor.py': module 'qiskit.tools.monitor.job_monitor' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/tools/monitor/overview.py': module 'qiskit.tools.monitor.overview' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/deprecation.py': module 'qiskit.utils.deprecation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/units.py': module 'qiskit.utils.units' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/entangler_map.py': module 'qiskit.utils.entangler_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/name_unnamed_args.py': module 'qiskit.utils.name_unnamed_args' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/utils/algorithm_globals.py': module 'qiskit.utils.algorithm_globals' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py': module 'qiskit.circuit.instruction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumregister.py': module 'qiskit.circuit.quantumregister' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/register.py': module 'qiskit.circuit.register' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/bit.py': module 'qiskit.circuit.bit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalregister.py': module 'qiskit.circuit.classicalregister' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/parameter.py': module 'qiskit.circuit.parameter' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/uuid.py': module 'uuid' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/tools/__init__.py': module 'qiskit.circuit.tools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/tools/pi_check.py': module 'qiskit.circuit.tools.pi_check' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py': module 'qiskit.circuit.gate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/__init__.py': module 'qiskit.qasm' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/qasm.py': module 'qiskit.qasm.qasm' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/exceptions.py': module 'qiskit.qasm.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/qasmparser.py': module 'qiskit.qasm.qasmparser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/ply/__init__.py': module 'ply' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/ply/yacc.py': module 'ply.yacc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/__init__.py': module 'qiskit.qasm.node' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/barrier.py': module 'qiskit.qasm.node.barrier' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/node.py': module 'qiskit.qasm.node.node' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/binaryop.py': module 'qiskit.qasm.node.binaryop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/binaryoperator.py': module 'qiskit.qasm.node.binaryoperator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/nodeexception.py': module 'qiskit.qasm.node.nodeexception' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/cnot.py': module 'qiskit.qasm.node.cnot' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/creg.py': module 'qiskit.qasm.node.creg' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/customunitary.py': module 'qiskit.qasm.node.customunitary' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/expressionlist.py': module 'qiskit.qasm.node.expressionlist' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/external.py': module 'qiskit.qasm.node.external' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/gate.py': module 'qiskit.qasm.node.gate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/gatebody.py': module 'qiskit.qasm.node.gatebody' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/id.py': module 'qiskit.qasm.node.id' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/idlist.py': module 'qiskit.qasm.node.idlist' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/if_.py': module 'qiskit.qasm.node.if_' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/indexedid.py': module 'qiskit.qasm.node.indexedid' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/intnode.py': module 'qiskit.qasm.node.intnode' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/format.py': module 'qiskit.qasm.node.format' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/measure.py': module 'qiskit.qasm.node.measure' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/opaque.py': module 'qiskit.qasm.node.opaque' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/prefix.py': module 'qiskit.qasm.node.prefix' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/primarylist.py': module 'qiskit.qasm.node.primarylist' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/program.py': module 'qiskit.qasm.node.program' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/qreg.py': module 'qiskit.qasm.node.qreg' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/real.py': module 'qiskit.qasm.node.real' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/reset.py': module 'qiskit.qasm.node.reset' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/unaryoperator.py': module 'qiskit.qasm.node.unaryoperator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/node/universalunitary.py': module 'qiskit.qasm.node.universalunitary' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/qasmlexer.py': module 'qiskit.qasm.qasmlexer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/ply/lex.py': module 'ply.lex' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/__init__.py': module 'pygments' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/pygments/__init__.py': module 'qiskit.qasm.pygments' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qasm/pygments/lexer.py': module 'qiskit.qasm.pygments.lexer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/lexer.py': module 'pygments.lexer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/filter.py': module 'pygments.filter' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/filters/__init__.py': module 'pygments.filters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/token.py': module 'pygments.token' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/util.py': module 'pygments.util' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/plugin.py': module 'pygments.plugin' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/importlib/metadata.py': module 'importlib.metadata' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/csv.py': module 'csv' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/email/__init__.py': module 'email' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/zipfile.py': module 'zipfile' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/regexopt.py': module 'pygments.regexopt' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/style.py': module 'pygments.style' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/parametertable.py': module 'qiskit.circuit.parametertable' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/parametervector.py': module 'qiskit.circuit.parametervector' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/instructionset.py': module 'qiskit.circuit.instructionset' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuitdata.py': module 'qiskit.circuit.quantumcircuitdata' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/delay.py': module 'qiskit.circuit.delay' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/measure.py': module 'qiskit.circuit.measure' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/reset.py': module 'qiskit.circuit.reset' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/formatters/__init__.py': module 'pygments.formatters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/formatters/_mapping.py': module 'pygments.formatters._mapping' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/formatters/terminal256.py': module 'pygments.formatters.terminal256' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/formatter.py': module 'pygments.formatter' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/styles/__init__.py': module 'pygments.styles' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/styles/_mapping.py': module 'pygments.styles._mapping' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/pygments/console.py': module 'pygments.console' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlledgate.py': module 'qiskit.circuit.controlledgate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/_utils.py': module 'qiskit.circuit._utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/barrier.py': module 'qiskit.circuit.barrier' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/equivalence.py': module 'qiskit.circuit.equivalence' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/retworkx/__init__.py': module 'retworkx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/rustworkx/__init__.py': module 'rustworkx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/rustworkx/visit.py': module 'rustworkx.visit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/importlib/__init__.py': module 'importlib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/retworkx/namespace.py': module 'retworkx.namespace' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/__init__.py': module 'qiskit.circuit.classicalfunction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/classicalfunction.py': module 'qiskit.circuit.classicalfunction.classicalfunction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/__init__.py': module 'tweedledum' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/bool_function_compiler/__init__.py': module 'tweedledum.bool_function_compiler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/bool_function_compiler/bitvec.py': module 'tweedledum.bool_function_compiler.bitvec' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/bool_function_compiler/bool_function.py': module 'tweedledum.bool_function_compiler.bool_function' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/bool_function_compiler/function_parser.py': module 'tweedledum.bool_function_compiler.function_parser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/classical/__init__.py': module 'tweedledum.classical' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/ir/__init__.py': module 'tweedledum.ir' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/operators/__init__.py': module 'tweedledum.operators' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/synthesis/__init__.py': module 'tweedledum.synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/classical_element.py': module 'qiskit.circuit.classicalfunction.classical_element' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/classical_function_visitor.py': module 'qiskit.circuit.classicalfunction.classical_function_visitor' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/exceptions.py': module 'qiskit.circuit.classicalfunction.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/utils.py': module 'qiskit.circuit.classicalfunction.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/tweedledum/passes/__init__.py': module 'tweedledum.passes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/__init__.py': module 'qiskit.circuit.library' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/__init__.py': module 'qiskit.circuit.library.standard_gates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/h.py': module 'qiskit.circuit.library.standard_gates.h' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/t.py': module 'qiskit.circuit.library.standard_gates.t' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/s.py': module 'qiskit.circuit.library.standard_gates.s' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/i.py': module 'qiskit.circuit.library.standard_gates.i' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/p.py': module 'qiskit.circuit.library.standard_gates.p' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/r.py': module 'qiskit.circuit.library.standard_gates.r' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rx.py': module 'qiskit.circuit.library.standard_gates.rx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rxx.py': module 'qiskit.circuit.library.standard_gates.rxx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ry.py': module 'qiskit.circuit.library.standard_gates.ry' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ryy.py': module 'qiskit.circuit.library.standard_gates.ryy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rz.py': module 'qiskit.circuit.library.standard_gates.rz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rzz.py': module 'qiskit.circuit.library.standard_gates.rzz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rzx.py': module 'qiskit.circuit.library.standard_gates.rzx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/xx_minus_yy.py': module 'qiskit.circuit.library.standard_gates.xx_minus_yy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/sx.py': module 'qiskit.circuit.library.standard_gates.sx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/x.py': module 'qiskit.circuit.library.standard_gates.x' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u1.py': module 'qiskit.circuit.library.standard_gates.u1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u2.py': module 'qiskit.circuit.library.standard_gates.u2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/xx_plus_yy.py': module 'qiskit.circuit.library.standard_gates.xx_plus_yy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ecr.py': module 'qiskit.circuit.library.standard_gates.ecr' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/swap.py': module 'qiskit.circuit.library.standard_gates.swap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/iswap.py': module 'qiskit.circuit.library.standard_gates.iswap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/dcx.py': module 'qiskit.circuit.library.standard_gates.dcx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u.py': module 'qiskit.circuit.library.standard_gates.u' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u3.py': module 'qiskit.circuit.library.standard_gates.u3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/y.py': module 'qiskit.circuit.library.standard_gates.y' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/z.py': module 'qiskit.circuit.library.standard_gates.z' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/multi_control_rotation_gates.py': module 'qiskit.circuit.library.standard_gates.multi_control_rotation_gates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/__init__.py': module 'qiskit.circuit.library.templates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/__init__.py': module 'qiskit.circuit.library.templates.nct' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_2a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_2a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_2a_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_2a_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_2a_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_2a_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_4a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_4a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_4a_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_4a_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_4a_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_4a_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_4b_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_4b_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_4b_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_4b_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_5a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_5a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_5a_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_5a_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_5a_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_5a_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_5a_4.py': module 'qiskit.circuit.library.templates.nct.template_nct_5a_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_6a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6a_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_6a_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6a_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_6a_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6a_4.py': module 'qiskit.circuit.library.templates.nct.template_nct_6a_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6b_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_6b_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6b_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_6b_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_6c_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_6c_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_7a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_7a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_7b_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_7b_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_7c_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_7c_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_7d_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_7d_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_7e_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_7e_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9a_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_9a_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_4.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_5.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_5' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_6.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_6' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_7.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_7' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_8.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_8' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_9.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_9' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_10.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_10' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_11.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_11' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9c_12.py': module 'qiskit.circuit.library.templates.nct.template_nct_9c_12' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_1.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_2.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_3.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_4.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_5.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_5' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_6.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_6' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_7.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_7' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_8.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_8' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_9.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_9' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/nct/template_nct_9d_10.py': module 'qiskit.circuit.library.templates.nct.template_nct_9d_10' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/__init__.py': module 'qiskit.circuit.library.templates.rzx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_yz.py': module 'qiskit.circuit.library.templates.rzx.rzx_yz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_xz.py': module 'qiskit.circuit.library.templates.rzx.rzx_xz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_cy.py': module 'qiskit.circuit.library.templates.rzx.rzx_cy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_zz1.py': module 'qiskit.circuit.library.templates.rzx.rzx_zz1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_zz2.py': module 'qiskit.circuit.library.templates.rzx.rzx_zz2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/rzx/rzx_zz3.py': module 'qiskit.circuit.library.templates.rzx.rzx_zz3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/__init__.py': module 'qiskit.circuit.library.templates.clifford' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_2_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_2_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_2_2.py': module 'qiskit.circuit.library.templates.clifford.clifford_2_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_2_3.py': module 'qiskit.circuit.library.templates.clifford.clifford_2_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_2_4.py': module 'qiskit.circuit.library.templates.clifford.clifford_2_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_3_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_3_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_4_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_4_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_4_2.py': module 'qiskit.circuit.library.templates.clifford.clifford_4_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_4_3.py': module 'qiskit.circuit.library.templates.clifford.clifford_4_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_4_4.py': module 'qiskit.circuit.library.templates.clifford.clifford_4_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_5_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_5_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_6_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_6_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_6_2.py': module 'qiskit.circuit.library.templates.clifford.clifford_6_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_6_3.py': module 'qiskit.circuit.library.templates.clifford.clifford_6_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_6_4.py': module 'qiskit.circuit.library.templates.clifford.clifford_6_4' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_6_5.py': module 'qiskit.circuit.library.templates.clifford.clifford_6_5' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_8_1.py': module 'qiskit.circuit.library.templates.clifford.clifford_8_1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_8_2.py': module 'qiskit.circuit.library.templates.clifford.clifford_8_2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/templates/clifford/clifford_8_3.py': module 'qiskit.circuit.library.templates.clifford.clifford_8_3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/blueprintcircuit.py': module 'qiskit.circuit.library.blueprintcircuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/__init__.py': module 'qiskit.circuit.library.generalized_gates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/diagonal.py': module 'qiskit.circuit.library.generalized_gates.diagonal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/permutation.py': module 'qiskit.circuit.library.generalized_gates.permutation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/mcmt.py': module 'qiskit.circuit.library.generalized_gates.mcmt' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/gms.py': module 'qiskit.circuit.library.generalized_gates.gms' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/gr.py': module 'qiskit.circuit.library.generalized_gates.gr' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/pauli.py': module 'qiskit.circuit.library.generalized_gates.pauli' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/rv.py': module 'qiskit.circuit.library.generalized_gates.rv' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/generalized_gates/linear_function.py': module 'qiskit.circuit.library.generalized_gates.linear_function' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/pauli_evolution.py': module 'qiskit.circuit.library.pauli_evolution' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/__init__.py': module 'qiskit.synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/__init__.py': module 'qiskit.synthesis.evolution' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/evolution_synthesis.py': module 'qiskit.synthesis.evolution.evolution_synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/matrix_synthesis.py': module 'qiskit.synthesis.evolution.matrix_synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/product_formula.py': module 'qiskit.synthesis.evolution.product_formula' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/__init__.py': module 'qiskit.quantum_info' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/__init__.py': module 'qiskit.quantum_info.operators' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/operator.py': module 'qiskit.quantum_info.operators.operator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/predicates.py': module 'qiskit.quantum_info.operators.predicates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/linear_op.py': module 'qiskit.quantum_info.operators.linear_op' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/base_operator.py': module 'qiskit.quantum_info.operators.base_operator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/op_shape.py': module 'qiskit.quantum_info.operators.op_shape' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/__init__.py': module 'qiskit.quantum_info.operators.mixins' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/group.py': module 'qiskit.quantum_info.operators.mixins.group' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/adjoint.py': module 'qiskit.quantum_info.operators.mixins.adjoint' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/linear.py': module 'qiskit.quantum_info.operators.mixins.linear' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/multiply.py': module 'qiskit.quantum_info.operators.mixins.multiply' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/mixins/tolerances.py': module 'qiskit.quantum_info.operators.mixins.tolerances' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/scalar_op.py': module 'qiskit.quantum_info.operators.scalar_op' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/__init__.py': module 'qiskit.quantum_info.operators.channel' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/superop.py': module 'qiskit.quantum_info.operators.channel.superop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/quantum_channel.py': module 'qiskit.quantum_info.operators.channel.quantum_channel' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/transformations.py': module 'qiskit.quantum_info.operators.channel.transformations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/choi.py': module 'qiskit.quantum_info.operators.channel.choi' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/kraus.py': module 'qiskit.quantum_info.operators.channel.kraus' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/stinespring.py': module 'qiskit.quantum_info.operators.channel.stinespring' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/ptm.py': module 'qiskit.quantum_info.operators.channel.ptm' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/channel/chi.py': module 'qiskit.quantum_info.operators.channel.chi' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/measures.py': module 'qiskit.quantum_info.operators.measures' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/__init__.py': module 'qiskit.quantum_info.states' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/statevector.py': module 'qiskit.quantum_info.states.statevector' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/quantum_state.py': module 'qiskit.quantum_info.states.quantum_state' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/__init__.py': module 'qiskit.result' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/result.py': module 'qiskit.result.result' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/__init__.py': module 'qiskit.pulse' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/builder.py': module 'qiskit.pulse.builder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/channels.py': module 'qiskit.pulse.channels' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/exceptions.py': module 'qiskit.pulse.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/configuration.py': module 'qiskit.pulse.configuration' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/__init__.py': module 'qiskit.pulse.instructions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/acquire.py': module 'qiskit.pulse.instructions.acquire' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/instruction.py': module 'qiskit.pulse.instructions.instruction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/delay.py': module 'qiskit.pulse.instructions.delay' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/directives.py': module 'qiskit.pulse.instructions.directives' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/call.py': module 'qiskit.pulse.instructions.call' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/frequency.py': module 'qiskit.pulse.instructions.frequency' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/phase.py': module 'qiskit.pulse.instructions.phase' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/play.py': module 'qiskit.pulse.instructions.play' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/__init__.py': module 'qiskit.pulse.library' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/discrete.py': module 'qiskit.pulse.library.discrete' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/waveform.py': module 'qiskit.pulse.library.waveform' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/pulse.py': module 'qiskit.pulse.library.pulse' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/continuous.py': module 'qiskit.pulse.library.continuous' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/samplers/__init__.py': module 'qiskit.pulse.library.samplers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/samplers/decorators.py': module 'qiskit.pulse.library.samplers.decorators' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/pydoc.py': module 'pydoc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/sysconfig.py': module 'sysconfig' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/reprlib.py': module 'reprlib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/samplers/strategies.py': module 'qiskit.pulse.library.samplers.strategies' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/library/parametric_pulses.py': module 'qiskit.pulse.library.parametric_pulses' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instructions/snapshot.py': module 'qiskit.pulse.instructions.snapshot' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/macros.py': module 'qiskit.pulse.macros' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/utils.py': module 'qiskit.pulse.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/instruction_schedule_map.py': module 'qiskit.pulse.instruction_schedule_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/schedule.py': module 'qiskit.pulse.schedule' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/transforms/__init__.py': module 'qiskit.pulse.transforms' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/transforms/alignments.py': module 'qiskit.pulse.transforms.alignments' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/transforms/base_transforms.py': module 'qiskit.pulse.transforms.base_transforms' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/transforms/canonicalization.py': module 'qiskit.pulse.transforms.canonicalization' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/transforms/dag.py': module 'qiskit.pulse.transforms.dag' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/models.py': module 'qiskit.result.models' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/utils.py': module 'qiskit.qobj.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/postprocess.py': module 'qiskit.result.postprocess' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/counts.py': module 'qiskit.result.counts' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/exceptions.py': module 'qiskit.result.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/utils.py': module 'qiskit.result.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/distributions/__init__.py': module 'qiskit.result.distributions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/distributions/probability.py': module 'qiskit.result.distributions.probability' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/distributions/quasi.py': module 'qiskit.result.distributions.quasi' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/mitigation/__init__.py': module 'qiskit.result.mitigation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/mitigation/base_readout_mitigator.py': module 'qiskit.result.mitigation.base_readout_mitigator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/mitigation/correlated_readout_mitigator.py': module 'qiskit.result.mitigation.correlated_readout_mitigator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/mitigation/utils.py': module 'qiskit.result.mitigation.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/result/mitigation/local_readout_mitigator.py': module 'qiskit.result.mitigation.local_readout_mitigator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/__init__.py': module 'qiskit.quantum_info.operators.symplectic' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/pauli.py': module 'qiskit.quantum_info.operators.symplectic.pauli' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/base_pauli.py': module 'qiskit.quantum_info.operators.symplectic.base_pauli' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/pauli_table.py': module 'qiskit.quantum_info.operators.symplectic.pauli_table' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/custom_iterator.py': module 'qiskit.quantum_info.operators.custom_iterator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/pauli_list.py': module 'qiskit.quantum_info.operators.symplectic.pauli_list' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/stabilizer_table.py': module 'qiskit.quantum_info.operators.symplectic.stabilizer_table' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/pauli_utils.py': module 'qiskit.quantum_info.operators.symplectic.pauli_utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/clifford.py': module 'qiskit.quantum_info.operators.symplectic.clifford' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/__init__.py': module 'qiskit.quantum_info.synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/two_qubit_decompose.py': module 'qiskit.quantum_info.synthesis.two_qubit_decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/weyl.py': module 'qiskit.quantum_info.synthesis.weyl' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/one_qubit_decompose.py': module 'qiskit.quantum_info.synthesis.one_qubit_decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/quaternion.py': module 'qiskit.quantum_info.synthesis.quaternion' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/clifford_decompose.py': module 'qiskit.quantum_info.synthesis.clifford_decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/clifford_circuits.py': module 'qiskit.quantum_info.operators.symplectic.clifford_circuits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/__init__.py': module 'qiskit.quantum_info.synthesis.xx_decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/decomposer.py': module 'qiskit.quantum_info.synthesis.xx_decompose.decomposer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/circuits.py': module 'qiskit.quantum_info.synthesis.xx_decompose.circuits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/paths.py': module 'qiskit.quantum_info.synthesis.xx_decompose.paths' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/polytopes.py': module 'qiskit.quantum_info.synthesis.xx_decompose.polytopes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/utilities.py': module 'qiskit.quantum_info.synthesis.xx_decompose.utilities' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/dataclasses.py': module 'dataclasses' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/xx_decompose/weyl.py': module 'qiskit.quantum_info.synthesis.xx_decompose.weyl' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/sparse_pauli_op.py': module 'qiskit.quantum_info.operators.symplectic.sparse_pauli_op' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/stabilizerstate.py': module 'qiskit.quantum_info.states.stabilizerstate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/densitymatrix.py': module 'qiskit.quantum_info.states.densitymatrix' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/utils.py': module 'qiskit.quantum_info.states.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/measures.py': module 'qiskit.quantum_info.states.measures' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/pauli.py': module 'qiskit.quantum_info.operators.pauli' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/dihedral/__init__.py': module 'qiskit.quantum_info.operators.dihedral' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/dihedral/dihedral.py': module 'qiskit.quantum_info.operators.dihedral.dihedral' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/synthesis/cnotdihedral_decompose.py': module 'qiskit.quantum_info.synthesis.cnotdihedral_decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/dihedral/dihedral_circuits.py': module 'qiskit.quantum_info.operators.dihedral.dihedral_circuits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/dihedral/polynomial.py': module 'qiskit.quantum_info.operators.dihedral.polynomial' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/random.py': module 'qiskit.quantum_info.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/random.py': module 'qiskit.quantum_info.operators.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/dihedral/random.py': module 'qiskit.quantum_info.operators.dihedral.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/operators/symplectic/random.py': module 'qiskit.quantum_info.operators.symplectic.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/states/random.py': module 'qiskit.quantum_info.states.random' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/analysis/__init__.py': module 'qiskit.quantum_info.analysis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/analysis/average.py': module 'qiskit.quantum_info.analysis.average' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/analysis/make_observable.py': module 'qiskit.quantum_info.analysis.make_observable' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/quantum_info/analysis/distance.py': module 'qiskit.quantum_info.analysis.distance' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/lie_trotter.py': module 'qiskit.synthesis.evolution.lie_trotter' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/suzuki_trotter.py': module 'qiskit.synthesis.evolution.suzuki_trotter' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/synthesis/evolution/qdrift.py': module 'qiskit.synthesis.evolution.qdrift' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/boolean_logic/__init__.py': module 'qiskit.circuit.library.boolean_logic' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/boolean_logic/quantum_and.py': module 'qiskit.circuit.library.boolean_logic.quantum_and' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/boolean_logic/quantum_or.py': module 'qiskit.circuit.library.boolean_logic.quantum_or' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/boolean_logic/quantum_xor.py': module 'qiskit.circuit.library.boolean_logic.quantum_xor' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/boolean_logic/inner_product.py': module 'qiskit.circuit.library.boolean_logic.inner_product' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/basis_change/__init__.py': module 'qiskit.circuit.library.basis_change' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/basis_change/qft.py': module 'qiskit.circuit.library.basis_change.qft' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/__init__.py': module 'qiskit.circuit.library.arithmetic' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/functional_pauli_rotations.py': module 'qiskit.circuit.library.arithmetic.functional_pauli_rotations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/integer_comparator.py': module 'qiskit.circuit.library.arithmetic.integer_comparator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/linear_pauli_rotations.py': module 'qiskit.circuit.library.arithmetic.linear_pauli_rotations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/piecewise_linear_pauli_rotations.py': module 'qiskit.circuit.library.arithmetic.piecewise_linear_pauli_rotations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/piecewise_polynomial_pauli_rotations.py': module 'qiskit.circuit.library.arithmetic.piecewise_polynomial_pauli_rotations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/polynomial_pauli_rotations.py': module 'qiskit.circuit.library.arithmetic.polynomial_pauli_rotations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/weighted_adder.py': module 'qiskit.circuit.library.arithmetic.weighted_adder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/quadratic_form.py': module 'qiskit.circuit.library.arithmetic.quadratic_form' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/linear_amplitude_function.py': module 'qiskit.circuit.library.arithmetic.linear_amplitude_function' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/adders/__init__.py': module 'qiskit.circuit.library.arithmetic.adders' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/adders/cdkm_ripple_carry_adder.py': module 'qiskit.circuit.library.arithmetic.adders.cdkm_ripple_carry_adder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/adders/adder.py': module 'qiskit.circuit.library.arithmetic.adders.adder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/adders/draper_qft_adder.py': module 'qiskit.circuit.library.arithmetic.adders.draper_qft_adder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/adders/vbe_ripple_carry_adder.py': module 'qiskit.circuit.library.arithmetic.adders.vbe_ripple_carry_adder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/piecewise_chebyshev.py': module 'qiskit.circuit.library.arithmetic.piecewise_chebyshev' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/multipliers/__init__.py': module 'qiskit.circuit.library.arithmetic.multipliers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/multipliers/hrs_cumulative_multiplier.py': module 'qiskit.circuit.library.arithmetic.multipliers.hrs_cumulative_multiplier' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/multipliers/multiplier.py': module 'qiskit.circuit.library.arithmetic.multipliers.multiplier' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/multipliers/rg_qft_multiplier.py': module 'qiskit.circuit.library.arithmetic.multipliers.rg_qft_multiplier' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/arithmetic/exact_reciprocal.py': module 'qiskit.circuit.library.arithmetic.exact_reciprocal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/__init__.py': module 'qiskit.extensions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/__init__.py': module 'qiskit.extensions.quantum_initializer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/squ.py': module 'qiskit.extensions.quantum_initializer.squ' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/ucrz.py': module 'qiskit.extensions.quantum_initializer.ucrz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/uc_pauli_rot.py': module 'qiskit.extensions.quantum_initializer.uc_pauli_rot' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/ucry.py': module 'qiskit.extensions.quantum_initializer.ucry' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/ucrx.py': module 'qiskit.extensions.quantum_initializer.ucrx' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/diagonal.py': module 'qiskit.extensions.quantum_initializer.diagonal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/uc.py': module 'qiskit.extensions.quantum_initializer.uc' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/isometry.py': module 'qiskit.extensions.quantum_initializer.isometry' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/mcg_up_to_diagonal.py': module 'qiskit.extensions.quantum_initializer.mcg_up_to_diagonal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/quantum_initializer/initializer.py': module 'qiskit.extensions.quantum_initializer.initializer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/data_preparation/__init__.py': module 'qiskit.circuit.library.data_preparation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/data_preparation/pauli_feature_map.py': module 'qiskit.circuit.library.data_preparation.pauli_feature_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/__init__.py': module 'qiskit.circuit.library.n_local' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/n_local.py': module 'qiskit.circuit.library.n_local.n_local' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/two_local.py': module 'qiskit.circuit.library.n_local.two_local' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/pauli_two_design.py': module 'qiskit.circuit.library.n_local.pauli_two_design' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/real_amplitudes.py': module 'qiskit.circuit.library.n_local.real_amplitudes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/efficient_su2.py': module 'qiskit.circuit.library.n_local.efficient_su2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/excitation_preserving.py': module 'qiskit.circuit.library.n_local.excitation_preserving' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/n_local/qaoa_ansatz.py': module 'qiskit.circuit.library.n_local.qaoa_ansatz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/evolved_operator_ansatz.py': module 'qiskit.circuit.library.evolved_operator_ansatz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/data_preparation/z_feature_map.py': module 'qiskit.circuit.library.data_preparation.z_feature_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/data_preparation/zz_feature_map.py': module 'qiskit.circuit.library.data_preparation.zz_feature_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/data_preparation/state_preparation.py': module 'qiskit.circuit.library.data_preparation.state_preparation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/unitary.py': module 'qiskit.extensions.unitary' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/exceptions.py': module 'qiskit.extensions.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/hamiltonian_gate.py': module 'qiskit.extensions.hamiltonian_gate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/simulator/__init__.py': module 'qiskit.extensions.simulator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/extensions/simulator/snapshot.py': module 'qiskit.extensions.simulator.snapshot' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/quantum_volume.py': module 'qiskit.circuit.library.quantum_volume' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/fourier_checking.py': module 'qiskit.circuit.library.fourier_checking' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/graph_state.py': module 'qiskit.circuit.library.graph_state' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/hidden_linear_function.py': module 'qiskit.circuit.library.hidden_linear_function' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/iqp.py': module 'qiskit.circuit.library.iqp' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/phase_estimation.py': module 'qiskit.circuit.library.phase_estimation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/grover_operator.py': module 'qiskit.circuit.library.grover_operator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/phase_oracle.py': module 'qiskit.circuit.library.phase_oracle' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/boolean_expression.py': module 'qiskit.circuit.classicalfunction.boolean_expression' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/classicalfunction/types.py': module 'qiskit.circuit.classicalfunction.types' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/__init__.py': module 'qiskit.circuit.controlflow' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/control_flow.py': module 'qiskit.circuit.controlflow.control_flow' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/continue_loop.py': module 'qiskit.circuit.controlflow.continue_loop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/builder.py': module 'qiskit.circuit.controlflow.builder' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/condition.py': module 'qiskit.circuit.controlflow.condition' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/break_loop.py': module 'qiskit.circuit.controlflow.break_loop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/if_else.py': module 'qiskit.circuit.controlflow.if_else' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/while_loop.py': module 'qiskit.circuit.controlflow.while_loop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/controlflow/for_loop.py': module 'qiskit.circuit.controlflow.for_loop' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/__init__.py': module 'qiskit.providers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/provider.py': module 'qiskit.providers.provider' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/exceptions.py': module 'qiskit.providers.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/backend.py': module 'qiskit.providers.backend' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/__init__.py': module 'qiskit.providers.models' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/backendconfiguration.py': module 'qiskit.providers.models.backendconfiguration' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/backendproperties.py': module 'qiskit.providers.models.backendproperties' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/__init__.py': module 'dateutil' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/_version.py': module 'dateutil._version' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/parser/__init__.py': module 'dateutil.parser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/parser/_parser.py': module 'dateutil.parser._parser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/calendar.py': module 'calendar' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/six.py': module 'six' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/decimal.py': module 'decimal' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/relativedelta.py': module 'dateutil.relativedelta' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/_common.py': module 'dateutil._common' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/tz/__init__.py': module 'dateutil.tz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/tz/tz.py': module 'dateutil.tz.tz' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/tz/_common.py': module 'dateutil.tz._common' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/tz/_factories.py': module 'dateutil.tz._factories' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/tz/win.py': module 'dateutil.tz.win' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dateutil/parser/isoparser.py': module 'dateutil.parser.isoparser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/backendstatus.py': module 'qiskit.providers.models.backendstatus' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/html/__init__.py': module 'html' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/html/entities.py': module 'html.entities' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/jobstatus.py': module 'qiskit.providers.models.jobstatus' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/models/pulsedefaults.py': module 'qiskit.providers.models.pulsedefaults' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/converters/__init__.py': module 'qiskit.qobj.converters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/converters/pulse_instruction.py': module 'qiskit.qobj.converters.pulse_instruction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/pulse/parser.py': module 'qiskit.pulse.parser' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/qobj/converters/lo_config.py': module 'qiskit.qobj.converters.lo_config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/options.py': module 'qiskit.providers.options' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/job.py': module 'qiskit.providers.job' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/jobstatus.py': module 'qiskit.providers.jobstatus' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basebackend.py': module 'qiskit.providers.basebackend' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/version.py': module 'qiskit.version' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/_bootlocale.py': module '_bootlocale' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/codecs.py': module 'codecs' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/baseprovider.py': module 'qiskit.providers.baseprovider' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basejob.py': module 'qiskit.providers.basejob' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/__init__.py': module 'qiskit.providers.basicaer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/basicaerprovider.py': module 'qiskit.providers.basicaer.basicaerprovider' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/providerutils.py': module 'qiskit.providers.providerutils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/qasm_simulator.py': module 'qiskit.providers.basicaer.qasm_simulator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/basicaerjob.py': module 'qiskit.providers.basicaer.basicaerjob' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/exceptions.py': module 'qiskit.providers.basicaer.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/basicaertools.py': module 'qiskit.providers.basicaer.basicaertools' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/copy.py': module 'copy' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/statevector_simulator.py': module 'qiskit.providers.basicaer.statevector_simulator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/providers/basicaer/unitary_simulator.py': module 'qiskit.providers.basicaer.unitary_simulator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/execute_function.py': module 'qiskit.execute_function' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/compiler/__init__.py': module 'qiskit.compiler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/compiler/assembler.py': module 'qiskit.compiler.assembler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/assembler/__init__.py': module 'qiskit.assembler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/assembler/assemble_circuits.py': module 'qiskit.assembler.assemble_circuits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/assembler/run_config.py': module 'qiskit.assembler.run_config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/assembler/assemble_schedules.py': module 'qiskit.assembler.assemble_schedules' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/assembler/disassemble.py': module 'qiskit.assembler.disassemble' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/compiler/transpiler.py': module 'qiskit.compiler.transpiler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/__init__.py': module 'qiskit.converters' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/circuit_to_dag.py': module 'qiskit.converters.circuit_to_dag' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/__init__.py': module 'qiskit.dagcircuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/dagcircuit.py': module 'qiskit.dagcircuit.dagcircuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/exceptions.py': module 'qiskit.dagcircuit.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/dagnode.py': module 'qiskit.dagcircuit.dagnode' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/dagdepnode.py': module 'qiskit.dagcircuit.dagdepnode' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/dagcircuit/dagdependency.py': module 'qiskit.dagcircuit.dagdependency' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/dag_to_circuit.py': module 'qiskit.converters.dag_to_circuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/circuit_to_instruction.py': module 'qiskit.converters.circuit_to_instruction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/circuit_to_gate.py': module 'qiskit.converters.circuit_to_gate' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/ast_to_dag.py': module 'qiskit.converters.ast_to_dag' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/circuit_to_dagdependency.py': module 'qiskit.converters.circuit_to_dagdependency' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/dagdependency_to_circuit.py': module 'qiskit.converters.dagdependency_to_circuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/dag_to_dagdependency.py': module 'qiskit.converters.dag_to_dagdependency' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/converters/dagdependency_to_dag.py': module 'qiskit.converters.dagdependency_to_dag' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/__init__.py': module 'qiskit.transpiler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/runningpassmanager.py': module 'qiskit.transpiler.runningpassmanager' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/basepasses.py': module 'qiskit.transpiler.basepasses' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/propertyset.py': module 'qiskit.transpiler.propertyset' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/fencedobjs.py': module 'qiskit.transpiler.fencedobjs' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/exceptions.py': module 'qiskit.transpiler.exceptions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passmanager.py': module 'qiskit.transpiler.passmanager' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/__init__.py': module 'dill' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/__info__.py': module 'dill.__info__' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/_dill.py': module 'dill._dill' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/logger.py': module 'dill.logger' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/_pyio.py': module '_pyio' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/_shims.py': module 'dill._shims' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/settings.py': module 'dill.settings' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/session.py': module 'dill.session' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/pathlib.py': module 'pathlib' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/detect.py': module 'dill.detect' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/pointers.py': module 'dill.pointers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/source.py': module 'dill.source' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/temp.py': module 'dill.temp' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/dill/objtypes.py': module 'dill.objtypes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passmanager_config.py': module 'qiskit.transpiler.passmanager_config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/coupling.py': module 'qiskit.transpiler.coupling' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/instruction_durations.py': module 'qiskit.transpiler.instruction_durations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/circuit/duration.py': module 'qiskit.circuit.duration' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/layout.py': module 'qiskit.transpiler.layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/target.py': module 'qiskit.transpiler.target' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/timing_constraints.py': module 'qiskit.transpiler.timing_constraints' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/__init__.py': module 'qiskit.transpiler.passes' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/__init__.py': module 'qiskit.transpiler.passes.layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/set_layout.py': module 'qiskit.transpiler.passes.layout.set_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/trivial_layout.py': module 'qiskit.transpiler.passes.layout.trivial_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/dense_layout.py': module 'qiskit.transpiler.passes.layout.dense_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/noise_adaptive_layout.py': module 'qiskit.transpiler.passes.layout.noise_adaptive_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/sabre_layout.py': module 'qiskit.transpiler.passes.layout.sabre_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/full_ancilla_allocation.py': module 'qiskit.transpiler.passes.layout.full_ancilla_allocation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/enlarge_with_ancilla.py': module 'qiskit.transpiler.passes.layout.enlarge_with_ancilla' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/apply_layout.py': module 'qiskit.transpiler.passes.layout.apply_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/__init__.py': module 'qiskit.transpiler.passes.routing' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/basic_swap.py': module 'qiskit.transpiler.passes.routing.basic_swap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/layout_transformation.py': module 'qiskit.transpiler.passes.routing.layout_transformation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/algorithms/__init__.py': module 'qiskit.transpiler.passes.routing.algorithms' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/algorithms/token_swapper.py': module 'qiskit.transpiler.passes.routing.algorithms.token_swapper' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/algorithms/types.py': module 'qiskit.transpiler.passes.routing.algorithms.types' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/algorithms/util.py': module 'qiskit.transpiler.passes.routing.algorithms.util' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/lookahead_swap.py': module 'qiskit.transpiler.passes.routing.lookahead_swap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/stochastic_swap.py': module 'qiskit.transpiler.passes.routing.stochastic_swap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/sabre_swap.py': module 'qiskit.transpiler.passes.routing.sabre_swap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/bip_mapping.py': module 'qiskit.transpiler.passes.routing.bip_mapping' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/routing/algorithms/bip_model.py': module 'qiskit.transpiler.passes.routing.algorithms.bip_model' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/csp_layout.py': module 'qiskit.transpiler.passes.layout.csp_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/constraint/__init__.py': module 'constraint' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/constraint/version.py': module 'constraint.version' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/constraint/compat.py': module 'constraint.compat' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/vf2_layout.py': module 'qiskit.transpiler.passes.layout.vf2_layout' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/layout/layout_2q_distance.py': module 'qiskit.transpiler.passes.layout.layout_2q_distance' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/__init__.py': module 'qiskit.transpiler.passes.basis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/decompose.py': module 'qiskit.transpiler.passes.basis.decompose' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py': module 'qiskit.transpiler.passes.basis.unroller' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroll_custom_definitions.py': module 'qiskit.transpiler.passes.basis.unroll_custom_definitions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroll_3q_or_more.py': module 'qiskit.transpiler.passes.basis.unroll_3q_or_more' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/basis_translator.py': module 'qiskit.transpiler.passes.basis.basis_translator' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/__init__.py': module 'qiskit.transpiler.passes.optimization' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/optimize_1q_gates.py': module 'qiskit.transpiler.passes.optimization.optimize_1q_gates' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/optimize_1q_decomposition.py': module 'qiskit.transpiler.passes.optimization.optimize_1q_decomposition' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/collect_2q_blocks.py': module 'qiskit.transpiler.passes.optimization.collect_2q_blocks' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/collect_multiqubit_blocks.py': module 'qiskit.transpiler.passes.optimization.collect_multiqubit_blocks' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/consolidate_blocks.py': module 'qiskit.transpiler.passes.optimization.consolidate_blocks' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/synthesis/__init__.py': module 'qiskit.transpiler.passes.synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/synthesis/unitary_synthesis.py': module 'qiskit.transpiler.passes.synthesis.unitary_synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/synthesis/plugin.py': module 'qiskit.transpiler.passes.synthesis.plugin' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/__init__.py': module 'stevedore' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/extension.py': module 'stevedore.extension' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/_cache.py': module 'stevedore._cache' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/exception.py': module 'stevedore.exception' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/enabled.py': module 'stevedore.enabled' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/named.py': module 'stevedore.named' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/hook.py': module 'stevedore.hook' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/stevedore/driver.py': module 'stevedore.driver' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/synthesis/linear_functions_synthesis.py': module 'qiskit.transpiler.passes.synthesis.linear_functions_synthesis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/commutation_analysis.py': module 'qiskit.transpiler.passes.optimization.commutation_analysis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/commutative_cancellation.py': module 'qiskit.transpiler.passes.optimization.commutative_cancellation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/cx_cancellation.py': module 'qiskit.transpiler.passes.optimization.cx_cancellation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/optimize_1q_commutation.py': module 'qiskit.transpiler.passes.optimization.optimize_1q_commutation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/optimize_swap_before_measure.py': module 'qiskit.transpiler.passes.optimization.optimize_swap_before_measure' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/remove_reset_in_zero_state.py': module 'qiskit.transpiler.passes.optimization.remove_reset_in_zero_state' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/remove_diagonal_gates_before_measure.py': module 'qiskit.transpiler.passes.optimization.remove_diagonal_gates_before_measure' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/crosstalk_adaptive_schedule.py': module 'qiskit.transpiler.passes.optimization.crosstalk_adaptive_schedule' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/hoare_opt.py': module 'qiskit.transpiler.passes.optimization.hoare_opt' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_optimization.py': module 'qiskit.transpiler.passes.optimization.template_optimization' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/__init__.py': module 'qiskit.transpiler.passes.optimization.template_matching' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/forward_match.py': module 'qiskit.transpiler.passes.optimization.template_matching.forward_match' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/backward_match.py': module 'qiskit.transpiler.passes.optimization.template_matching.backward_match' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/template_matching.py': module 'qiskit.transpiler.passes.optimization.template_matching.template_matching' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/maximal_matches.py': module 'qiskit.transpiler.passes.optimization.template_matching.maximal_matches' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/template_matching/template_substitution.py': module 'qiskit.transpiler.passes.optimization.template_matching.template_substitution' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/inverse_cancellation.py': module 'qiskit.transpiler.passes.optimization.inverse_cancellation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/collect_1q_runs.py': module 'qiskit.transpiler.passes.optimization.collect_1q_runs' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/echo_rzx_weyl_decomposition.py': module 'qiskit.transpiler.passes.optimization.echo_rzx_weyl_decomposition' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/optimization/collect_linear_functions.py': module 'qiskit.transpiler.passes.optimization.collect_linear_functions' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/__init__.py': module 'qiskit.transpiler.passes.analysis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/resource_estimation.py': module 'qiskit.transpiler.passes.analysis.resource_estimation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/depth.py': module 'qiskit.transpiler.passes.analysis.depth' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/width.py': module 'qiskit.transpiler.passes.analysis.width' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/size.py': module 'qiskit.transpiler.passes.analysis.size' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/count_ops.py': module 'qiskit.transpiler.passes.analysis.count_ops' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/num_tensor_factors.py': module 'qiskit.transpiler.passes.analysis.num_tensor_factors' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/num_qubits.py': module 'qiskit.transpiler.passes.analysis.num_qubits' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/count_ops_longest_path.py': module 'qiskit.transpiler.passes.analysis.count_ops_longest_path' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/analysis/dag_longest_path.py': module 'qiskit.transpiler.passes.analysis.dag_longest_path' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/calibration/__init__.py': module 'qiskit.transpiler.passes.calibration' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/calibration/builders.py': module 'qiskit.transpiler.passes.calibration.builders' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/__init__.py': module 'qiskit.transpiler.passes.scheduling' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alap.py': module 'qiskit.transpiler.passes.scheduling.alap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/base_scheduler.py': module 'qiskit.transpiler.passes.scheduling.base_scheduler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/time_unit_conversion.py': module 'qiskit.transpiler.passes.scheduling.time_unit_conversion' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/asap.py': module 'qiskit.transpiler.passes.scheduling.asap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/dynamical_decoupling.py': module 'qiskit.transpiler.passes.scheduling.dynamical_decoupling' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/scheduling/__init__.py': module 'qiskit.transpiler.passes.scheduling.scheduling' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/scheduling/asap.py': module 'qiskit.transpiler.passes.scheduling.scheduling.asap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/scheduling/base_scheduler.py': module 'qiskit.transpiler.passes.scheduling.scheduling.base_scheduler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/scheduling/alap.py': module 'qiskit.transpiler.passes.scheduling.scheduling.alap' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/scheduling/set_io_latency.py': module 'qiskit.transpiler.passes.scheduling.scheduling.set_io_latency' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/padding/__init__.py': module 'qiskit.transpiler.passes.scheduling.padding' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/padding/dynamical_decoupling.py': module 'qiskit.transpiler.passes.scheduling.padding.dynamical_decoupling' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/padding/base_padding.py': module 'qiskit.transpiler.passes.scheduling.padding.base_padding' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/padding/pad_delay.py': module 'qiskit.transpiler.passes.scheduling.padding.pad_delay' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alignments/__init__.py': module 'qiskit.transpiler.passes.scheduling.alignments' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alignments/check_durations.py': module 'qiskit.transpiler.passes.scheduling.alignments.check_durations' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alignments/pulse_gate_validation.py': module 'qiskit.transpiler.passes.scheduling.alignments.pulse_gate_validation' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alignments/reschedule.py': module 'qiskit.transpiler.passes.scheduling.alignments.reschedule' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/scheduling/alignments/align_measures.py': module 'qiskit.transpiler.passes.scheduling.alignments.align_measures' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/__init__.py': module 'qiskit.transpiler.passes.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/check_map.py': module 'qiskit.transpiler.passes.utils.check_map' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/check_cx_direction.py': module 'qiskit.transpiler.passes.utils.check_cx_direction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/check_gate_direction.py': module 'qiskit.transpiler.passes.utils.check_gate_direction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/cx_direction.py': module 'qiskit.transpiler.passes.utils.cx_direction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/gate_direction.py': module 'qiskit.transpiler.passes.utils.gate_direction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/barrier_before_final_measurements.py': module 'qiskit.transpiler.passes.utils.barrier_before_final_measurements' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/merge_adjacent_barriers.py': module 'qiskit.transpiler.passes.utils.merge_adjacent_barriers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/remove_final_measurements.py': module 'qiskit.transpiler.passes.utils.remove_final_measurements' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/dag_fixed_point.py': module 'qiskit.transpiler.passes.utils.dag_fixed_point' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/fixed_point.py': module 'qiskit.transpiler.passes.utils.fixed_point' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/error.py': module 'qiskit.transpiler.passes.utils.error' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/remove_barriers.py': module 'qiskit.transpiler.passes.utils.remove_barriers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/contains_instruction.py': module 'qiskit.transpiler.passes.utils.contains_instruction' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/utils/gates_basis.py': module 'qiskit.transpiler.passes.utils.gates_basis' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/preset_passmanagers/__init__.py': module 'qiskit.transpiler.preset_passmanagers' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/preset_passmanagers/level0.py': module 'qiskit.transpiler.preset_passmanagers.level0' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/preset_passmanagers/level1.py': module 'qiskit.transpiler.preset_passmanagers.level1' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/preset_passmanagers/level2.py': module 'qiskit.transpiler.preset_passmanagers.level2' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/transpiler/preset_passmanagers/level3.py': module 'qiskit.transpiler.preset_passmanagers.level3' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/compiler/scheduler.py': module 'qiskit.compiler.scheduler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/__init__.py': module 'qiskit.scheduler' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/schedule_circuit.py': module 'qiskit.scheduler.schedule_circuit' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/config.py': module 'qiskit.scheduler.config' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/methods/__init__.py': module 'qiskit.scheduler.methods' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/methods/basic.py': module 'qiskit.scheduler.methods.basic' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/lowering.py': module 'qiskit.scheduler.lowering' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/utils.py': module 'qiskit.scheduler.utils' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/compiler/sequencer.py': module 'qiskit.compiler.sequencer' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/qiskit/scheduler/sequence.py': module 'qiskit.scheduler.sequence' falls outside the --source spec
+Tracing '/src/bugs4q/36/buggy_36.py'
+Not tracing '/usr/local/lib/python3.9/multiprocessing/process.py': module 'multiprocessing.process' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/traceback.py': module 'traceback' falls outside the --source spec
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/control.py': module 'coverage.control' falls outside the --source spec
+Not tracing '/usr/local/lib/python3.9/site-packages/coverage/collector.py': module 'coverage.collector' falls outside the --source spec

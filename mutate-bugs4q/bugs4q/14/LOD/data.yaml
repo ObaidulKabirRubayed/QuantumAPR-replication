@@ -1,0 +1,33 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/14/test_b14.py\"\
+    , line 12, in test_f14\n    exp_val_eval = main()\n  File \"buggy_14\", line 17,\
+    \ in main\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/opflow/mixins/star_algebra.py\"\
+    , line 107, in __matmul__\n    return self.compose(other)\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/opflow/state_fns/state_fn.py\"\
+    , line 306, in compose\n    raise ValueError(\nValueError: Composition with a\
+    \ Statefunction in the first operand is not defined.\n"
+  killer: test_f14 (test_b14.Test)
+  module: python/module:buggy_14 ''
+  mutations:
+  - lineno: 17
+    operator: LOD
+  number: 1
+  status: killed
+  tests_run: 1
+  time: 0.05882453918457031
+number_of_tests: 1
+targets:
+- buggy_14.py
+tests:
+- name: test_b14
+  target: null
+  time: 0.6032195091247559
+time_stats:
+  create_mutant_module: 0.0003712177276611328
+  create_target_ast: 0.0037724971771240234
+  mutate_module: 0.09822511672973633
+  run_tests_with_mutant: 0.05920267105102539
+total_time: 1.1563725471496582

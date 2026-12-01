@@ -1,0 +1,1 @@
+The original code instantiated a ShiftPhase instruction class directly, which does not add the instruction to the schedule within a pulse.build context. Replaced it with the builder function pulse.shift_phase(...), which appends the instruction to the schedule and supports Parameter, ensuring the schedule contains a ShiftPhase with the parameter.

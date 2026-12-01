@@ -1,0 +1,1 @@
+The error occurs because get_statevector() expects a single saved statevector, but the circuit saves multiple. Assign unique labels to each save_statevector and retrieve them using result.data(0), which returns a dictionary of all saved statevectors. Also switched to Aer from qiskit_aer and set method='statevector' for clarity.

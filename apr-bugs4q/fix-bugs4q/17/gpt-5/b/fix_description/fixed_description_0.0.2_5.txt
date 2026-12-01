@@ -1,0 +1,1 @@
+The original code permuted both the qubit and classical bit lists identically in the measure call, which results in an identity mapping and consequently the output {'001': 1}. To realize the intended permutation where the excitation on qubit 0 is recorded in classical bit 1 (yielding '010'), the measurement was corrected to map qubits [0, 1, 2] to classical bits [1, 0, 2].

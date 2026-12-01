@@ -1,0 +1,1 @@
+The measurement mapping was incorrect: both qubit and classical lists were permuted identically, preserving the original mapping and yielding '001'. Adjusted the mapping to measure [0,1,2] into [1,0,2], which maps qubit 0 to classical bit 1 and produces the expected counts {'010': 1}.

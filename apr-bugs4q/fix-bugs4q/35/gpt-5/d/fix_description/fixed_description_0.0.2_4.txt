@@ -1,0 +1,3 @@
+- Provided a backend to transpile, since initial_layout refers to physical qubits and needs backend context.
+- Replaced the invalid layout (which duplicated a physical qubit and mapped unused qubits) with a one-to-one mapping for only the qubits present in the calibration circuits.
+- Kept initial_layout only in transpile (do not also pass it to execute), preventing the "not a DAG" error stemming from an invalid/ambiguous layout application.

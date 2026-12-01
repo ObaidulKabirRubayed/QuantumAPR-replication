@@ -1,0 +1,349 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+Simulation failed and returned the following error message:
+ERROR: Failed to load qobj: Duplicate key "statevector" in save instruction.
+[*] Start mutation process:
+   - targets: buggy_38.py
+   - tests: test_b38.py
+[*] 1 tests passed:
+   - test_b38 [0.41865 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.sx(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.00743 s] timeout
+   - [#   2] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.z(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.01777 s] timeout
+   - [#   3] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.t(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.02053 s] timeout
+   - [#   4] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.id(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.01976 s] timeout
+   - [#   5] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.x(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.00599 s] timeout
+   - [#   6] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.tdg(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.02719 s] timeout
+   - [#   7] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.y(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.01392 s] timeout
+   - [#   8] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.i(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.02143 s] timeout
+   - [#   9] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.sdg(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.01848 s] timeout
+   - [#  10] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def main():
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+-  7:     q1.h(0)
++  7:     q1.s(0)
+   8:     q1.save_statevector()
+   9:     q1.cx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+--------------------------------------------------------------------------------
+[10.01874 s] timeout
+   - [#  11] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.dcx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.01719 s] timeout
+   - [#  12] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.csx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02304 s] timeout
+   - [#  13] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.p(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02172 s] timeout
+   - [#  14] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.rz(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02013 s] timeout
+   - [#  15] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.ch(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.01328 s] timeout
+   - [#  16] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.cz(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.01729 s] timeout
+   - [#  17] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.iswap(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02377 s] timeout
+   - [#  18] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.swap(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02197 s] timeout
+   - [#  19] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.ry(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02106 s] timeout
+   - [#  20] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.rx(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.01663 s] timeout
+   - [#  21] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.ms(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[0.01303 s] survived
+   - [#  22] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.cy(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.01783 s] timeout
+   - [#  23] QGR buggy_38: 
+--------------------------------------------------------------------------------
+   5:     q1 = QuantumCircuit(2)
+   6:     q1.save_statevector()
+   7:     q1.h(0)
+   8:     q1.save_statevector()
+-  9:     q1.cx(0, 1)
++  9:     q1.u1(0, 1)
+  10:     q1.save_statevector()
+  11:     job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+  12:     statevectors = job.result().get_statevector()
+  13: 
+--------------------------------------------------------------------------------
+[10.02333 s] timeout
+[*] Mutation score [223.06990 s]: 95.7%
+   - all: 23
+   - killed: 0 (0.0%)
+   - survived: 1 (4.3%)
+   - incompetent: 0 (0.0%)
+   - timeout: 22 (95.7%)
+PID: 28873
+Job started at 2025-09-09 22:28:31
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:32:15
+DONE!

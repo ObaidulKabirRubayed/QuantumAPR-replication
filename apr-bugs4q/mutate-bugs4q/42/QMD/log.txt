@@ -1,0 +1,81 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_42.py
+   - tests: test_b42.py
+[*] 1 tests passed:
+   - test_b42 [0.82971 s]
+[*] Start mutants generation and execution:
+   - [#   1] QMD buggy_42: 
+--------------------------------------------------------------------------------
+  50:         qc.h(qr[1])
+  51:         qc.h(qr[0])
+  52:         
+  53:         
+- 54:         qc.measure(qr[0], cr[0])
++ 54:         pass
+  55:         qc.measure(qr[1], cr[1])
+  56:         qc.measure(qr[2], cr[2])
+  57:         qc.measure(qr[3], cr[3])
+  58:         
+--------------------------------------------------------------------------------
+[10.02535 s] timeout
+   - [#   2] QMD buggy_42: 
+--------------------------------------------------------------------------------
+  51:         qc.h(qr[0])
+  52:         
+  53:         
+  54:         qc.measure(qr[0], cr[0])
+- 55:         qc.measure(qr[1], cr[1])
++ 55:         pass
+  56:         qc.measure(qr[2], cr[2])
+  57:         qc.measure(qr[3], cr[3])
+  58:         
+  59:         job = execute(qc, backend=backend, shots=8192)
+--------------------------------------------------------------------------------
+[10.02243 s] timeout
+   - [#   3] QMD buggy_42: 
+--------------------------------------------------------------------------------
+  52:         
+  53:         
+  54:         qc.measure(qr[0], cr[0])
+  55:         qc.measure(qr[1], cr[1])
+- 56:         qc.measure(qr[2], cr[2])
++ 56:         pass
+  57:         qc.measure(qr[3], cr[3])
+  58:         
+  59:         job = execute(qc, backend=backend, shots=8192)
+  60:         result = job.result()
+--------------------------------------------------------------------------------
+[10.02126 s] timeout
+   - [#   4] QMD buggy_42: 
+--------------------------------------------------------------------------------
+  53:         
+  54:         qc.measure(qr[0], cr[0])
+  55:         qc.measure(qr[1], cr[1])
+  56:         qc.measure(qr[2], cr[2])
+- 57:         qc.measure(qr[3], cr[3])
++ 57:         pass
+  58:         
+  59:         job = execute(qc, backend=backend, shots=8192)
+  60:         result = job.result()
+  61:         
+--------------------------------------------------------------------------------
+[10.00846 s] timeout
+[*] Mutation score [41.29651 s]: 100.0%
+   - all: 4
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 4 (100.0%)
+PID: 29415
+Job started at 2025-09-09 22:29:07
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:29:49
+DONE!

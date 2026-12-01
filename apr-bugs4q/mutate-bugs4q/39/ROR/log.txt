@@ -1,0 +1,17 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_39.py
+   - tests: test_b39.py
+[*] Tests failed:
+   - fail in test_b39 (test_b39.TestAerSimulation) - 
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_39.py', '--unit-test', 'test_b39.py', '-m', '--operator', 'ROR', '--report', '/src/mutate-bugs4q/bugs4q/39/ROR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/39/ROR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 26399
+Job started at 2025-09-09 22:27:39
+Running on: 0b461f1c8700

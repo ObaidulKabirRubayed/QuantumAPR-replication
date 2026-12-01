@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+circuit = QuantumCircuit(1)
+circuit.id(0)
+print(circuit)
+```
+fix_description: The identity gate method was renamed in newer Qiskit versions from "iden" to "id". Replaced circuit.iden(0) with circuit.id(0) to use the current API.
+---

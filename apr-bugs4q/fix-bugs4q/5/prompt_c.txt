@@ -1,0 +1,130 @@
+Please work on the Tasks.
+
+
+# Tasks
+- Fix the Buggy Code based on the information provided in Bug Description, Expected Output, Current Result and Mutation Analysis Result.
+  - Bug Description: Description of the bug contained in the Buggy Code written by the developer.
+  - Expected Output: Shows the correct behavior that the source code should exhibit.
+  - Current Result: The result of testing the Buggy Code. The test code is shown in Test Code.
+  - Mutation Analysis Result: The result of performing mutation analysis on the Buggy Code.
+- Return the fixed source code and a description of the fix in the format specified by Output Format.
+
+
+# Buggy Code
+``` 
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+
+
+# Bug Description
+```
+The from_qasm_str() method of QuantumCircuit does not seem to work
+```
+
+
+# Expected Output 
+```
+Should print the qasm string as defined in this snippet. 
+```
+
+
+# Test Code
+```
+import unittest
+from qiskit import *
+
+class Test(unittest.TestCase):
+    def test_b5(self):
+       
+
+        qasm = '''OPENQASM 2.0;
+        include "qelib1.inc";
+        qreg q[1];
+        creg c[1];
+        measure q -> c;'''
+        qc = QuantumCircuit()
+        qc.from_qasm_str(qasm)
+
+        print( qc.qasm() )
+
+        self.assertEqual(str(qc.qasm()),'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\ncreg c[1];\nmeasure q[0] -> c[0];\n')
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[''])
+```
+
+
+# Current Result
+```
+OPENQASM 2.0;
+include "qelib1.inc";
+
+F
+======================================================================
+FAIL: test_b5 (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/5/test_b5.py", line 18, in test_b5
+    self.assertEqual(str(qc.qasm()),'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\ncreg c[1];\nmeasure q[0] -> c[0];\n')
+AssertionError: 'OPEN[19 chars]"qelib1.inc";\n' != 'OPEN[19 chars]"qelib1.inc";\nqreg q[1];\ncreg c[1];\nmeasure q[0] -> c[0];\n'
+  OPENQASM 2.0;
+  include "qelib1.inc";
++ qreg q[1];
++ creg c[1];
++ measure q[0] -> c[0];
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.065s
+
+FAILED (failures=1)
+```
+
+
+# Mutation Analysis Result
+
+## How to Read the Result
+The results of each mutation test are presented as follows:
+- mutations:
+  - line_number: [The line number where the mutation operator was applied]
+  - mutation_operator: [The applied mutation operator]
+  exception_traceback: Information shown when the mutation test fails
+  status: [The result of the mutation test: survived, killed, incompetent, time_out]
+
+## Result of Performing Mutation Analysis on the Buggy Code
+```
+- mutations:
+  - line_number: 19
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 19
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+```
+
+
+# Output Format
+For the value of `fixed_code`, include the entire source code while preserving all line breaks and indentations.  
+It does not have to be valid JSON — multiline string format is acceptable.
+
+{
+  "fixed_code": """
+  (Paste the fixed source code here exactly as-is)
+  """,
+  "fix_description": "(Explanation of the fix)"
+}

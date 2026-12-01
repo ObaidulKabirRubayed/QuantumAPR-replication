@@ -1,0 +1,1 @@
+Applied PauliExpectation conversion before sampling to correctly measure the (non-Hermitian) observable by decomposing it into Hermitian Pauli measurements. This aligns the QASM-sampled expectation value with the analytic eval result and removes the discrepancy.

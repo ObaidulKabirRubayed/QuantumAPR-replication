@@ -1,0 +1,1 @@
+Converted the nested QuantumCircuit (inner_level) to a Gate using to_gate() before appending it to the outer circuit. This ensures all sub-instructions are proper unitary gate instructions, allowing outer_level.control() to succeed without the "not a gate instruction" error.

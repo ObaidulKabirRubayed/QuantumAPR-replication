@@ -1,0 +1,1 @@
+The error occurred because save_statevector was called multiple times without unique labels, causing a key collision during simulation. The fix assigns unique labels to each save_statevector call and retrieves all saved states via result.data(circuit), which returns a dictionary keyed by those labels.

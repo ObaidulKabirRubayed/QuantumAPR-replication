@@ -1,0 +1,16 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.shift_phase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions # ()
+```
+fix_description: The builder was constructing a ShiftPhase instruction object without adding it to the schedule, resulting in an empty instruction list. Replaced the class constructor call (ShiftPhase) with the builder API call (shift_phase), which appends the parameterized frame change to the schedule as intended.
+---

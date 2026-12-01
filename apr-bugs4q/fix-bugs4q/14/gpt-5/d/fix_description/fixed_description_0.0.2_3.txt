@@ -1,0 +1,1 @@
+Applied PauliExpectation before CircuitSampler so that non-Hermitian observables expressed as linear combinations of Hermitian Paulis (Z, Y) are converted into measurable circuits via appropriate basis rotations. This ensures QASM sampling evaluates the same expectation value (including the imaginary part) as analytic eval, and wrapped logic into main() to return both values.

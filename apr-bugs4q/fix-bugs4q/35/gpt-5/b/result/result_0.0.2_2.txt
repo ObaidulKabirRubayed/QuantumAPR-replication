@@ -1,0 +1,24 @@
+----- fixed_code -----
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 15,  # ensure unique physical qubit (was 12 before)
+          qreg[6]: 6}
+
+
+    ########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+    # This line below is causing error if I add "initial_layout" in both qk.compiler.transpile and qk.execute
+qk.compiler.transpile(meas_calibs, initial_layout=layout)
+
+----- fix_description -----
+The transpilation failed with "not a DAG" because the provided initial_layout mapped two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit (12), creating an invalid (non-bijective) layout. Transpiler passes assume a one-to-one mapping between virtual and physical qubits. I fixed this by assigning a unique physical qubit to qreg[5] (changed from 12 to 15). Alternatively, providing a layout only for the used qubits [qreg[0], qreg[1], qreg[2]] would also work.

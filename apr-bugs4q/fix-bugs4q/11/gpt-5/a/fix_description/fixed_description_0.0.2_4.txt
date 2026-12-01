@@ -1,0 +1,1 @@
+The issue was caused by binding parameters in place (inplace=True), which replaces the global phase parameter x with a numeric value and removes it from circuit.parameters. The fix avoids in-place binding (inplace=False), so the original circuit retains the symbolic Parameter(x), producing the expected ParameterView and global_phase output.

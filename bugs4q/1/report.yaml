@@ -1,0 +1,550 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 25.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 !!python/module:buggy_1 ''
+  mutations:
+  - lineno: 8
+    operator: COI
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGD
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.005310773849487305
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGD
+  number: 3
+  status: killed
+  tests_run: 1
+  time: 0.00817251205444336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 4
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 5
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 6
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 7
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 8
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 9
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 10
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 11
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 12
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 13
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 14
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 15
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGI
+  number: 16
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 17
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 18
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 19
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 20
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 21
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 22
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 23
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 24
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 25
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 26
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGI
+  number: 27
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 28
+  status: survived
+  tests_run: 1
+  time: 0.006364345550537109
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 29
+  status: survived
+  tests_run: 1
+  time: 0.0053255558013916016
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 30
+  status: survived
+  tests_run: 1
+  time: 0.005936145782470703
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 31
+  status: survived
+  tests_run: 1
+  time: 0.005084991455078125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 32
+  status: survived
+  tests_run: 1
+  time: 0.005800962448120117
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 33
+  status: survived
+  tests_run: 1
+  time: 0.0058329105377197266
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 34
+  status: survived
+  tests_run: 1
+  time: 0.0053865909576416016
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 35
+  status: survived
+  tests_run: 1
+  time: 0.006312847137451172
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 36
+  status: survived
+  tests_run: 1
+  time: 0.004730701446533203
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 37
+  status: survived
+  tests_run: 1
+  time: 0.005362272262573242
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 38
+  status: survived
+  tests_run: 1
+  time: 0.004956722259521484
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 39
+  status: survived
+  tests_run: 1
+  time: 0.005359172821044922
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 40
+  status: killed
+  tests_run: 1
+  time: 0.0071887969970703125
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 41
+  status: killed
+  tests_run: 1
+  time: 0.006140708923339844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 42
+  status: survived
+  tests_run: 1
+  time: 0.006864070892333984
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 43
+  status: killed
+  tests_run: 1
+  time: 0.006506919860839844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 44
+  status: survived
+  tests_run: 1
+  time: 0.00478672981262207
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 45
+  status: killed
+  tests_run: 1
+  time: 0.005312681198120117
+- exception_traceback: "Traceback (most recent call last):\n  File \"/home/ubuntu/mutpy/bugs4q/1/test_b1.py\"\
+    , line 8, in test_b1\n    with self.assertRaises(Exception):\nAssertionError:\
+    \ Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 46
+  status: killed
+  tests_run: 1
+  time: 0.005295991897583008
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 47
+  status: survived
+  tests_run: 1
+  time: 0.0073223114013671875
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 48
+  status: survived
+  tests_run: 1
+  time: 0.005774497985839844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 49
+  status: survived
+  tests_run: 1
+  time: 0.007102251052856445
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QMI
+  number: 50
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QMI
+  number: 51
+  status: incompetent
+  tests_run: 0
+  time: 0
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: ROR
+  number: 52
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_1.py
+tests:
+- name: test_b1
+  target: null
+  time: 0.0005137920379638672
+time_stats:
+  create_mutant_module: 0.06705260276794434
+  create_target_ast: 0.00042819976806640625
+  mutate_module: 1.0722253322601318
+  run_tests_with_mutant: 0.15050625801086426
+total_time: 1.0743563175201416

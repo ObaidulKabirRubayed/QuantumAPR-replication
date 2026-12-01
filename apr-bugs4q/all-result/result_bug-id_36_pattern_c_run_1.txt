@@ -1,0 +1,19 @@
+----- fixed_code -----
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+# Replace unsupported 'wait' with a barrier (no effect on state, simulator-friendly)
+circuit.barrier(qubit)
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+
+----- fix_description -----
+The error occurred because QuantumCircuit has no 'wait' method and the legacy 'wait' gate is not supported/decomposable by simulators. Removed the import from qiskit.extensions.simulator and replaced 'circuit.wait(...)' with 'circuit.barrier(...)', which preserves circuit segmentation intent without affecting simulation or requiring decomposition. Cleaned up imports to only use necessary Qiskit components.

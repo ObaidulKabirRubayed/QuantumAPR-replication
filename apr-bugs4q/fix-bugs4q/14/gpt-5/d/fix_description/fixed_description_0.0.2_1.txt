@@ -1,0 +1,1 @@
+The QASM sampler cannot directly evaluate expectation values of general (non-Hermitian) operators. Added PauliExpectation().convert(exp_val) before CircuitSampler to decompose the observable into measurable Pauli terms and apply the correct basis rotations, ensuring the sampled result matches the statevector eval (complex value) up to shot noise.

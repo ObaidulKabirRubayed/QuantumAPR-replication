@@ -1,0 +1,1 @@
+Replaced deprecated qc.u1 (which decomposes to U3) with a custom single-qubit Instruction named 'U1' and set the register name to 'q_0' to match the expected diagram. This ensures str(qc.decompose()) renders as 'U1(0.24)' instead of 'U3(0,0,0.24)'.

@@ -1,0 +1,38 @@
+[*] Start mutation process:
+   - targets: buggy_28.py
+   - tests: test_b28.py
+[*] 1 tests passed:
+   - test_b28 [0.00034 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.01116 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 68, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_28.py', '--unit-test', 'test_b28.py', '-m', '--operator', 'LOD', '--report', '/src/mutate-bugs4q/bugs4q/28/LOD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/28/LOD', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 25517
+Job started at 2025-09-09 22:27:24
+Running on: 0b461f1c8700

@@ -1,0 +1,1 @@
+Removed the measurement (and classical register) from the circuit before running the statevector simulator. Measuring collapses the quantum state to a basis vector, which caused the incorrect |11111> result. By simulating the unmeasured circuit, the statevector correctly represents the GHZ superposition (|00000> + |11111>)/sqrt(2). Also removed unused draw/barrier.

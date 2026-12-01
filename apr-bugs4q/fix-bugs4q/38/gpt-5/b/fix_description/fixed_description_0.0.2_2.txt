@@ -1,0 +1,1 @@
+The error occurred because multiple save_statevector calls used the default label "statevector", creating duplicate keys. Assigned unique labels to each save_statevector call and retrieved them from result.data(0) instead of get_statevector(), which expects a single statevector.

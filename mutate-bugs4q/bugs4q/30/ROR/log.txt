@@ -1,0 +1,87 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_30.py
+   - tests: test_b30.py
+{'1101': 34, '1100': 45, '0111': 120, '0011': 114, '1011': 90, '1111': 122, '0001': 52, '1000': 41, '0110': 34, '0100': 31, '1110': 33, '1010': 95, '0101': 32, '1001': 51, '0010': 74, '0000': 56}
+[*] 1 tests passed:
+   - test_b30 [0.75009 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_30: Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 62, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 66, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 85, in run_mutation_process
+    self.mutate_module(target_module, to_mutate, total_duration)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 304, in __call__
+    result = self.method(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 119, in mutate_module
+    self.notify_mutation(mutation_number, mutations, target_module, mutant_ast)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 136, in mutation
+    self.print_code(mutant, ast.parse(inspect.getsource(module)))
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 144, in print_code
+    mutant_src = codegen.to_source(mutant)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/codegen.py", line 10, in to_source
+    return astmonkey_to_source(node=node, indent_with=indent_with)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 137, in to_source
+    generator.visit(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 352, in visit_Module
+    self.body(node.body, indent=0)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 272, in body
+    self.visit(stmt)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 884, in visit_FunctionDef
+    self.body(node.body)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 272, in body
+    self.visit(stmt)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 361, in visit_Assign
+    self.visit(node.value)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 965, in visit_Call
+    self.call_signature(args, keywords, starargs, kwargs)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 568, in call_signature
+    self.call_signature_part(args, self.call_arg, write_comma)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 577, in call_signature_part
+    arg_processor(arg)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 591, in call_arg
+    self.visit(arg)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/ast.py", line 437, in visit_Constant
+    warnings.warn(f"{method} is deprecated; add visit_Constant",
+DeprecationWarning: visit_Num is deprecated; add visit_Constant
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_30.py', '--unit-test', 'test_b30.py', '-m', '--operator', 'ROR', '--report', '/src/mutate-bugs4q/bugs4q/30/ROR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/30/ROR', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 16240
+Job started at 2025-11-04 15:37:31
+Running on: 483d8e6b6d14

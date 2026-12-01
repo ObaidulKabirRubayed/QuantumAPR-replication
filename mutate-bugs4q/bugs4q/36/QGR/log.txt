@@ -1,0 +1,339 @@
+[*] Start mutation process:
+   - targets: buggy_36.py
+   - tests: test_b36.py
+[*] 1 tests passed:
+   - test_b36 [0.00048 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.tdg(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00896 s] survived
+   - [#   2] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.z(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00459 s] survived
+   - [#   3] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.id(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00567 s] survived
+   - [#   4] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.t(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00502 s] survived
+   - [#   5] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.sdg(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00473 s] survived
+   - [#   6] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.h(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.02628 s] survived
+   - [#   7] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.y(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00845 s] survived
+   - [#   8] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.sx(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.01392 s] survived
+   - [#   9] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.s(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.00865 s] survived
+   - [#  10] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     circuit.i(qubit)
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.01406 s] survived
+   - [#  11] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.u1(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00722 s] survived
+   - [#  12] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.ms(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00459 s] survived
+   - [#  13] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.ry(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.01201 s] survived
+   - [#  14] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.swap(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00853 s] survived
+   - [#  15] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.rz(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.01419 s] survived
+   - [#  16] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.iswap(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00827 s] survived
+   - [#  17] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.p(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.02055 s] survived
+   - [#  18] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.ch(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00656 s] survived
+   - [#  19] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.cz(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.01337 s] survived
+   - [#  20] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.cx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00626 s] survived
+   - [#  21] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.cy(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00835 s] survived
+   - [#  22] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.csx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.00628 s] survived
+   - [#  23] QGR buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     circuit.dcx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.01409 s] survived
+[*] Mutation score [1.08634 s]: 0.0%
+   - all: 23
+   - killed: 0 (0.0%)
+   - survived: 23 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 28828
+Job started at 2025-09-09 22:28:30
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:32
+DONE!

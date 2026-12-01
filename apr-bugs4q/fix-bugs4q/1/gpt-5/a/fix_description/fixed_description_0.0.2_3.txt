@@ -1,0 +1,1 @@
+Replaced direct calls to QuantumCircuit.cx/ccx with label and ctrl_state (not supported by some versions) by explicitly constructing controlled X gates via XGate().control(..., label=..., ctrl_state=...). These gates are then appended to the circuit, preserving the intended label and control-state behavior across versions.

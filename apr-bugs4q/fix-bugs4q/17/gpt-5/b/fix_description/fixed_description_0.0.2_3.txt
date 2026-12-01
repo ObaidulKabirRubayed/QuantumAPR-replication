@@ -1,0 +1,1 @@
+The previous measurement used the same permutation for qubits and classical bits (measure([1, 0, 2], [1, 0, 2])), which resulted in an identity mapping and thus the outcome {'001': 1}. Updated the measurement mapping to measure([0, 1, 2], [1, 0, 2]) so that qubit 0 is stored in classical bit 1 (and qubit 1 in classical bit 0), producing the expected counts {'010': 1}.

@@ -1,0 +1,1 @@
+Replaced the unsupported non-unitary "wait" instruction (which lacks decomposition and raises NotImplementedError on simulators) with a barrier, which is a no-op for simulators and preserves circuit structure. Also removed outdated wildcard/extension imports to avoid pulling in deprecated simulator instructions.

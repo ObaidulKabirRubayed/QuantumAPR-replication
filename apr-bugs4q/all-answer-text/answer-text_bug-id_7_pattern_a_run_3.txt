@@ -1,0 +1,39 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, QuantumCircuit
+from qiskit.converters import dag_to_circuit, circuit_to_dag
+from qiskit.circuit import ControlledGate
+from qiskit.dagcircuit import DAGCircuit
+
+qr = QuantumRegister(4, 'qr')
+ghz_circuit = QuantumCircuit(3, name='ghz')
+ghz_circuit.h(0)
+ghz_circuit.cx(0, 1)
+ghz_circuit.cx(1, 2)
+ghz = ghz_circuit.to_gate()
+cghz = ghz.control(1)
+circuit = QuantumCircuit(qr)
+circuit.append(cghz, [3, 1, 0, 2])
+
+print(circuit)
+
+dag = circuit_to_dag(circuit)
+for node in dag.topological_op_nodes():
+    if isinstance(node.op, ControlledGate):
+        # Build a replacement DAG whose qubit order matches node.qargs exactly.
+        unctl_dag = DAGCircuit()
+        tmp_qr = QuantumRegister(len(node.qargs), "tmp")
+        unctl_dag.add_qreg(tmp_qr)
+
+        # Apply the base (uncontrolled) gate to the target subset in this local DAG.
+        targets = list(tmp_qr)[node.op.num_ctrl_qubits:]
+        unctl_dag.apply_operation_back(node.op.base_gate, targets, node.op.params)
+
+        print(dag_to_circuit(unctl_dag))
+        dag.substitute_node_with_dag(node, unctl_dag)
+
+print(dag_to_circuit(dag))
+```
+fix_description: The wire shuffling happened because the replacement DAG was constructed using the full circuit registers, whose qubit order did not match node.qargs. DAGCircuit.substitute_node_with_dag maps wires positionally (input_dag.qubits → node.qargs), so mismatched ordering caused the base gate to land on the wrong wires. The fix constructs the replacement DAG with a fresh temporary QuantumRegister sized to len(node.qargs), ensuring its qubits are in the same order as node.qargs. The base gate is applied to the target subset (skipping the control qubits) within this local DAG, then substituted, preserving the original wire order. Also removed redundant reinitialization of unctl_dag.
+---

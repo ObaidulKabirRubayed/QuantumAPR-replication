@@ -1,0 +1,1 @@
+Replaced the unsupported qc.ccx(..., label=..., ctrl_state=...) call with an equivalent constructed gate. Created a 2-controlled X gate via XGate().control(2, ctrl_state=...) and set its label, then appended it to the circuit. This preserves the intended label and ctrl_state behavior without relying on ccx to accept those parameters.

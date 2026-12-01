@@ -1,0 +1,1 @@
+Removed measurements and the classical register so the statevector simulator returns the pure GHZ state without collapse. Wrapped logic into a main() function and returned the statevector from the unmeasured circuit, matching the expected GHZ state.

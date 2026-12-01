@@ -1,0 +1,1 @@
+Removed the classical register and measurement operations before running the statevector simulator. Measurements collapse the quantum state and/or are not supported in statevector simulation, leading to incorrect or unexpected results. The circuit now generates the 5-qubit GHZ state unmeasured and returns the correct statevector using Aer’s statevector_simulator.

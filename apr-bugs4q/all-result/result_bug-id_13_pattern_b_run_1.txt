@@ -1,0 +1,21 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+
+# Convert nested QuantumCircuit to a Gate before appending
+inner_gate = inner_level.to_gate(label='inner')
+outer_level.append(inner_gate, [0, 1])
+
+# Convert the outer circuit to a Gate and then create its controlled version
+controlled_outer = outer_level.to_gate(label='outer').control()
+
+qc.append(controlled_outer, [0, 1, 2])
+
+
+----- fix_description -----
+Qiskit can only create a controlled operation from a QuantumCircuit if all nested operations are gates. The error occurred because a QuantumCircuit ("inner") was appended directly, which is not a gate instruction. The fix converts the nested circuit to a Gate using to_gate() before appending it to the outer circuit, and then converts the outer circuit to a Gate before calling control(). This allows creating the controlled unitary regardless of nesting depth.

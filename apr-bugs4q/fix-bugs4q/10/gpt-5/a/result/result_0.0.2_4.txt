@@ -1,0 +1,10 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+# Use the modern Phase gate (p) instead of deprecated u1
+qc.p(0.24, 0)
+print(qc.decompose())
+
+----- fix_description -----
+Replaced deprecated u1 with the Phase gate p to avoid unintended decomposition into U3 and ensure compatibility with current Qiskit. The p gate represents the same operation (up to a global phase) and decompose will no longer convert it into U3.

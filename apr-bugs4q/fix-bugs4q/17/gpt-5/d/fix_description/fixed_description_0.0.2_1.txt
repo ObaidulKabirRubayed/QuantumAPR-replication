@@ -1,0 +1,1 @@
+The measure permutation was incorrect. The original code used qc.measure([1, 0, 2], [1, 0, 2]), which is effectively the identity mapping and would not place the measured 1 from q0 into the middle classical bit. Updated to qc.measure([0, 1, 2], [1, 0, 2]) so q0 maps to c1, producing the expected counts {'010': 1}.

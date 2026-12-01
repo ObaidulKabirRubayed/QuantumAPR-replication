@@ -1,0 +1,1 @@
+Qiskit returns bitstrings in little-endian classical-bit order (highest classical bit on the left). Measuring qubits [0,1,2] into classical bits [0,1,2] yields '011' for state q0=1, q1=1, q2=0. To get the expected '110', remapped measurements to classical bits in reverse order: measure([0,1,2], [2,1,0]). This aligns the left-to-right output with qubit indices [0,1,2].

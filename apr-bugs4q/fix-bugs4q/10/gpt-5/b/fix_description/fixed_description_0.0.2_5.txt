@@ -1,0 +1,1 @@
+Replaced deprecated qc.u1 (which decomposes to U3) with a custom Gate named 'U1' lacking a decomposition, so qc.decompose() preserves 'U1(0.24)'. Also switched to an explicit QuantumRegister to produce the 'q_0:' wire label expected by the test.

@@ -1,0 +1,1 @@
+Removed measurement and the classical register so the statevector simulator returns the uncollapsed GHZ state. Measurements collapse the quantum state, causing the simulator to output a basis state (|11111>) instead of the superposition (|00000> + |11111>)/sqrt(2).

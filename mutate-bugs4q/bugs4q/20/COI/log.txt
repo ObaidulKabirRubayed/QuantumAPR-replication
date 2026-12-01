@@ -1,0 +1,40 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_20.py
+   - tests: test_b20.py
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8303a340>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6fcedb40>
+[*] 1 tests passed:
+   - test_b20 [0.27740 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_20: 
+--------------------------------------------------------------------------------
+  15:     job_1 = qk.execute([test_Z, test_X], backend='my_backend', shots=1000)
+  16:     result_1 = job_1.result()
+  17:     result_1.get_counts(test_Z)
+  18: 
+- 19: if __name__ == '__main__':
++ 19: if not (__name__ == '__main__'):
+  20:     main()
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6fc85f00>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff6fc85a80>
+[0.00000 s] incompetent
+[*] Mutation score [0.33759 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 22193
+Job started at 2025-09-09 22:26:11
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:12
+DONE!

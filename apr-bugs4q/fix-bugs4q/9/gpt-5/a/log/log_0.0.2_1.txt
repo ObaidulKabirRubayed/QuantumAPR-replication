@@ -1,0 +1,79 @@
+{
+  "id": "resp_0b47d235f12f763d00690590d6959c81948fc0812c6ed622aa",
+  "created_at": 1761972438.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-5-2025-08-07",
+  "object": "response",
+  "output": [
+    {
+      "id": "rs_0b47d235f12f763d00690590d75bf08194b18e8bb126c9408a",
+      "summary": [],
+      "type": "reasoning",
+      "content": null,
+      "encrypted_content": "gAAAAABpBZDkN-ALPMgKjuYtlC7wPws1KN8S8EF3yhO80UE0K1JTm5xrhfocfF-wwj3GbT3YvyOHyIsYHvb64APWoqfR6N69FC0wNc4KdDwWhngtmCaaDXmT1RnbRgyrlIXm-B3eMIkycQksYjT9SQAPDQDFYCWh6NwrpJ63gmnQI0lPmZ6yR3VrV-gcAfEF4j98imwOCVSCjlQGlMTI-HJu1MGbH3czP5piRqfKc3eQkED3XNOwUflx1dC99XcqCgIoCPpblaoyRz4pu9yVfSEbsA58pA8H1cCzVrthwZfklBRqy5IxAWQSPdKmCRLwsADXevis3EMv1qVFTfmV9V7bsqTDaQaKWAtwD2wrgV9ZzleeYs2o4Szbf1BgmWz23gpwN-AfxlykgTKeyLLxlIrxjGSiP50DZvp5q5ibaofbNx-CO071ra6zglDqddAA8hOiuzB-UxgP7Sda_rjgfnYjqymievGbpSl7nv5qY59dPzY9jPDPcXe1vPxKebn1hLhIC9cqqrtLBS63ai7M8kXSBjrOrcPPwSAUgteARgzDpcnbKHWhvOM8ulgr7vFyNTgS7JKI9KZwpfCnZQ-KJVohxa35vh_3-UcrV5NcpJOLfRzAvIhJRTKesVUVt9ojpgpUrnGEGWv-rml_6x0MC7Ctp2NUOrNt2Ea7odcpCzh71QQ82Qbe_L8G_TU5svA_nnFKCB4hU6sNWnMCo0JblorKU-ghOn7HzLI0jLdfTkQ7QIpCYHLJjniWiqvMRUnAlIXvtDtZ7Gb7BQ5hta3tiVpPAe3fqWWM8aViCQSce8ynj-RFLt0HYqSPYWLK2WXufvDXn5Z4j3Djk8Twa64ohx9-phc7eZXRz1RqH2gG7A1Uyrgep4XiHpUWEtL1zhXC3zlJ9NudAuJYikKVtdxXwT8fVHPnXi0KVpsmZAkfT2wZqdd4uWGRbBzneyR8j15oksOlWoHZ084hsD4wC7zC-qEnroZQq-1ARj29_U3YvVO_07NAKKhcV-1is6fScq_dc37cK0QWkaqvZnK3j-t8LL823e4DWcsi3Qf7k8TDtVTPBxHOaNnfpXegiHKURmQ_DMea8djN_39BnjzQ6NGKp8v7eyv8J7aD81m24uUb7BKiX1B2o9NZQY_GMVgBtZ5_Y8cuEWng0JqOZIHD6i9ZnoAlvOwwU2H1ooV-L4p1oNINP09lX48QnC-BE3_nT-EKi_HEggbuZHB7HOsAYZMi3o7S-AaSP70aQd3JoOIx6lJ0RgB-PzQbNtERrb6hmPU1DMsWf4LAbSWQRNkNsiPTFCwAM_D5U9XmUkpQIino-EQBQtFzsYuQF5jN63EQqmIY_p-SO_0DIMNv3Bu60LxCrqT9sgpIoX1ntF9qyJNwbb1cYDrLf9GhtrIwjS5sn0wHFtynoGkbm0DlzJXjh6a93CKEZX70O5ijFshnd5qNtIrVnFt_B_QN7gjZ0IK-QlzvrtMj1gj2K8TY1r2TtwRn4XyD9rBIhRQ8HQPF0-Ici6yzN7hD5eTCRTOEpYuL5EY7LaAsCo7mhcBTc7eb89SmitLSqDXCzsZI8MyFHG1VdvdTHv-qZZmPpWvMGscuMO853EHuPxs-8wW3TACew8AJA27jmUr5ds8eOKhQmtT4J5T6GiXjOQlk4LfPEInf4sOePEkKOYNT_IZqErqG08q6stWrtrUP-fsPq7wr34ySh84jD2xXaoEkYsemTQucyzhYPhvRlQFZgwD0Ld5Mx6GFA12h5oUx4DHHDBYZ1B4bcj3P7scVF-wwnRsibZL5ep5OJhkGegp0lTmOjNCG5K9mKv34JKdZ2-e2UGzsHfwZV-CKKtQ1NouQYAjuwDVAyfVaSwJv6MPnTAisa_-PC3NhO6bMShWtx90DNzH7Ho7Sj0UIUA0rRRfVaGqDakUjOx_atbSP5rYfDXKZHPlq1T2LsWrzDOj1N5mx1JyVEuedlpeQpvjTIWM29GZktF8n70RrBYEQmUxyNSSBkVI_XJ3aq55Y3n8vaFOtKRRWT8AsNFwjTjrwYhas6-uVCWBo9giK9NNosNmNAhBmo92XhE1iUUOFU49lVTEdheALKipw6Lw6NNzWDEhE0hJZUyUE4ynSqR1aKut8iUKub79B786ru9aGFB0DOoAFtS9gm55UzVRkc0uEfrRHQ6CPa1HwH_KjBfm550UIdECPJ_9Rp0NaoBHIwL2_5zI_Ees_oLuys9pIGGEYpd0VpGeW8drrJCKeFg7b3Sl33DiM8H-NI9v8PWW1JrYMk__luoj1v-GU2Bh2pHus-gK-WYAF13d2JRqUI4GGGs9TDSKziSamxZtXEtdEJtrxgnCE9B1rhSryLoWWGc3ClBilRZ5kGnR3n69sLE6i3rr6Zu6byMhLLtah4jg2cTU5pNibFmakRReM_oVriiZnVLemLcfTYIAuDwXbb_GOrjSBofJ7RZjdBNldm7uNDejRcflVToNBT6rnVXbca-aEFFN4nefGQnJH3VRYFjAAmExnQ2h-et6Dm6BU4NeDqnEJSspGy32GZwc-j5kOEIYamdXdHFAedgnZUw_dPuQEQ-bNdvjyQQImI3ZmvABKQKMVSDYWjPAHzPJNtzhZ1MA-aeDFEvZ4WtuQaw-Af3KMvnPhbucB0cQzJX4_tQxsXuP6CvfzCjmBPWhqM3gRdxKcpiukurRpvQv7g540zdpiXLwzhCKGGWTXpmiuhz_QYpooU-ZrVLkyvk7A7BI-SoEOfulWDSVWD2klxOwJxHQp7--1CudJDvOGSNJzuHsx4LDvKmpS0rqSly2K51NBf5LQTWlajjZJzkbbRh2KKrm7YWIBNFcBTVfEgtcz_kNexEWKIa4zGYv_a-xzKybJQvj9Bl_R_Udtbtdl0ixPGqfQl8k_h3f0OLUe64AyLjMYtJO_NR6wXbfJaMnFkdHpyFUPLGsPLcZ0lG_61jL1xper_dX9FFbEmeFFKYO4AJ3lhRrh2_zB5h_g17Fh0b3rZF-roALiUfRjaWjm1B9uLWvzL6aPWesXUUUBxfGOhoNcXXQ10M1XD0vlaBOflqnnaLg37xYyue3ouia956koeZKkxREUAbksWCuYfAES3xs1SZiAoLbndTAhR2Y5GUJpSSba0PpFUlJSl_fwpT0_XD1qblCDjlxdwRdz4s6DCVMHUC2AopcpHbv73IMgMs2NuIaj6dmmFiE0ztlbphItj1-AeBerGS0Hc64Dazl7SnT-hPod8jugroHCe82tIGLdbquHErq0RwJZBI7T5Fa3QliyTP9fWbYCWe_lsUn9UPxUG8DIVwHiu7-KWx6EwfUjK-3CQ6MpQ3hMGUeBlniAiPqYwLYT_BoCqiST08If-2fU6CnhppkC7j6VAbIi8mEtvhcyZEimk1MjwEGvUVaa__17mg4GE50K9Nv1Ui_LYWVpHqkSN8KbMfjusp5O4fWenfm76BdD11EbHqsP21y6rS2EcZNvA7zAUmgWhX_XWPx-bucc8oXmMIZ1DeLI68G2uCk_lOVNaH30PFTJCNUZ66BLowOhyuq1VjUiBKZNLsEP8QlEQmNa6HyOZPV_ktE1WFCpVFVEnypUFtRyvwYOSfL3D-l8xTQOR8xqVTjcnT6JGvMBnxL63_dKDscLSNuBejVaI_FWcKJkVu3hNKEAp2ku0873ZqX406mlMoRB4IutNTHHwtjNwDh6vlC9H2xwqYSLgV9enjE6_1qRrNwuJr92ooGxNPsTxl-QVIBhZvQoCJAGpOzN-p_F_j9FZQfJEdh0H9yDeKbuM7KWwmwEz3_6vXkS6fOmJbMd0uaAb0ZGzfCGObxiLYfRxSfVjK78sg-V0sHqctxo5OELebNcBbGJE4g-R7dmfOaDXR1PS2CawWUpa67iJIO19JHVmm5HpWVnwiawDV60XkD7NENKDo5i-9m2BLMnjRz8u6ahnNcBjOVHo7SVI3VKSepqgY8HCz8HwMbwjgH0O-dHOGM9jYMuPqFgeKBkKhnkMKidijpP-O4gfopmYDewtdJz3WZgrOFmfgBbuR5p66WX3a_CvjRPdWMO8A0MhdwnKGTb3gGZPA5vIfyfuMk_fK3N3qfKEgCS-rbh-DiR_9XybkMPCxoF3Vi9UCEECjMNpZTbr4XFG2tkisMgoMg6OBeRAVYoSh4JsXFgoT7bbUTC8tRm4A8mXxN4TRQQD5k_MhAitDYEtKh5ahjoxMSBH-RrjA69yOq50FLq2L9rGE_EwegVKhH6ZY_fFhaCscCp1xER0_2MZ21lnjZE_ptLxnRAyVmiZbfuRFm8wn-qsjbJPozP7Uv4EMWaIuSvW5lwNDEeYDzTlzV7HQpnKG7W1kLMeGQtL2qhaOIyeHcwrDLxh1YpdPMc-ZpObowoMWKpqYqXFs3_7GFnNMG3_29ZMhMSloa75mrrkXFK5R6Cf6MMeQtVCq84uS5VNbbfKnU-nwIsMqdooAmRK8dhuI1S4w1z4V1pwa6uUzsn-YyU8DYo64XtaOk9LcqfYEAx24vhkSnqIalr1_v4L3L2CJi9BfxcZkv1wDcedRlyiNFctIXnMNRnxGCrkRlfK5QPxjIWXFecJAC-PfE6R8lPkSyZr3BzLMAhU0HnMm2GaU8LjwrSYqSVh7U6VhxhPXyPUZitJMxJ9zT-zacuiBacCI2vesB4aKAzyAOzUYiQ6z7DA7wXmfPGrjBkqPEzki9MzP2ciwODHZtje-XFQG1wk0t8CRdMF8sA6GLLxQxY-cWOBdrV2b5m6_90liZoHGvuzAATXtngBjLSEr7fv96xubxI2ghFpoPx-i9Q6sNZhGhjJaWrjA-oeTitDLC4Lh8sYV9YDdKxOqxw4csfDGE5yc4YhWP2gJq602xQafOm10Zqwj0H_fF3mctc3tuxRjSA6_jwyhAZzJaZ56X5RNwA8cL77K8LkbB6CEpJuRcC-gXAQQT7o0AHE6KmOySQt4wInnonOLsWuslZMh2yY_uLvvWAxqm67IMSUd_Lly2Zmvvhv0GHS9vzd6lAcZVbTIgE3cSgpXYCVGpKDyGq5_ZsSIqF4XrZXmDS8n7ZoplkAPCJ5gxHHtrBD5fQ5N_bP8x0lIIOpKFbV7O44vtva3bElL_kzEMIxXXFkAV-jbi9LDG2fOmFTrmt-8pk5PnSyM2FhhStFP5bRSmNb9cOY28E92HHVjfkA9vrYIeC8lg8XC0oBryPZ5JfB5FYLDd9mymijzZQi6hLUXELnV4fVWQPbLYuaPyUfCvUEY_zgLkmpj3fL41AY2sU4-no__dQel48oDzRZo4BbvY7m3_0DySiynAMmuX3UZHCt4AeFTwBtnARXbZTeibfNoYevpIzYBCUjWnKDWjEHyeraMz4tGrx2NqDNV5YiMTNW7oV1Asilw5UHOleXKSV76h0PFBjKXk9DNlPt1pUIdo5l-Lktu9jtebipJGFEpvRAzOFUV7QMl1DuyRJQ8KR_U6CPRbyZZJibiBbk7id4sqBUgsv2grIor7GVSbowrc8cOsSE0LewDjyUVRFrxQsiAUjm5rPki7D6FcJSa2noitUqNANQFtI9fpJQDpzLJAHSlHNee-8oZ8pDhwtiUfNWAXniOSzmEIcITDBrdrEb6CHzE7G_dV6jx9iSN9jlmhw03s9zmp7gqyg2ThIKdp6sTpzZhlaDq1Yp9YBD02cuORhN4wDYo2YQ0EevBYDMaWsQWE4kXVJBofpS4t6-PNtuNsFmLdq8nK17NAPbNywoWNbW2MEQrjQ9e-hCzLZ2Lp6Va8mDlBL9snxCXxhDnoDSl5Al8lK0diOtUpwrHTV5YATN6xmpuxQb8Xr9OhT0-8pVTIhd04ExST_FVoE2aBaXJulS8Kcq55NqWt8QCrXLtTEzSBMwbk4cIb7ZZ0AuTjkeXYxgOCpbspShBh6AV0geIAoADHPGdEuHcrQplqZM_5WFtLKiRG2HQfFweYWlysmQK2V0dnvrdRm6mFvXr36XRtEHHzXU72X2h8NGVFfr1Znk1La84kCdeEYiZ50R8gIhah0O_HhzipT04qZ6c_gZ5gy0aTvfd2YJaG4XwhzfO_RRhVnElZUmY2o5ZBqeok51geUoyWrv1t4MUeJkphXgzDGwmnUJnUWuN_xSiG_CM4I6KeJ-zVL8n5r3MVV5errr62IdjrT4Tiz5Dc-343UTdUs3AXKAA1mPksm48Yt18jSya9yXrYkLp9gJROSjWj9qc6AaS-ONZrgx__yuXif9dydxBideqTQOZ4F7M8rtcuPIqVxVzg-s3sFt5KdpktcpEWpbNiinXOQJ5GoGat8QMPMDXo2DopvSH--MHtpV4Ds50GLvNYVpllHoIQ9yeilrmKwedtnv8Ll_h4EuenrWe0AskRvIxpsFtYfzbh9-pHDG9DTLmDUDxMvAlOARn2MK4cVgv8HXO9Ftghfr9dsmT5-yPxssRHi5SM9FTZNXkOzkSQbb0UsjHgFo-iUSvLMi_oF0U_-9hhbaPoJIQz_Xp2WnsJTUoll03-rosCEfPF1hdSy1CIr_xXrKr_-p39B_4PdYxRYSYAtlZUKdQ-PJyETFC3lOsvXXJUPyct8l40iC0kPdeC-qtSUTTDtfMAYf9LPiNdmokPFesYa1eozvmjp6_1Rj5VzSB70AjEMe28trMoH7JjUmsd_iMlNAcBfyDA81l_bzW-nDc2zIqec9gm9Bd2ICaRohoJu_94N2OFYTxmLX5q9sF6B41MXLax8UM6BQS6FMjB0xFDBpjOWrJ_2oP5kDVt_RX0r3xlKQ_vxJ9twylJSmPXp_StNIeB2IbGy9HvYOuLfP9IwTUAB4wstQT6CsbQ_RlaF82WuDxeDftQyfph6TpTyLD-k4ffuiGmSPOU_RboLbKfvp7KodYbwo2GMbAYivaSgrIPR0uDOWiqoON7AkxDCv68gApUH7qxGnIdF3HsLyNQtpPZae0DRtO5td2j6q6xvGKDFc7bavX9dl99sHcgCPiXcL8S1fGUhFGiPq11PVeD367v2fqv7QhBTfNUgLlR2Ft6lo-eJmDA2jXUfMZGbIggN-2q1BKB0Vpe7Pw0=",
+      "status": null
+    },
+    {
+      "id": "msg_0b47d235f12f763d00690590e312dc8194b18d4ff894acc214",
+      "content": [
+        {
+          "annotations": [],
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    # Use the builder API to both create and append the instruction to the schedule\n    pulse.shift_phase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions\n```\nfix_description: The original code instantiated a ShiftPhase instruction class directly, which does not add the instruction to the schedule within a pulse.build context. Replaced it with the builder function pulse.shift_phase(...), which appends the instruction to the schedule and supports Parameter, ensuring the schedule contains a ShiftPhase with the parameter.\n---",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "background": false,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_key": null,
+  "reasoning": {
+    "effort": "medium",
+    "generate_summary": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 922,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 995,
+    "output_tokens_details": {
+      "reasoning_tokens": 832
+    },
+    "total_tokens": 1917
+  },
+  "user": null,
+  "billing": {
+    "payer": "developer"
+  },
+  "prompt_cache_retention": null,
+  "store": true
+}

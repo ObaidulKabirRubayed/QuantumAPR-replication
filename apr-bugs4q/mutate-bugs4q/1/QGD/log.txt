@@ -1,0 +1,113 @@
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/1/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 15502
+Job started at 2025-09-09 16:56:06
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/1/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 16370
+Job started at 2025-09-09 17:27:57
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/1/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19139
+Job started at 2025-09-09 17:31:31
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/1/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19523
+Job started at 2025-09-09 17:54:50
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/1/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19796
+Job started at 2025-09-09 17:58:24
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00101 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     pass
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00861 s] survived
+   - [#   2] QGD buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     pass
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01044 s] killed by test_b1 (test_b1.Test)
+[*] Mutation score [0.15718 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 20073
+Job started at 2025-09-09 18:03:39
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 18:03:40
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00073 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     pass
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.03592 s] survived
+   - [#   2] QGD buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     pass
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.06775 s] killed by test_b1 (test_b1.Test)
+[*] Mutation score [0.72168 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 27563
+Job started at 2025-09-09 22:28:03
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:05
+DONE!

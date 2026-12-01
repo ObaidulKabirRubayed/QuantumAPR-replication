@@ -1,0 +1,1 @@
+The initial_layout mapped two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit (12). This invalid layout created issues during transpilation, leading to a "not a DAG" error. Updated the layout to ensure each virtual qubit maps to a unique physical qubit (changed qreg[5] to 15).

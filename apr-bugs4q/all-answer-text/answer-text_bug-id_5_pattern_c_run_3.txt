@@ -1,0 +1,19 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+
+# from_qasm_str is a classmethod that returns a new QuantumCircuit
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+```
+fix_description: The code incorrectly called from_qasm_str on an instance without using its return value. from_qasm_str is a class method that returns a new QuantumCircuit and does not modify the existing instance. Updated the code to call QuantumCircuit.from_qasm_str(qasm) and assign the returned circuit to qc, ensuring qc.qasm() prints the expected QASM string.
+---
+

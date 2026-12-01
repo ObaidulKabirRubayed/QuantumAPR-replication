@@ -1,0 +1,1 @@
+Replaced the unsupported simulator "wait" instruction (which has no decomposition on Aer backends and raises NotImplementedError) with a barrier, a no-op operation supported by simulators. Also removed outdated imports from qiskit.extensions.simulator and simplified imports to avoid reliance on deprecated modules.

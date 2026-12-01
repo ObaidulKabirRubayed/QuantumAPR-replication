@@ -1,0 +1,1 @@
+Replaced direct construction of the ShiftPhase instruction (which does not append to the builder context) with the builder API call pulse.shift_phase(...), ensuring the instruction is added to the schedule and retains the Parameter value.

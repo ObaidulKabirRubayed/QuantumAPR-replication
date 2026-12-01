@@ -1,0 +1,1 @@
+The original code constructed a ShiftPhase instruction object but did not append it to the schedule, resulting in an empty instruction list. Replaced direct construction (pulse.ShiftPhase(...)) with the builder primitive (pulse.shift_phase(...)), which correctly appends a parameterized ShiftPhase instruction to the schedule.

@@ -1,0 +1,27 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_40 ''
+  mutations:
+  - lineno: 34
+    operator: COI
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_40.py
+tests:
+- name: test_b40
+  target: null
+  time: 0.3381056785583496
+time_stats:
+  create_mutant_module: 0.16981887817382812
+  create_target_ast: 0.010516166687011719
+  mutate_module: 0.21897172927856445
+total_time: 0.6536657810211182

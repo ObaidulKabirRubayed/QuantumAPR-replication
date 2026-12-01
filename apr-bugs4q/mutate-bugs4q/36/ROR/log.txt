@@ -1,0 +1,28 @@
+[*] Start mutation process:
+   - targets: buggy_36.py
+   - tests: test_b36.py
+[*] 1 tests passed:
+   - test_b36 [0.00149 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_36: 
+--------------------------------------------------------------------------------
+  20:     result = job.result()
+  21:     outputstate = result.get_statevector(circuit, decimals=3)
+  22:     print(outputstate)
+  23: 
+- 24: if __name__ == '__main__':
++ 24: if __name__ != '__main__':
+  25:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.14298 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 26361
+Job started at 2025-09-09 22:27:38
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:27:39
+DONE!

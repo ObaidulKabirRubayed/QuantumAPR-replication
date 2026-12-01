@@ -1,0 +1,38 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_14 ''
+  mutations:
+  - lineno: 15
+    operator: LOR
+  number: 1
+  status: timeout
+  tests_run: null
+  time: 10.038094282150269
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 15
+    operator: LOR
+  number: 2
+  status: timeout
+  tests_run: null
+  time: 10.008343935012817
+number_of_tests: 1
+targets:
+- buggy_14.py
+tests:
+- name: test_b14
+  target: null
+  time: 0.4748268127441406
+time_stats:
+  create_mutant_module: 0.0004892349243164062
+  create_target_ast: 0.0009503364562988281
+  mutate_module: 20.14927387237549
+  run_tests_with_mutant: 20.04777979850769
+total_time: 21.091834545135498

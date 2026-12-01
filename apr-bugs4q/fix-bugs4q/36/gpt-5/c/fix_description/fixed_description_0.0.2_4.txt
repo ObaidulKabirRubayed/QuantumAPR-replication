@@ -1,0 +1,1 @@
+The error occurred because QuantumCircuit.wait is not available and the legacy "wait" instruction has no decomposition for simulators. Replaced the unsupported wait with a barrier (a no-op that transpilers ignore and simulators accept) and removed invalid simulator extension imports, using the standard Qiskit API instead.

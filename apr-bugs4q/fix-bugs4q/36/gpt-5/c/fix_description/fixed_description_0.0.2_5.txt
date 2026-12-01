@@ -1,0 +1,1 @@
+Removed the unsupported 'wait' instruction (and the deprecated simulator extensions import) which caused AttributeError/NotImplementedError on simulators. Replaced it with a barrier (no-op for statevector/unitary simulators) to preserve intent, and addressed qubit targeting explicitly with qubit[0].

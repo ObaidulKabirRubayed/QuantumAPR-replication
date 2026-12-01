@@ -1,0 +1,31 @@
+[*] Start mutation process:
+   - targets: buggy_28.py
+   - tests: test_b28.py
+[*] 1 tests passed:
+   - test_b28 [0.00054 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_28: 
+--------------------------------------------------------------------------------
+  1: from qiskit import *
+  2: 
+  3: def main():
+  4:     circuit = QuantumCircuit(1)
+- 5:     circuit.iden(0)
++ 5:     pass
+  6:     print(circuit)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.15273 s] killed by test_b28 (test_b28.Test)
+[*] Mutation score [0.42746 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 27787
+Job started at 2025-09-09 22:28:08
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:09
+DONE!

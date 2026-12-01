@@ -1,0 +1,1 @@
+Replaced the removed QuantumCircuit.iden() call with QuantumCircuit.id(), which is the current method for applying the identity (IGate) in Qiskit.

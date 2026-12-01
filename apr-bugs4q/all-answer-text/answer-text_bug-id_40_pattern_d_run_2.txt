@@ -1,0 +1,30 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.visualization import *
+#Creating a quantum circuit with two qubits
+qc=QuantumCircuit(2)
+
+# Prepare |01>: first qubit stays |0>, apply X to second qubit to set it to |1>
+qc.x(1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+#Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0,1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+#display(qc.draw()) 
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+```
+fix_description: Replaced invalid initialize calls with a unitary preparation. initialize expects a statevector (e.g., [1,0] or [0,1]) and is non-unitary, which the unitary simulator cannot handle. To set |0> on qubit 0 and |1> on qubit 1 while remaining compatible with the unitary simulator, removed initialize/reset and applied an X gate to qubit 1.
+---

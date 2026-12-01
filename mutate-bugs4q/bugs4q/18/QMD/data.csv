@@ -1,0 +1,2 @@
+target,test,number_of_tests,time_to_run_tests_on_non_mutated_code,time_to_create_targets_ast,time_to_create_mutated_modules,time_to_run_tests_on_mutated_modules,time_to_generate_mutated_asts,time_to_mutate_module,total_time,mutation_id,line_number,operator,status,killer,exception_traceback,number_of_tests_executed,time_to_run_tests_on_mutated_module
+buggy_18.py,test_b18,1,0.27648258209228516,0.003264188766479492,0.0002551078796386719,0.01894402503967285,0.03832530975341797,0.060788631439208984,0.34137988090515137,1,10,QMD,survived,,,1,0.018405675888061523

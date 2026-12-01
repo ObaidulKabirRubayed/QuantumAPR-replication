@@ -1,0 +1,1 @@
+The error occurs because a QuantumCircuit containing another QuantumCircuit cannot be directly converted to a gate when creating a controlled unitary. The fix converts the nested circuits to Instruction/Gate objects first using to_instruction() (or to_gate()) before appending and controlling. This ensures the outer circuit can be converted and controlled without errors.

@@ -1,0 +1,1 @@
+Replaced the deprecated/nonexistent Result.get_data usage with Result.get_counts to access measurement results. Aggregation now uses counts.get('1000', 0) and counts.get('1100', 0) to avoid KeyError, and a safe division guard prevents division by zero when computing p.

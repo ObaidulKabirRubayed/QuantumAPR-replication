@@ -1,0 +1,4 @@
+{
+  "fixed_code": "",
+  "fix_description": "The original implementation applied the base gate to the target qubits by using node.qargs after the control, which combined with DAGCircuit.substitute_node_with_dag's index-based wire mapping, caused the control wire to be incorrectly mixed into the base gate. The fix constructs the sub-DAG with the same qregs as the original DAG and applies the base gate to the sub-DAG wires at positions 1..N-1 (i.e., unctl_dag.qubits[1:]). This aligns with the index mapping so that, upon substitution with wires=node.qargs, the base gate correctly maps onto the original target qubits and leaves the control idle. The duplicate initialization of unctl_dag was also removed to avoid confusion."
+}

@@ -1,0 +1,1 @@
+QuantumCircuit.ccx (and similar helpers) don't accept label/ctrl_state. Replaced direct ccx/cx calls with controlled X gates built via Gate.control, which supports both label and ctrl_state, and appended them to the circuit. This preserves the intended behavior without raising TypeError.

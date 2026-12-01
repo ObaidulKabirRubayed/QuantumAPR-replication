@@ -1,0 +1,1 @@
+Qiskit returns counts with bitstrings ordered from the highest to the lowest classical bit (big-endian), while qubits are indexed little-endian (q2 q1 q0). The original measure([0,1,2],[0,1,2]) produced '011'. By reversing the classical bit mapping to measure([0,1,2],[2,1,0]), the output string aligns with the expected '110'.

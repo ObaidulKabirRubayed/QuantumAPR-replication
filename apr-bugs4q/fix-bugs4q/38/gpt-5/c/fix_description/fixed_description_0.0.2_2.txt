@@ -1,0 +1,1 @@
+Multiple save_statevector calls used the default label "statevector", causing a duplicate-key error. Assigned unique labels to each save_statevector call and retrieved the results via result.data(0)[label] instead of get_statevector(), which only returns a single statevector.

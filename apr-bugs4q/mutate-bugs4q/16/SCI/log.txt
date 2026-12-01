@@ -1,0 +1,174 @@
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+Traceback (most recent call last):
+  File "/usr/local/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 62, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 66, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 77, in run_mutation_process
+    test_modules, total_duration, number_of_tests = self.load_and_check_tests()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 93, in load_and_check_tests
+    for test_module, target_test in self.test_loader.load():
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 57, in load
+    results += self.load_single(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 67, in load_single
+    return self.load_file(full_path)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 103, in load_file
+    return self.load_module(module_name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 143, in load_module
+    module, remainder_path, last_exception = self._split_by_module_and_remainder(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 164, in _split_by_module_and_remainder
+    module = importlib.import_module('.'.join(module_path))
+  File "/usr/local/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 983, in get_code
+  File "<frozen importlib._bootstrap_external>", line 913, in source_to_code
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/src/bugs4q/16/test_b16.py", line 21
+    ``
+    ^
+SyntaxError: invalid syntax
+[ERROR] Command '['mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'SCI', '--report', '/src/mutate-bugs4q/bugs4q/16/SCI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/SCI', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 18967
+Job started at 2025-09-09 17:31:28
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 78, in run_mutation_process
+    test_modules, total_duration, number_of_tests = self.load_and_check_tests()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 94, in load_and_check_tests
+    for test_module, target_test in self.test_loader.load():
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 57, in load
+    results += self.load_single(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 67, in load_single
+    return self.load_file(full_path)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 103, in load_file
+    return self.load_module(module_name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 143, in load_module
+    module, remainder_path, last_exception = self._split_by_module_and_remainder(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 164, in _split_by_module_and_remainder
+    module = importlib.import_module('.'.join(module_path))
+  File "/usr/local/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 983, in get_code
+  File "<frozen importlib._bootstrap_external>", line 913, in source_to_code
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/src/bugs4q/16/test_b16.py", line 21
+    ``
+    ^
+SyntaxError: invalid syntax
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'SCI', '--report', '/src/mutate-bugs4q/bugs4q/16/SCI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/SCI', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 26966
+Job started at 2025-09-09 22:27:50
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 78, in run_mutation_process
+    test_modules, total_duration, number_of_tests = self.load_and_check_tests()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 94, in load_and_check_tests
+    for test_module, target_test in self.test_loader.load():
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 57, in load
+    results += self.load_single(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 67, in load_single
+    return self.load_file(full_path)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 103, in load_file
+    return self.load_module(module_name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 143, in load_module
+    module, remainder_path, last_exception = self._split_by_module_and_remainder(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 164, in _split_by_module_and_remainder
+    module = importlib.import_module('.'.join(module_path))
+  File "/usr/local/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 983, in get_code
+  File "<frozen importlib._bootstrap_external>", line 913, in source_to_code
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/src/bugs4q/16/test_b16.py", line 21
+    ``
+    ^
+SyntaxError: invalid syntax
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'SCI', '--report', '/src/mutate-bugs4q/bugs4q/16/SCI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/SCI', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 33066
+Job started at 2025-09-10 10:32:46
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[*] 1 tests passed:
+   - test_b16 [0.56571 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.62590 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 68, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'SCI', '--report', '/src/mutate-bugs4q/bugs4q/16/SCI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/SCI', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 33479
+Job started at 2025-09-10 10:37:09
+Running on: 0b461f1c8700

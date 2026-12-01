@@ -1,0 +1,1 @@
+The original measurement used identical permutations for qubits and classical bits ([1, 0, 2] -> [1, 0, 2]), which is effectively an identity mapping and produced counts {'001': 1}. To reflect the intended permutation where qubit 0 is measured into classical bit 1, the measurement is changed to qc.measure([0, 1, 2], [1, 0, 2]), yielding the expected counts {'010': 1}.

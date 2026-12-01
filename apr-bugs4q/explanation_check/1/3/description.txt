@@ -1,0 +1,1 @@
+Replaced unsupported QuantumCircuit.ccx(label=..., ctrl_state=...) call with explicit controlled XGate constructions. By creating controlled versions of XGate and appending them to the circuit, we can pass both label and ctrl_state reliably, even for gates whose QuantumCircuit methods don’t accept these parameters.

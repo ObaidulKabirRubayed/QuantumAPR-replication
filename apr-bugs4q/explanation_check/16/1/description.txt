@@ -1,0 +1,1 @@
+Removed the measurement and classical register from the circuit before running the statevector simulator. Measuring collapses the GHZ superposition to a basis state, which caused the incorrect final statevector. Now the simulator returns the expected superposition (|00000> + |11111>)/sqrt(2).

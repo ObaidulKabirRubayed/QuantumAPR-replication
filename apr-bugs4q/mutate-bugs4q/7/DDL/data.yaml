@@ -1,0 +1,16 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations: []
+number_of_tests: 1
+targets:
+- buggy_7.py
+tests:
+- name: test_b7
+  target: null
+  time: 0.08949518203735352
+time_stats:
+  create_target_ast: 0.004839181900024414
+  mutate_module: 0.016872406005859375
+total_time: 0.18037915229797363

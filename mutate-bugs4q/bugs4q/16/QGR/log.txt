@@ -1,0 +1,1071 @@
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/16/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19223
+Job started at 2025-09-09 17:31:33
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 78, in run_mutation_process
+    test_modules, total_duration, number_of_tests = self.load_and_check_tests()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 94, in load_and_check_tests
+    for test_module, target_test in self.test_loader.load():
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 57, in load
+    results += self.load_single(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 67, in load_single
+    return self.load_file(full_path)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 103, in load_file
+    return self.load_module(module_name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 143, in load_module
+    module, remainder_path, last_exception = self._split_by_module_and_remainder(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 164, in _split_by_module_and_remainder
+    module = importlib.import_module('.'.join(module_path))
+  File "/usr/local/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 983, in get_code
+  File "<frozen importlib._bootstrap_external>", line 913, in source_to_code
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/src/bugs4q/16/test_b16.py", line 21
+    ``
+    ^
+SyntaxError: invalid syntax
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/16/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/QGR', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 28221
+Job started at 2025-09-09 22:28:18
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 78, in run_mutation_process
+    test_modules, total_duration, number_of_tests = self.load_and_check_tests()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 94, in load_and_check_tests
+    for test_module, target_test in self.test_loader.load():
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 57, in load
+    results += self.load_single(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 67, in load_single
+    return self.load_file(full_path)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 103, in load_file
+    return self.load_module(module_name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 143, in load_module
+    module, remainder_path, last_exception = self._split_by_module_and_remainder(name)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 164, in _split_by_module_and_remainder
+    module = importlib.import_module('.'.join(module_path))
+  File "/usr/local/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 983, in get_code
+  File "<frozen importlib._bootstrap_external>", line 913, in source_to_code
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/src/bugs4q/16/test_b16.py", line 21
+    ``
+    ^
+SyntaxError: invalid syntax
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_16.py', '--unit-test', 'test_b16.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/16/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/16/QGR', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 33072
+Job started at 2025-09-10 10:32:46
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_16.py
+   - tests: test_b16.py
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[*] 1 tests passed:
+   - test_b16 [0.41972 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.tdg(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01753 s] survived
+   - [#   2] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.x(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 1.+0.j]
+[0.01407 s] survived
+   - [#   3] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.s(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.01821 s] survived
+   - [#   4] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.id(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01244 s] survived
+   - [#   5] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.z(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.01208 s] survived
+   - [#   6] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.t(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01247 s] survived
+   - [#   7] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.y(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j
+ 0.000000e+00+0.j 0.000000e+00+0.j 0.000000e+00+0.j 6.123234e-17+1.j]
+[0.01287 s] survived
+   - [#   8] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.i(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.01203 s] survived
+   - [#   9] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.sdg(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.01183 s] survived
+   - [#  10] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   4:     qr = QuantumRegister(5, 'qr')
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+-  8:     ghz.h(qr[0])
++  8:     ghz.sx(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+--------------------------------------------------------------------------------
+[0.70710678+0.70710678j 0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j         0.        +0.j
+ 0.        +0.j         0.        +0.j        ]
+[0.01150 s] survived
+   - [#  11] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.cy(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01403 s] survived
+   - [#  12] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.iswap(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.01466 s] survived
+   - [#  13] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.dcx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.01353 s] survived
+   - [#  14] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.rx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.00878 s] killed by test_b16 (test_b16.Test)
+   - [#  15] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.u1(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.00756 s] killed by test_b16 (test_b16.Test)
+   - [#  16] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.rz(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.00645 s] killed by test_b16 (test_b16.Test)
+   - [#  17] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.ch(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[1.+1.11022302e-16j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j]
+[0.01317 s] survived
+   - [#  18] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.ry(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.00588 s] killed by test_b16 (test_b16.Test)
+   - [#  19] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.swap(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 1.+0.j 0.+0.j]
+[0.01154 s] survived
+   - [#  20] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.p(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.00528 s] killed by test_b16 (test_b16.Test)
+   - [#  21] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.cz(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[1.-6.123234e-17j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j]
+[0.01245 s] survived
+   - [#  22] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.ms(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[10.01369 s] timeout
+   - [#  23] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   5:     cr = ClassicalRegister(5, 'cr')
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+-  9:     ghz.cx(qr[0], qr[1])
++  9:     ghz.csx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+--------------------------------------------------------------------------------
+[0.04239 s] survived
+   - [#  24] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.cy(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.01859 s] survived
+   - [#  25] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.iswap(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[1.-6.123234e-17j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j
+ 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j 0.+0.000000e+00j]
+[0.01905 s] survived
+   - [#  26] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.dcx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.01130 s] survived
+   - [#  27] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.rx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.00599 s] killed by test_b16 (test_b16.Test)
+   - [#  28] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.u1(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.00631 s] killed by test_b16 (test_b16.Test)
+   - [#  29] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.rz(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.00974 s] killed by test_b16 (test_b16.Test)
+   - [#  30] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.ch(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.01646 s] survived
+   - [#  31] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.ry(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.00598 s] killed by test_b16 (test_b16.Test)
+   - [#  32] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.swap(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.01628 s] survived
+   - [#  33] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.p(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.00543 s] killed by test_b16 (test_b16.Test)
+   - [#  34] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.cz(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.01157 s] survived
+   - [#  35] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.ms(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[9.99606 s] timeout
+   - [#  36] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   6:     ghz = QuantumCircuit(qr, cr)
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+- 10:     ghz.cx(qr[1], qr[2])
++ 10:     ghz.csx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+--------------------------------------------------------------------------------
+[0.03699 s] survived
+   - [#  37] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.cy(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.01095 s] survived
+   - [#  38] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.iswap(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.01318 s] survived
+   - [#  39] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.dcx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01256 s] survived
+   - [#  40] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.rx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.00583 s] killed by test_b16 (test_b16.Test)
+   - [#  41] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.u1(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.00504 s] killed by test_b16 (test_b16.Test)
+   - [#  42] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.rz(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.00484 s] killed by test_b16 (test_b16.Test)
+   - [#  43] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.ch(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.01235 s] survived
+   - [#  44] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.ry(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.00492 s] killed by test_b16 (test_b16.Test)
+   - [#  45] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.swap(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.01554 s] survived
+   - [#  46] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.p(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.00552 s] killed by test_b16 (test_b16.Test)
+   - [#  47] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.cz(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[0.01143 s] survived
+   - [#  48] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.ms(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[10.00555 s] timeout
+   - [#  49] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   7:     
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+- 11:     ghz.cx(qr[2], qr[3])
++ 11:     ghz.csx(qr[2], qr[3])
+  12:     ghz.cx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+--------------------------------------------------------------------------------
+[1.-1.17756934e-16j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j 0.+0.00000000e+00j
+ 0.+0.00000000e+00j 0.+0.00000000e+00j]
+[0.02862 s] survived
+   - [#  50] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.cy(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.01153 s] survived
+   - [#  51] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.iswap(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.01462 s] survived
+   - [#  52] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.dcx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[1.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j]
+[0.01110 s] survived
+   - [#  53] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.rx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.00563 s] killed by test_b16 (test_b16.Test)
+   - [#  54] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.u1(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.00496 s] killed by test_b16 (test_b16.Test)
+   - [#  55] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.rz(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.00518 s] killed by test_b16 (test_b16.Test)
+   - [#  56] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.ch(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.01313 s] survived
+   - [#  57] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.ry(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.00486 s] killed by test_b16 (test_b16.Test)
+   - [#  58] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.swap(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.01122 s] survived
+   - [#  59] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.p(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.00523 s] killed by test_b16 (test_b16.Test)
+   - [#  60] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.cz(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.01160 s] survived
+   - [#  61] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.ms(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[10.01528 s] timeout
+   - [#  62] QGR buggy_16: 
+--------------------------------------------------------------------------------
+   8:     ghz.h(qr[0])
+   9:     ghz.cx(qr[0], qr[1])
+  10:     ghz.cx(qr[1], qr[2])
+  11:     ghz.cx(qr[2], qr[3])
+- 12:     ghz.cx(qr[3], qr[4])
++ 12:     ghz.csx(qr[3], qr[4])
+  13:     ghz.barrier(qr)
+  14:     ghz.measure(qr, cr)
+  15:     ghz.draw()
+  16:     
+--------------------------------------------------------------------------------
+[0.02800 s] survived
+[*] Mutation score [43.06097 s]: 38.7%
+   - all: 62
+   - killed: 20 (32.3%)
+   - survived: 38 (61.3%)
+   - incompetent: 0 (0.0%)
+   - timeout: 4 (6.5%)
+PID: 33488
+Job started at 2025-09-10 10:37:10
+Running on: 0b461f1c8700
+Job finished at 2025-09-10 10:37:54
+DONE!

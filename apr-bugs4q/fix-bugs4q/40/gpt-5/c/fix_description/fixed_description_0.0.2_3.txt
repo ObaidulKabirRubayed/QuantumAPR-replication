@@ -1,0 +1,1 @@
+Removed non-unitary and incorrectly used initialize instructions (qc.initialize(0,0)), which caused the unitary simulator to fail and had wrong parameter lengths. Since qubits start in |00>, we set the second qubit to |1> using the unitary X gate (qc.x(1)), keeping the circuit fully unitary and compatible with the unitary simulator.

@@ -1,0 +1,1 @@
+Removed the unsupported 'wait' gate (which causes a NotImplementedError during transpilation/simulation) and its import. Replaced it with a barrier (a no-op for simulators) to preserve intended sequencing without requiring decomposition. Also cleaned up imports to only use supported Qiskit modules.

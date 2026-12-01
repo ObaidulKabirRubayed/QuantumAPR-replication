@@ -1,0 +1,1 @@
+Replaced the invalid Result.get_data(...) calls with Result.get_counts(...) and used dict.get(...) to avoid KeyError when specific bitstrings are absent. Also updated plot_histogram to use result.get_counts with the circuit name for consistency.

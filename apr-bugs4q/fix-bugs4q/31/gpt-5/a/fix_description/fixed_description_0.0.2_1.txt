@@ -1,0 +1,1 @@
+Qiskit displays count bitstrings with the highest-index classical bit on the left (big-endian), so measuring qubits [0,1,2] into classical bits [0,1,2] shows '011' for state q0=1, q1=1, q2=0. To get the printed string '110' that matches qubit order (q0 q1 q2), the measurement mapping is reversed to [0,1,2] → [2,1,0]. This aligns the displayed counts with the expected ordering.

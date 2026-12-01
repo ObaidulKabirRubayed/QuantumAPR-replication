@@ -1,0 +1,1 @@
+Replaced the unsupported/removed QuantumCircuit.wait call with a barrier, which is a no-op for simulators and avoids decomposition errors or missing attribute issues while preserving circuit structure.

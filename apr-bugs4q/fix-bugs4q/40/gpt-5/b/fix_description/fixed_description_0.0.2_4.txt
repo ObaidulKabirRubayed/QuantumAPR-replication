@@ -1,0 +1,3 @@
+- Replaced invalid initialize calls with a unitary preparation: rely on default |00⟩ and apply X to qubit 1 to set the state to |01⟩. 
+- This avoids non-unitary operations (initialize/reset) that are unsupported by the unitary_simulator and corrects the incorrect parameter usage of initialize.
+- The circuit now runs on the unitary simulator and returns the unitary matrix successfully.

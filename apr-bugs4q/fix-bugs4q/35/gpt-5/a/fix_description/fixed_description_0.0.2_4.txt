@@ -1,0 +1,1 @@
+The initial_layout contained a duplicate physical qubit assignment (both qreg[0] and qreg[5] mapped to 12), which makes the layout invalid and caused the transpiler to fail with a DAG error. The fix ensures a one-to-one mapping and limits the layout to only the qubits used in the calibration (0, 1, 2), eliminating the conflict.

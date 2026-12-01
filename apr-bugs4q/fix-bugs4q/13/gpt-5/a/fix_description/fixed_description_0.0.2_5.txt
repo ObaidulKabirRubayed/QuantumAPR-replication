@@ -1,0 +1,1 @@
+The error occurs because control() requires all contained operations to be Gate/Instruction objects, not raw QuantumCircuit objects. Converted the nested inner_level circuit to a gate via to_gate() before appending, and converted outer_level to a gate before applying control(). This makes the construction of controlled unitaries independent of circuit nesting.

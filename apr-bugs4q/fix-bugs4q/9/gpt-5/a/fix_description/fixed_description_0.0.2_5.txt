@@ -1,0 +1,1 @@
+The instruction class constructor (ShiftPhase) does not append itself to the builder context, resulting in an empty schedule. Replaced the direct constructor call with the builder function pulse.shift_phase, which correctly records the instruction in the schedule and supports parameterized phases.

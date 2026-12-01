@@ -1,0 +1,1 @@
+Replaced non-unitary and incorrectly used initialize calls with a unitary state preparation (X on qubit 1) since the unitary simulator does not support initialize/reset. Also passed the circuit to get_unitary to avoid the "select a circuit" ambiguity. This prepares |01> and allows the unitary to be computed successfully.

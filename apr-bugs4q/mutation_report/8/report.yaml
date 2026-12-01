@@ -1,0 +1,30 @@
+- mutations:
+  - line_number: 9
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 23
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 23
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived

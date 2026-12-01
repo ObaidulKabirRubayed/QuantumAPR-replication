@@ -1,0 +1,1 @@
+Changed assign_parameters to operate on a copy (inplace=False) so the original circuit retains the symbolic global phase Parameter(x), ensuring circuit.parameters includes x and circuit.global_phase prints 'x' as expected.

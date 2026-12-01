@@ -1,0 +1,39 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 50.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_1 ''
+  mutations:
+  - lineno: 5
+    operator: QGD
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.03591513633728027
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGD
+  number: 2
+  status: killed
+  tests_run: 1
+  time: 0.06774568557739258
+number_of_tests: 1
+targets:
+- buggy_1.py
+tests:
+- name: test_b1
+  target: null
+  time: 0.0007340908050537109
+time_stats:
+  create_mutant_module: 0.00047659873962402344
+  create_target_ast: 0.0072591304779052734
+  mutate_module: 0.6576776504516602
+  run_tests_with_mutant: 0.10471582412719727
+total_time: 0.721677303314209

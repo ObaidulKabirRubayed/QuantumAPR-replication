@@ -1,0 +1,1 @@
+The error was caused by an invalid initial_layout that mapped two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit (12). This non-injective mapping leads to an invalid routing problem and triggered a "not a DAG" error during transpilation. The fix assigns qreg[5] to a unique physical qubit (15), ensuring all virtual-to-physical mappings are unique.

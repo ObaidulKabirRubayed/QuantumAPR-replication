@@ -1,0 +1,914 @@
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/7/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 15540
+Job started at 2025-09-09 16:56:06
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/7/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 16408
+Job started at 2025-09-09 17:27:58
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/7/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19207
+Job started at 2025-09-09 17:31:32
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.05357 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.y(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.01410 s] survived
+   - [#   2] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.sdg(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.01553 s] survived
+   - [#   3] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.s(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.02565 s] survived
+   - [#   4] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.sx(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.02761 s] survived
+   - [#   5] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.i(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.02692 s] killed by test_b7 (test_b7.Test)
+   - [#   6] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.id(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.01488 s] killed by test_b7 (test_b7.Test)
+   - [#   7] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.x(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01729 s] survived
+   - [#   8] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.z(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01807 s] survived
+   - [#   9] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.t(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.03215 s] survived
+   - [#  10] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     ghz_circuit.tdg(0)
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.02702 s] survived
+   - [#  11] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.csx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01436 s] survived
+   - [#  12] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.rx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01648 s] survived
+   - [#  13] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.ry(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.10807 s] survived
+   - [#  14] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.dcx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01965 s] survived
+   - [#  15] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.ms(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[10.02894 s] timeout
+   - [#  16] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.cy(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01743 s] survived
+   - [#  17] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.u1(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01253 s] survived
+   - [#  18] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.iswap(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01831 s] survived
+   - [#  19] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.rz(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01687 s] survived
+   - [#  20] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.cz(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01186 s] survived
+   - [#  21] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.swap(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01884 s] survived
+   - [#  22] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.p(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.01775 s] survived
+   - [#  23] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     ghz_circuit.ch(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.02489 s] survived
+   - [#  24] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.csx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+[0.02815 s] survived
+   - [#  25] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.rx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01645 s] survived
+   - [#  26] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.ry(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+[0.02428 s] survived
+   - [#  27] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.dcx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01963 s] survived
+   - [#  28] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.ms(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+[10.02108 s] timeout
+   - [#  29] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.cy(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+[0.01978 s] survived
+   - [#  30] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.u1(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01086 s] survived
+   - [#  31] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.iswap(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+[0.01057 s] survived
+   - [#  32] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.rz(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01474 s] survived
+   - [#  33] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.cz(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01257 s] survived
+   - [#  34] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.swap(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01302 s] survived
+   - [#  35] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.p(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01416 s] survived
+   - [#  36] QGR buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     ghz_circuit.ch(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01412 s] survived
+[*] Mutation score [23.99210 s]: 11.1%
+   - all: 36
+   - killed: 2 (5.6%)
+   - survived: 32 (88.9%)
+   - incompetent: 0 (0.0%)
+   - timeout: 2 (5.6%)
+PID: 28093
+Job started at 2025-09-09 22:28:15
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:40
+DONE!

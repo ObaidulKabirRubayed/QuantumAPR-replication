@@ -1,0 +1,1 @@
+Added an explicit wires mapping in substitute_node_with_dag to preserve the original qarg order and prevent wire shuffling. Constructed the replacement DAG once, using only the node’s qregs, and applied the base gate on the correct target qubits via a sub-DAG qubit map. Removed redundant DAG creation.

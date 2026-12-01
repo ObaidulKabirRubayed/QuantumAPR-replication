@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import XGate
+
+qc = QuantumCircuit(3)
+
+# CX with an open control (ctrl_state=0) and a label
+cx_ctrl0 = XGate().control(num_ctrl_qubits=1, label='Label', ctrl_state=0)
+qc.append(cx_ctrl0, [0, 1])
+
+# CCX (Toffoli) with ctrl_state=1 and a label
+ccx_ctrl1 = XGate().control(num_ctrl_qubits=2, label='Label', ctrl_state=1)
+qc.append(ccx_ctrl1, [0, 1, 2])
+```
+fix_description: Replaced direct calls to QuantumCircuit.cx/ccx with label and ctrl_state (not supported by some versions) by explicitly constructing controlled X gates via XGate().control(..., label=..., ctrl_state=...). These gates are then appended to the circuit, preserving the intended label and control-state behavior across versions.
+---

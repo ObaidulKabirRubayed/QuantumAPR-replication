@@ -1,0 +1,196 @@
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.29615 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.37015 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 15344
+Job started at 2025-09-09 16:56:04
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 16:56:05
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.32802 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.38459 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 16250
+Job started at 2025-09-09 17:27:56
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:27:57
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.37458 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.43554 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 18574
+Job started at 2025-09-09 17:31:22
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:23
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.26837 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.29355 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 19515
+Job started at 2025-09-09 17:54:50
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:54:50
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.30404 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.32659 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 19788
+Job started at 2025-09-09 17:58:24
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:58:24
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00139 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.06650 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 20065
+Job started at 2025-09-09 18:03:39
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 18:03:40
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00091 s]
+[*] Start mutants generation and execution:
+   - [#   1] ROR buggy_1: 
+--------------------------------------------------------------------------------
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+- 8: if __name__ == '__main__':
++ 8: if __name__ != '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.10222 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 26044
+Job started at 2025-09-09 22:27:32
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:27:34
+DONE!

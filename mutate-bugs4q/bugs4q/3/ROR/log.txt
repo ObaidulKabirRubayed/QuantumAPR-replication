@@ -1,0 +1,8 @@
+[*] Start mutation process:
+   - targets: buggy_3.py
+   - tests: test_b3.py
+[*] Can't load module: test_b3 (ModuleNotFoundError: No module named 'qiskit_experiments')
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_3.py', '--unit-test', 'test_b3.py', '-m', '--operator', 'ROR', '--report', '/src/mutate-bugs4q/bugs4q/3/ROR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/3/ROR', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 16206
+Job started at 2025-11-04 15:37:31
+Running on: 483d8e6b6d14

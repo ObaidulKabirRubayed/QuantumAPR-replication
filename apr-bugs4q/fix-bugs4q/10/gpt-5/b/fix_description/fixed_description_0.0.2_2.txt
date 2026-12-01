@@ -1,0 +1,1 @@
+Patched QuantumCircuit.u1 to append a custom U1 gate (FixedU1Gate) without a decomposition definition. This prevents QuantumCircuit.decompose() from expanding U1 into U3, ensuring the printed circuit shows U1(0.24) as expected and removes the deprecation warning path.

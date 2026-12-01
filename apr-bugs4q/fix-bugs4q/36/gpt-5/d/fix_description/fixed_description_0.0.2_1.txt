@@ -1,0 +1,1 @@
+Replaced the unsupported/deprecated wait instruction with QuantumCircuit.delay, which represents idle time and is accepted by modern Qiskit. Switched to AerSimulator (method='statevector'), which supports delay, and added save_statevector to retrieve the state. This avoids the "No decomposition rules defined for 'wait'" error on legacy simulators.

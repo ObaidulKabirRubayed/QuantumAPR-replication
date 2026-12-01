@@ -1,0 +1,27 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_13 ''
+  mutations:
+  - lineno: 13
+    operator: COI
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_13.py
+tests:
+- name: test_b13
+  target: null
+  time: 0.0017247200012207031
+time_stats:
+  create_mutant_module: 0.018433094024658203
+  create_target_ast: 0.06236386299133301
+  mutate_module: 0.10132122039794922
+total_time: 0.21696734428405762

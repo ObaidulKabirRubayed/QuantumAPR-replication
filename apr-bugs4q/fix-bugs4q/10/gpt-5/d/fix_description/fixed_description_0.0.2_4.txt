@@ -1,0 +1,1 @@
+Replaced deprecated u1 gate, which decomposed into u3, with the native Phase gate p (equivalent to U1). This prevents decomposition into U3 and aligns with current Qiskit conventions. Also removed wildcard import for clarity.

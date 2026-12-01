@@ -1,0 +1,27 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_38 ''
+  mutations:
+  - lineno: 14
+    operator: ROR
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_38.py
+tests:
+- name: test_b38
+  target: null
+  time: 0.5290422439575195
+time_stats:
+  create_mutant_module: 0.18888163566589355
+  create_target_ast: 0.060124874114990234
+  mutate_module: 0.28883957862854004
+total_time: 1.2131986618041992

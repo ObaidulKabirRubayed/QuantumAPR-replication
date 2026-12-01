@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+circuit = QuantumCircuit(1)
+circuit.id(0)
+print(circuit)
+```
+fix_description: The QuantumCircuit method "iden" was deprecated/removed and replaced with "id" for applying the identity gate. Updated the call from circuit.iden(0) to circuit.id(0).
+---

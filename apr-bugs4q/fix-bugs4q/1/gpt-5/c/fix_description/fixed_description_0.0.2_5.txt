@@ -1,0 +1,1 @@
+Replaced direct calls to qc.cx and qc.ccx with unsupported label/ctrl_state parameters by constructing controlled-X gates via Gate.control(label=..., ctrl_state=...) and appending them to the circuit. This preserves the intended behavior while avoiding unsupported keyword arguments on QuantumCircuit methods.

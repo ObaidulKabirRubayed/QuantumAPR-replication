@@ -1,0 +1,1 @@
+The error occurred because multiple save_statevector calls used the default key "statevector", causing a duplicate-key failure. Added unique labels to each save_statevector and retrieved them via result.data(0) using those labels. Also switched to backend.run for clarity and compatibility.

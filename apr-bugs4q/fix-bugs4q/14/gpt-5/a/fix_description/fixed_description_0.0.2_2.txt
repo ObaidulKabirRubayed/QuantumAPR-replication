@@ -1,0 +1,1 @@
+Applied PauliExpectation before sampling on the QASM backend. The CircuitSampler cannot directly sample a non-Hermitian observable; converting with PauliExpectation decomposes it into measurable Pauli terms (including required basis changes for Y) and preserves complex coefficients. This makes the sampled result match the analytic eval outcome (within shot noise).

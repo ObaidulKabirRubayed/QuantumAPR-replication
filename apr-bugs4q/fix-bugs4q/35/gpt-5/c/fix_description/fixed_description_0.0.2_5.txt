@@ -1,0 +1,1 @@
+The transpilation failed with "not a DAG" because the initial_layout mapped two virtual qubits to the same physical qubit (qreg[0] -> 12 and qreg[5] -> 12), creating an invalid, non-bijective layout. The fix restricts the layout to only the qubits used by the calibration circuits ([0, 1, 2]) and ensures a one-to-one mapping to unique physical qubits.

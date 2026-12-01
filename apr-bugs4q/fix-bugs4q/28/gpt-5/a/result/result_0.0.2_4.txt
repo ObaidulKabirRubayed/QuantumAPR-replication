@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+circuit = QuantumCircuit(1)
+circuit.id(0)  # Identity gate (renamed from 'iden')
+print(circuit)
+
+----- fix_description -----
+The QuantumCircuit method 'iden' was removed/renamed in newer Qiskit versions. Use 'id' to apply the identity gate to a qubit (e.g., circuit.id(0)).

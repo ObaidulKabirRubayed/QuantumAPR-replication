@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+
+# Use the class method that returns a new QuantumCircuit instance
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+```
+fix_description: The issue was using from_qasm_str as an instance method, which doesn't modify the existing circuit. Changed it to the class method QuantumCircuit.from_qasm_str(qasm) and assigned the returned circuit to qc so the QASM is correctly parsed and represented.
+---

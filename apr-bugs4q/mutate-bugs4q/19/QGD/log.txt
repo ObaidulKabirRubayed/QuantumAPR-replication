@@ -1,0 +1,45 @@
+[*] Start mutation process:
+   - targets: buggy_19.py
+   - tests: test_b19.py
+[*] 1 tests passed:
+   - test_b19 [0.64695 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_19: 
+--------------------------------------------------------------------------------
+   3: import qiskit.quantum_info as qi
+   4: 
+   5: def main():
+   6:     qc = QuantumCircuit(2)
+-  7:     qc.h(0)
++  7:     pass
+   8:     qc.cx(0, 1)
+   9:     
+  10:     qc.draw('mpl')
+  11:     
+--------------------------------------------------------------------------------
+[0.05184 s] survived
+   - [#   2] QGD buggy_19: 
+--------------------------------------------------------------------------------
+   4: 
+   5: def main():
+   6:     qc = QuantumCircuit(2)
+   7:     qc.h(0)
+-  8:     qc.cx(0, 1)
++  8:     pass
+   9:     
+  10:     qc.draw('mpl')
+  11:     
+  12:     
+--------------------------------------------------------------------------------
+[0.05473 s] survived
+[*] Mutation score [1.23953 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 27757
+Job started at 2025-09-09 22:28:07
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:10
+DONE!

@@ -1,0 +1,1 @@
+The original code instantiated a ShiftPhase instruction class directly, which does not append anything to the builder context, resulting in an empty schedule and the impression that parametrization is unsupported. Switched to the builder API (pulse.shift_phase), which correctly appends a parameterized ShiftPhase instruction to the schedule, fulfilling the expected behavior.

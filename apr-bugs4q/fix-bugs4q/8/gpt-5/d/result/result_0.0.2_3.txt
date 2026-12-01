@@ -1,0 +1,26 @@
+----- fixed_code -----
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.quantum_info.operators import Operator
+
+circ = QuantumCircuit(3)
+circ.crz(pi/2, 2, 0)
+circ.crz(pi/4, 2, 1)
+U = Operator(circ)
+
+qae = QuantumRegister(2, 'qae')
+reg_b = QuantumRegister(2, 'b')
+qc = QuantumCircuit(qae, reg_b)
+
+# Operator expects qubits in little-endian order (q0 first).
+# Map [q0, q1, q2] of the 3-qubit operator to [reg_b[1], reg_b[0], qae[0]]
+# so that the control on qubit 2 in `circ` correctly maps to qae[0] here.
+qc.append(U, [reg_b[1], reg_b[0], qae[0]])
+
+uni = Operator(qc)
+print(np.round(uni.data, 1))
+qc.draw('mpl')
+
+----- fix_description -----
+The discrepancy came from qubit-ordering (endianness) when embedding a multi-qubit Operator into a larger circuit. Operator uses little-endian ordering (q0 is least significant). The original code passed qubits in visual/top-to-bottom order, which mapped the control to the wrong qubit. By reversing the qargs to [reg_b[1], reg_b[0], qae[0]] when appending the 3-qubit Operator, the control (qubit 2 in the source circuit) correctly maps to qae[0], making the Operator-based implementation match the direct CRZ construction.

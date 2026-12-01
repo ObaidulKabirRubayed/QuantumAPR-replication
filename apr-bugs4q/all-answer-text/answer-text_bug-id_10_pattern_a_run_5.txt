@@ -1,0 +1,12 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+# U1(λ) is equivalent to a phase rotation; use the modern PhaseGate (p) API
+qc.p(0.24, 0)
+print(qc.decompose())
+```
+fix_description: Replaced deprecated/removed qc.u1 with the modern equivalent PhaseGate via qc.p to ensure compatibility with current Qiskit versions while preserving the intended operation (U1(λ) ≡ phase rotation by λ). Also switched to explicit QuantumCircuit import for clarity.
+---

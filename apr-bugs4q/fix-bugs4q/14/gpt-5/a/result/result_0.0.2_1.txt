@@ -1,0 +1,31 @@
+----- fixed_code -----
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I, PauliExpectation
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+exp_val = ~StateFn(obs) @ StateFn(state)
+
+print(exp_val)
+
+print('Eval ', exp_val.eval())  # = 0+1j
+
+# Convert the expectation value into measurable circuits before sampling
+measurable = PauliExpectation().convert(exp_val)
+qasm_result = CircuitSampler(
+    QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)
+).convert(measurable).eval()
+print('Qasm ', qasm_result)  # ~ 0+1j (up to shot noise)
+
+----- fix_description -----
+The QASM backend cannot directly evaluate expectation values from operators without converting them into measurement circuits. The original code passed the expression straight to CircuitSampler, which ignored the necessary basis changes for Pauli measurements and lost the imaginary contribution from the Y term. The fix applies PauliExpectation to convert the operator-based expression into measurable circuits (including the correct basis rotations and decomposition into Hermitian Pauli terms), ensuring the shot-based result matches the analytic eval (up to shot noise).

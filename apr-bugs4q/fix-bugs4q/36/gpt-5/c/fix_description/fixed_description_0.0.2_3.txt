@@ -1,0 +1,3 @@
+- Removed deprecated/invalid import of simulator extensions and the unsupported 'wait' instruction, which caused AttributeError/NotImplementedError.
+- Replaced the wait with a barrier as a no-op placeholder compatible with simulators.
+- Applied gates to the specific qubit (qubit[0]) to ensure correctness and compatibility across Qiskit versions.

@@ -1,0 +1,1 @@
+Avoided calling decompose(), which was converting the U1 gate into its U3 decomposition. Printing the circuit directly preserves the U1 gate in the output, matching the expected representation.

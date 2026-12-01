@@ -1,0 +1,1 @@
+Replaced the unsupported QuantumCircuit.wait call (which caused AttributeError/NotImplementedError in simulators) with a barrier, a no-op that preserves circuit structure without requiring decomposition. Also removed unnecessary simulator extension imports and targeted single-qubit operations explicitly with qubit[0] for compatibility.

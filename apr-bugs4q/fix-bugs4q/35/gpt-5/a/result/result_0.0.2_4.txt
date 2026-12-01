@@ -1,0 +1,24 @@
+----- fixed_code -----
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+
+qreg = qk.QuantumRegister(7)
+
+# Use a valid, one-to-one initial layout only for the qubits used in calibration
+layout = {
+    qreg[0]: 12,
+    qreg[1]: 11,
+    qreg[2]: 13
+}
+
+########## error mitigation ##########
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal'
+)
+print(meas_calibs[0])
+
+# Transpile with a valid initial layout
+qk.compiler.transpile(meas_calibs, initial_layout=layout)
+
+----- fix_description -----
+The initial_layout contained a duplicate physical qubit assignment (both qreg[0] and qreg[5] mapped to 12), which makes the layout invalid and caused the transpiler to fail with a DAG error. The fix ensures a one-to-one mapping and limits the layout to only the qubits used in the calibration (0, 1, 2), eliminating the conflict.

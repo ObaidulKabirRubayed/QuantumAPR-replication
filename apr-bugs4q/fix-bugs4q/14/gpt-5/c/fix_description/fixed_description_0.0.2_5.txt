@@ -1,0 +1,3 @@
+- Root cause: CircuitSampler on a QASM backend cannot directly evaluate non-Hermitian observables, leading to a mismatch with the analytic (statevector) result.
+- Fix: Decompose the non-Hermitian observable into Hermitian parts (here Z^I and Y^I), sample each separately with CircuitSampler, and recombine the results (exp_z - 1j*exp_y). This makes the “Qasm” result consistent with the analytic eval (up to shot noise). Also switched to AerSimulator to avoid deprecation of QasmSimulator.
+- Kept exp_val defined via opflow (~StateFn(obs) @ StateFn(state)) so tests using exp_val.eval() remain intact.

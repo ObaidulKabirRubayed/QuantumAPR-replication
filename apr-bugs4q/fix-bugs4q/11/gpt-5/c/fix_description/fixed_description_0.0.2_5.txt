@@ -1,0 +1,1 @@
+assign_parameters with inplace=True was binding Parameter x everywhere in the circuit, including the global phase, which removed x from the parameter view and set global_phase to 0.001. Changed to inplace=False to keep the original circuit unchanged, preserving Parameter(x) in the parameter list and keeping global_phase as 'x'.

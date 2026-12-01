@@ -1,0 +1,1 @@
+Removed the initialize calls, which were both misused (parameters should be a statevector and target qubit index) and non-unitary, causing the unitary simulator to fail. Circuits start in |00>, so to set |0> on qubit 0 and |1> on qubit 1 for a unitary simulation, we simply apply an X gate to qubit 1. This keeps the circuit purely unitary and compatible with the unitary simulator.

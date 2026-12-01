@@ -1,0 +1,99 @@
+/src/bugs4q/29/buggy_29.py:36: DeprecationWarning: The QuantumCircuit.cu1 method is deprecated as of 0.16.0. It will be removed no earlier than 3 months after the release date. You should use the QuantumCircuit.cp method instead, which acts identically.
+  qpe.cu1(2*math.pi*theta*2**(nancilla-i-1), q[i], s[0])
+/src/bugs4q/29/buggy_29.py:9: DeprecationWarning: The QuantumCircuit.cu1 method is deprecated as of 0.16.0. It will be removed no earlier than 3 months after the release date. You should use the QuantumCircuit.cp method instead, which acts identically.
+  circ.cu1(-2*math.pi/2**m, q[i+m-1], q[i])
+[*] Start mutation process:
+   - targets: buggy_29.py
+   - tests: test_b29.py
+{'110': 114, '010': 498, '100': 127, '111': 143, '011': 100, '000': 15, '001': 3}
+[*] 1 tests passed:
+   - test_b29 [0.40089 s]
+[*] Start mutants generation and execution:
+   - [#   1] QMD buggy_29: Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.run_mutation_process()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 86, in run_mutation_process
+    self.mutate_module(target_module, to_mutate, total_duration)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/utils.py", line 304, in __call__
+    result = self.method(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 120, in mutate_module
+    self.notify_mutation(mutation_number, mutations, target_module, mutant_ast)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 136, in mutation
+    self.print_code(mutant, ast.parse(inspect.getsource(module)))
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 144, in print_code
+    mutant_src = codegen.to_source(mutant)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/codegen.py", line 10, in to_source
+    return astmonkey_to_source(node=node, indent_with=indent_with)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 137, in to_source
+    generator.visit(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 352, in visit_Module
+    self.body(node.body, indent=0)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 272, in body
+    self.visit(stmt)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 884, in visit_FunctionDef
+    self.body(node.body)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 272, in body
+    self.visit(stmt)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 884, in visit_FunctionDef
+    self.body(node.body)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 272, in body
+    self.visit(stmt)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 458, in visit_For
+    self.for_loop(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 465, in for_loop
+    self.visit(node.iter)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 965, in visit_Call
+    self.call_signature(args, keywords, starargs, kwargs)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 568, in call_signature
+    self.call_signature_part(args, self.call_arg, write_comma)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 577, in call_signature_part
+    arg_processor(arg)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 591, in call_arg
+    self.visit(arg)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 651, in visit_BinOp
+    self.visit(node.right)
+  File "/usr/local/lib/python3.9/site-packages/astmonkey/visitors.py", line 347, in visit
+    return super(BaseSourceGeneratorNodeVisitor, self).visit(node)
+  File "/usr/local/lib/python3.9/ast.py", line 409, in visit
+    return visitor(node)
+  File "/usr/local/lib/python3.9/ast.py", line 437, in visit_Constant
+    warnings.warn(f"{method} is deprecated; add visit_Constant",
+DeprecationWarning: visit_Num is deprecated; add visit_Constant
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_29.py', '--unit-test', 'test_b29.py', '-m', '--operator', 'QMD', '--report', '/src/mutate-bugs4q/bugs4q/29/QMD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/29/QMD', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 29279
+Job started at 2025-09-09 22:29:03
+Running on: 0b461f1c8700

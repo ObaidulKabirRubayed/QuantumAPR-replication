@@ -1,0 +1,19 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+
+# Convert the nested circuit to a gate/instruction before appending
+inner_gate = inner_level.to_gate()
+outer_level.append(inner_gate, [0, 1])
+
+# Convert the composed outer circuit to a gate before controlling
+controlled_outer = outer_level.to_gate().control()
+qc.append(controlled_outer, [0, 1, 2])
+
+----- fix_description -----
+The error occurred because controlling a QuantumCircuit requires it to be convertible to a Gate, but the outer circuit contained a nested QuantumCircuit (not a gate instruction). The fix converts the inner circuit to a gate before appending, and then converts the outer circuit to a gate before applying control. This ensures all components are valid gate instructions for control construction.

@@ -1,0 +1,260 @@
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02381 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.34690 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/usr/local/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 62, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/7/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/DDL', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 15024
+Job started at 2025-09-09 16:56:01
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02561 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.38115 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/usr/local/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 62, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/7/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/DDL', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 15891
+Job started at 2025-09-09 17:27:52
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02905 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.44256 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/usr/local/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 62, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 67, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/7/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/DDL', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 17434
+Job started at 2025-09-09 17:31:07
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.08950 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.18038 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 68, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/7/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/DDL', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 22857
+Job started at 2025-09-09 22:26:21
+Running on: 0b461f1c8700

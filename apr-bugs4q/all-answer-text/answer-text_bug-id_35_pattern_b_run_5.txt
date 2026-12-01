@@ -1,0 +1,26 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {
+    qreg[0]: 12,
+    qreg[1]: 11,
+    qreg[2]: 13,
+    qreg[3]: 17,
+    qreg[4]: 14,
+    qreg[5]: 15,  # was 12 (duplicate) -> use a unique physical qubit
+    qreg[6]: 6
+}
+
+########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal')
+print(meas_calibs[0])
+
+# Provide a valid, one-to-one initial layout
+qk.compiler.transpile(meas_calibs, initial_layout=layout)
+```
+fix_description: The initial_layout mapped two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit (12), creating an invalid layout that led to a cyclic DAG during transpilation. Updated the layout to map each virtual qubit to a unique physical qubit (changed qreg[5] from 12 to 15). This resolves the 'not a DAG' error.

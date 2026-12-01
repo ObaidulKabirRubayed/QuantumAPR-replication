@@ -1,0 +1,8 @@
+[*] Start mutation process:
+   - targets: buggy_2.py
+   - tests: test_b2.py
+[*] Can't load module: test_b2.py (ModuleNotFoundError: No module named 'test_b2')
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_2.py', '--unit-test', 'test_b2.py', '-m', '--operator', 'LOD', '--report', '/src/mutate-bugs4q/bugs4q/2/LOD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/2/LOD', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 16036
+Job started at 2025-11-04 15:37:29
+Running on: 483d8e6b6d14

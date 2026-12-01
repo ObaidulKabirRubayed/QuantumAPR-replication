@@ -1,0 +1,28 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit, Aer, assemble
+from qiskit.visualization import array_to_latex
+
+# Creating a quantum circuit with two qubits
+qc = QuantumCircuit(2)
+
+# Set the state of the first qubit to |0> (already the default) and the second qubit to |1>
+qc.x(1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0, 1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+Replaced non-unitary initialize calls with a single unitary operation qc.x(1) to prepare |01> from the default |00> state. The previous initialize(0, 0) arguments were invalid (initialize expects a statevector like [1, 0] for a single qubit) and, moreover, initialize/reset are non-unitary and incompatible with the unitary_simulator. Using X on qubit 1 both prepares the desired basis state and keeps the circuit compatible with the unitary simulator.

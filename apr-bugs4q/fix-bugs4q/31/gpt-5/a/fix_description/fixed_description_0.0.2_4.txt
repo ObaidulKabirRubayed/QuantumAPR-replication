@@ -1,0 +1,1 @@
+Qiskit displays bitstrings with classical bits ordered from most to least significant (c2 c1 c0), causing the apparent reversal. To match the expected '110' for state q0=1, q1=1, q2=0, the measurement mapping was reversed so that qubit 0 maps to the highest-order classical bit: changed measurement to circuit.measure([0,1,2], [2,1,0]).

@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+
+# from_qasm_str is a class method that returns a new circuit
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+```
+fix_description: Used the class method QuantumCircuit.from_qasm_str to create a circuit from the QASM string and assigned it to qc. The previous code called from_qasm_str on an empty instance without capturing the returned circuit, leaving qc empty and resulting in missing registers and operations in the output.
+---

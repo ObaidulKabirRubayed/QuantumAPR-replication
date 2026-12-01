@@ -1,0 +1,1 @@
+Removed the measurement operation before querying the statevector. Measuring collapses the quantum state to a basis vector, which yielded |11111> instead of the intended GHZ superposition. Without measurement, the statevector simulator returns the correct (|00000> + |11111>)/sqrt(2) state.

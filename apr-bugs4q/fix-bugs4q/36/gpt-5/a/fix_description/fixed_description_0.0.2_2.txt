@@ -1,0 +1,1 @@
+The Aer simulators do not support the legacy "wait" instruction (no decomposition rules), causing NotImplementedError. Removed the simulator extension import and replaced circuit.wait(...) with an identity (no-op) gate that simulators accept, preserving circuit behavior while allowing execution.

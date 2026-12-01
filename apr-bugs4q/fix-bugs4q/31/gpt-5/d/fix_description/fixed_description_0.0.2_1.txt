@@ -1,0 +1,1 @@
+Qiskit’s counts strings are little-endian with respect to classical bits (leftmost bit is the highest-index classical bit). The original code measured qubits to classical bits in the same order, causing the displayed string '011'. By reversing the measurement mapping to [2,1,0] -> [0,1,2], q0 becomes the most significant bit in the output, yielding the expected '110'.

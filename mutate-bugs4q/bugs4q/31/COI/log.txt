@@ -1,0 +1,137 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_31.py
+   - tests: test_b31.py
+
+Total count: {'011': 1000}
+[*] Tests failed:
+   - fail in test_b31 (test_b31.Test) - KeyError: '110'
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_31.py', '--unit-test', 'test_b31.py', '-m', '--operator', 'COI', '--report', '/src/mutate-bugs4q/bugs4q/31/COI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/31/COI', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 22277
+Job started at 2025-09-09 22:26:12
+Running on: 0b461f1c8700
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_31.py
+   - tests: test_b31.py
+
+Total count: {'011': 1000}
+[*] Tests failed:
+   - fail in test_b31 (test_b31.Test) - KeyError: '110'
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_31.py', '--unit-test', 'test_b31.py', '-m', '--operator', 'COI', '--report', '/src/mutate-bugs4q/bugs4q/31/COI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/31/COI', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 5792
+Job started at 2025-11-03 19:46:59
+Running on: 483d8e6b6d14
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_31.py
+   - tests: test_b31.py
+
+Total count: {'011': 1000}
+[*] Tests failed:
+   - fail in test_b31 (test_b31.Test) - KeyError: '110'
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_31.py', '--unit-test', 'test_b31.py', '-m', '--operator', 'COI', '--report', '/src/mutate-bugs4q/bugs4q/31/COI/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/31/COI', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 7868
+Job started at 2025-11-03 20:39:13
+Running on: 483d8e6b6d14
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_31.py
+   - tests: test_b31.py
+
+Total count: {'011': 1000}
+[*] 1 tests passed:
+   - test_b31 [0.61976 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_31: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return counts['011']
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if not (__name__ == '__main__'):
+  42:     main()
+--------------------------------------------------------------------------------
+
+Total count: {'011': 1000}
+[10.02202 s] timeout
+[*] Mutation score [11.16136 s]: 100.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (100.0%)
+PID: 10096
+Job started at 2025-11-03 21:03:51
+Running on: 483d8e6b6d14
+Job finished at 2025-11-03 21:04:03
+DONE!
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_31.py
+   - tests: test_b31.py
+
+Total count: {'011': 1000}
+[*] 1 tests passed:
+   - test_b31 [0.55179 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_31: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return counts['011']
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if not (__name__ == '__main__'):
+  42:     main()
+--------------------------------------------------------------------------------
+
+Total count: {'011': 1000}
+[10.02661 s] timeout
+[*] Mutation score [11.03852 s]: 100.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (100.0%)
+PID: 12118
+Job started at 2025-11-03 21:14:20
+Running on: 483d8e6b6d14
+Job finished at 2025-11-03 21:14:31
+DONE!

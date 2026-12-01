@@ -1,0 +1,21 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, QuantumCircuit, BasicAer, execute
+
+def main():
+    qr = QuantumRegister(5, 'qr')
+    ghz = QuantumCircuit(qr)
+
+    ghz.h(qr[0])
+    ghz.cx(qr[0], qr[1])
+    ghz.cx(qr[1], qr[2])
+    ghz.cx(qr[2], qr[3])
+    ghz.cx(qr[3], qr[4])
+
+    sim_backend = BasicAer.get_backend('statevector_simulator')
+    sim_result = execute(ghz, sim_backend).result()
+    return sim_result
+```
+fix_description: Removed the measurement (and classical register) from the circuit before running the statevector simulator. Measuring collapses the quantum state to a basis vector, which caused the incorrect |11111> result. By simulating the unmeasured circuit, the statevector correctly represents the GHZ superposition (|00000> + |11111>)/sqrt(2). Also removed unused draw/barrier.
+---

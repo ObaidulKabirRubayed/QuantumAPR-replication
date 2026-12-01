@@ -1,0 +1,56 @@
+[*] Start mutation process:
+   - targets: buggy_13.py
+   - tests: test_b13.py
+[*] 1 tests passed:
+   - test_b13 [0.00157 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_13: 
+--------------------------------------------------------------------------------
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+- 13: if __name__ == '__main__':
++ 13: if not (__name__ == '__main__'):
+  14:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.37806 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 17234
+Job started at 2025-09-09 17:31:05
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:06
+DONE!
+[*] Start mutation process:
+   - targets: buggy_13.py
+   - tests: test_b13.py
+[*] 1 tests passed:
+   - test_b13 [0.00172 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_13: 
+--------------------------------------------------------------------------------
+   9:     outer_level.append(inner_level, [0, 1])
+  10:     
+  11:     qc.append(outer_level.control(), [0, 1, 2])
+  12: 
+- 13: if __name__ == '__main__':
++ 13: if not (__name__ == '__main__'):
+  14:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.21697 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 22108
+Job started at 2025-09-09 22:26:10
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:11
+DONE!

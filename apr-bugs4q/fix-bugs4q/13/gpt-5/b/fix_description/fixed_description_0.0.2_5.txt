@@ -1,0 +1,1 @@
+Converted the nested QuantumCircuit (inner_level) to a Gate before appending it to the outer circuit, and converted the outer circuit to a Gate before calling control(). Qiskit requires all nested operations to be Gate/Instruction objects when converting a circuit to a gate, enabling controlled-unitary creation even with nested circuits.

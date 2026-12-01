@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate instances with to_gate() before creating the controlled unitary. The control() operation requires the circuit contents to be gate instructions; otherwise, nested circuits cause "not a gate instruction" errors. This makes creating controlled unitaries independent of nesting depth.

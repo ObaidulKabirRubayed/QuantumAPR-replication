@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait(...)` (removed from Qiskit and not available on statevector/unitary simulators) with a no-op `barrier`, and indexed the single qubit explicitly (`qubit[0]`) to avoid API inconsistencies. Also removed unnecessary simulator extension imports that defined the old wait gate.

@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import FakeAlmaden
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    # Use the builder directive which supports parameterization
+    pulse.shift_phase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions  # Should contain a ShiftPhase with parameter 'phase'
+
+----- fix_description -----
+Replaced direct construction of the ShiftPhase instruction (which did not support Parameter at this point) with the pulse builder directive shift_phase, which correctly emits a parameterized ShiftPhase instruction in the schedule.

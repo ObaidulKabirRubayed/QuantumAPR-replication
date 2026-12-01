@@ -1,0 +1,1 @@
+Replaced unsupported QuantumCircuit.cx/ccx keyword arguments by explicitly constructing controlled X gates via XGate().control(...), which supports both label and ctrl_state. The resulting ControlledGate objects are appended to the circuit, preserving the intended label and control-state behavior.

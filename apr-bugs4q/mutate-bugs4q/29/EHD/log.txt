@@ -1,0 +1,43 @@
+/src/bugs4q/29/buggy_29.py:36: DeprecationWarning: The QuantumCircuit.cu1 method is deprecated as of 0.16.0. It will be removed no earlier than 3 months after the release date. You should use the QuantumCircuit.cp method instead, which acts identically.
+  qpe.cu1(2*math.pi*theta*2**(nancilla-i-1), q[i], s[0])
+/src/bugs4q/29/buggy_29.py:9: DeprecationWarning: The QuantumCircuit.cu1 method is deprecated as of 0.16.0. It will be removed no earlier than 3 months after the release date. You should use the QuantumCircuit.cp method instead, which acts identically.
+  circ.cu1(-2*math.pi/2**m, q[i+m-1], q[i])
+[*] Start mutation process:
+   - targets: buggy_29.py
+   - tests: test_b29.py
+{'100': 116, '010': 482, '110': 141, '111': 137, '011': 102, '001': 5, '000': 17}
+[*] 1 tests passed:
+   - test_b29 [0.56669 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.88032 s]: 0.0%
+   - all: 0
+Traceback (most recent call last):
+  File "/src/qmutpy/bin/mut.py", line 7, in <module>
+    commandline.main(sys.argv)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 10, in main
+    run_mutpy(parser)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/commandline.py", line 64, in run_mutpy
+    mutation_controller.run()
+  File "/usr/local/lib/python3.9/site-packages/mutpy/controller.py", line 68, in run
+    self.notify_end(self.score, timer.stop())
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 35, in <lambda>
+    return lambda *args, **kwargs: self.notify_all_views(notify, *args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 30, in notify_all_views
+    attr(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/views.py", line 294, in end
+    report = template.render(context)
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/usr/local/lib/python3.9/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/base.html", line 20, in top-level template code
+    {% block content %}{% endblock %}
+  File "/usr/local/lib/python3.9/site-packages/mutpy/templates/index.html", line 38, in block 'content'
+    <div title="killed - {{ score.killed_mutants }}" class="progress-bar progress-bar-success" style="width: {{ 100 * score.killed_mutants / score.all_mutants }}%">
+ZeroDivisionError: division by zero
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_29.py', '--unit-test', 'test_b29.py', '-m', '--operator', 'EHD', '--report', '/src/mutate-bugs4q/bugs4q/29/EHD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/29/EHD', '--timeout-factor', '10']' returned non-zero exit status 1.
+PID: 23341
+Job started at 2025-09-09 22:26:30
+Running on: 0b461f1c8700

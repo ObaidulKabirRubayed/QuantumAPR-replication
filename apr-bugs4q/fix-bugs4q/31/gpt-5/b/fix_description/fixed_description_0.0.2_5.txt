@@ -1,0 +1,1 @@
+Qiskit returns classical bitstrings in little-endian order (c[n-1]...c0), so measuring qubits to identically indexed classical bits produces '011' for state |q2 q1 q0>=|0 1 1|. To match the expected '110' display, the measurement mapping was reversed to circuit.measure([0,1,2], [2,1,0]), aligning the readout with the desired left-to-right qubit order.

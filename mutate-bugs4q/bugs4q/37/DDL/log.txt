@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/37/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/DDL', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 23047
+Job started at 2025-09-09 22:26:24
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/37/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/DDL', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 5997
+Job started at 2025-11-03 19:47:02
+Running on: 483d8e6b6d14
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/37/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/DDL', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 8069
+Job started at 2025-11-03 20:39:16
+Running on: 483d8e6b6d14
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/37/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/DDL', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 10279
+Job started at 2025-11-03 21:03:53
+Running on: 483d8e6b6d14
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'DDL', '--report', '/src/mutate-bugs4q/bugs4q/37/DDL/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/DDL', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 12321
+Job started at 2025-11-03 21:14:22
+Running on: 483d8e6b6d14

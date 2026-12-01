@@ -1,0 +1,40 @@
+---
+fixed_code:
+```python
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I, PauliExpectation
+from qiskit.utils import QuantumInstance
+
+# Prepare the 2-qubit circuit
+state = QuantumCircuit(2)
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+# Non-Hermitian observable which decomposes into Hermitian parts
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+# Build the expectation as a measurement composed with the state
+# (avoids an adjoint + matmul path and expresses the intent explicitly)
+exp_val = StateFn(obs, is_measurement=True).compose(StateFn(state))
+
+print(exp_val)
+
+# Statevector (analytic) evaluation
+print('Eval ', exp_val.eval())  # ~ 0 + 1j
+
+# QASM sampling: convert to a sum of measurable Pauli expectations first
+qi = QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)
+sampler = CircuitSampler(qi)
+measurable = PauliExpectation().convert(exp_val)
+print('Qasm ', sampler.convert(measurable).eval())  # ~ 0 + 1j (up to shot noise)
+```
+fix_description: 
+- The QASM mismatch arose from sampling a non-Hermitian observable directly. CircuitSampler on a shot-based backend must first convert the observable into a sum of measurable Hermitian Pauli terms.
+- Fixed by:
+  1) Building the expectation as a measurement composed with the state: exp_val = StateFn(obs, is_measurement=True).compose(StateFn(state)), which is numerically more stable and semantically correct.
+  2) Applying PauliExpectation before CircuitSampler so the non-Hermitian observable is decomposed into Hermitian parts that can be sampled, making the QASM result consistent with the analytic eval (up to shot noise).
+---

@@ -1,0 +1,128 @@
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/7/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 15507
+Job started at 2025-09-09 16:56:06
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/7/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 16374
+Job started at 2025-09-09 17:27:57
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_7.py', '--unit-test', 'test_b7.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/7/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/7/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19152
+Job started at 2025-09-09 17:31:31
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.04580 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_7: 
+--------------------------------------------------------------------------------
+   5: 
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+-  9:     ghz_circuit.h(0)
++  9:     pass
+  10:     ghz_circuit.cx(0, 1)
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+--------------------------------------------------------------------------------
+[0.01756 s] survived
+   - [#   2] QGD buggy_7: 
+--------------------------------------------------------------------------------
+   6: def main():
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+- 10:     ghz_circuit.cx(0, 1)
++ 10:     pass
+  11:     ghz_circuit.cx(1, 2)
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+--------------------------------------------------------------------------------
+[0.02577 s] survived
+   - [#   3] QGD buggy_7: 
+--------------------------------------------------------------------------------
+   7:     qr = QuantumRegister(4, 'qr')
+   8:     ghz_circuit = QuantumCircuit(3, name='ghz')
+   9:     ghz_circuit.h(0)
+  10:     ghz_circuit.cx(0, 1)
+- 11:     ghz_circuit.cx(1, 2)
++ 11:     pass
+  12:     ghz = ghz_circuit.to_gate()
+  13:     cghz = ghz.control(1)
+  14:     circuit = QuantumCircuit(qr)
+  15:     circuit.append(cghz, [3, 1, 0, 2])
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.03234 s] survived
+[*] Mutation score [1.33560 s]: 0.0%
+   - all: 3
+   - killed: 0 (0.0%)
+   - survived: 3 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 27656
+Job started at 2025-09-09 22:28:05
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:07
+DONE!

@@ -1,0 +1,45 @@
+Unsupported operator QMD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_17.py', '--unit-test', 'test_b17.py', '-m', '--operator', 'QMD', '--report', '/src/mutate-bugs4q/bugs4q/17/QMD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/17/QMD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19255
+Job started at 2025-09-09 17:31:34
+Running on: 0b461f1c8700
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_17.py
+   - tests: test_b17.py
+counts = {'001': 1}
+[*] 1 tests passed:
+   - test_b17 [0.35356 s]
+[*] Start mutants generation and execution:
+   - [#   1] QMD buggy_17: 
+--------------------------------------------------------------------------------
+   6:     q = QuantumRegister(n)
+   7:     c = ClassicalRegister(n)
+   8:     qc = QuantumCircuit(q, c, name='circuit')
+   9:     qc.x(0)
+- 10:     qc.measure([1, 0, 2], [1, 0, 2])
++ 10:     pass
+  11:     BACKEND_OPTS_SV = {'method': 'statevector'}
+  12:     res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+  13:     print('counts = ' + str(res_SV.get_counts()))
+  14:     res_SV_counts = res_SV.get_counts()
+--------------------------------------------------------------------------------
+[10.02835 s] timeout
+[*] Mutation score [10.72204 s]: 100.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (100.0%)
+PID: 29137
+Job started at 2025-09-09 22:28:46
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:57
+DONE!

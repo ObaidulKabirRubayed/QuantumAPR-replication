@@ -1,0 +1,45 @@
+[*] Start mutation process:
+   - targets: buggy_36.py
+   - tests: test_b36.py
+[*] 1 tests passed:
+   - test_b36 [0.00135 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGD buggy_36: 
+--------------------------------------------------------------------------------
+  10: def main():
+  11:     qubit = QuantumRegister(1, 'qubit')
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+- 14:     circuit.x(qubit)
++ 14:     pass
+  15:     circuit.wait(1e-06, qubit)
+  16:     circuit.rx(3.1416, qubit)
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+--------------------------------------------------------------------------------
+[0.02388 s] survived
+   - [#   2] QGD buggy_36: 
+--------------------------------------------------------------------------------
+  12:     circuit = QuantumCircuit(qubit)
+  13:     
+  14:     circuit.x(qubit)
+  15:     circuit.wait(1e-06, qubit)
+- 16:     circuit.rx(3.1416, qubit)
++ 16:     pass
+  17:     
+  18:     backend = Aer.get_backend('statevector_simulator')
+  19:     job = execute(circuit, backend)
+  20:     result = job.result()
+--------------------------------------------------------------------------------
+[0.02631 s] survived
+[*] Mutation score [0.63664 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 27884
+Job started at 2025-09-09 22:28:10
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:12
+DONE!

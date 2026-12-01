@@ -1,0 +1,1 @@
+Replaced the deprecated/absent Result.get_data usage with Result.get_counts to retrieve measurement outcomes. Also safeguarded dictionary access with counts.get(..., 0) to avoid KeyError when a bitstring is absent and used the retrieved counts for plotting. Added a simple zero-division guard when computing p.

@@ -1,0 +1,14 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+Use QuantumCircuit.from_qasm_str as a class method and assign its return value to qc. The previous code created an empty circuit and called from_qasm_str on the instance, which doesn't modify it in place, so qc remained empty. Now qc is correctly constructed from the QASM string.

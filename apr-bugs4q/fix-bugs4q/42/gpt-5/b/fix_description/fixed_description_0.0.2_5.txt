@@ -1,0 +1,1 @@
+Replaced the non-existent Result.get_data() call with the correct Result.get_counts() API and safely accessed specific bitstrings using dict.get to avoid KeyError. Also added a zero-division guard when computing p.

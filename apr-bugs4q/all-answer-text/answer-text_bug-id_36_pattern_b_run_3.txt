@@ -1,0 +1,25 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+# Apply gates to the specific qubit
+circuit.x(qubit[0])
+
+# 'wait' is not a supported circuit operation in Qiskit simulators.
+# Use a barrier as a no-op placeholder (time has no effect in ideal simulators).
+circuit.barrier(qubit[0])
+
+circuit.rx(3.1416, qubit[0])
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+```
+fix_description: Removed the unsupported 'wait' operation (no longer available on QuantumCircuit and not meaningful for ideal simulators) and its legacy imports. Replaced it with a barrier as a no-op placeholder to preserve circuit structure. Also applied gates to the explicit qubit index (qubit[0]) for clarity and compatibility.
+---

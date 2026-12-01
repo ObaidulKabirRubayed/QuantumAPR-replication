@@ -1,0 +1,1 @@
+Qiskit prints count bitstrings in classical register order from highest to lowest index (c2 c1 c0). Measuring qubits to classical bits in the same order ([0,1,2] -> [0,1,2]) thus appeared reversed. Reversed the classical mapping to [2,1,0] so that the displayed string matches the intuitive qubit order, yielding '110' as expected.

@@ -1,0 +1,1 @@
+Replaced deprecated u1 with the Phase gate (p), which correctly decomposes to an RZ rotation instead of U3. This aligns with modern Qiskit behavior and prevents U1→U3 decomposition.

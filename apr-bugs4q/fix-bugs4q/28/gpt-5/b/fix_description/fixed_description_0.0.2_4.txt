@@ -1,0 +1,1 @@
+The QuantumCircuit method for the identity gate was renamed from "iden" to "id" in newer Qiskit versions. Replaced circuit.iden(0) with circuit.id(0).

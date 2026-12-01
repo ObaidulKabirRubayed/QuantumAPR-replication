@@ -1,0 +1,21 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+
+qc.x(0)
+# Map q[0] -> c[1], q[1] -> c[0], q[2] -> c[2] to reflect the intended permutation
+qc.measure([0, 1, 2], [1, 0, 2])
+
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: The original measure call used identical permutations for qubits and classical bits (measure([1, 0, 2], [1, 0, 2])), which preserves the identity mapping and yields {'001': 1}. To achieve the expected {'010': 1}, the mapping must permute qubits relative to classical bits. Updated to measure([0, 1, 2], [1, 0, 2]) so q0 -> c1, q1 -> c0, q2 -> c2.
+---

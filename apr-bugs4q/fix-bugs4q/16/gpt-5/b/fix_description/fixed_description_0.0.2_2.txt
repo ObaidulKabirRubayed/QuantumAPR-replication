@@ -1,0 +1,1 @@
+Measurements collapse the quantum state, causing the statevector simulator to return a basis state (e.g., |11111>) instead of the intended GHZ superposition. Removed the measurement operation so the statevector reflects the GHZ state (|00000> + |11111>)/sqrt(2).

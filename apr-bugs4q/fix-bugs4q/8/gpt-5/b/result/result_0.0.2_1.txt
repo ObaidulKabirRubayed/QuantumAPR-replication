@@ -1,0 +1,28 @@
+----- fixed_code -----
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+# Build a 3-qubit unitary: control on qubit 2, targets on qubits 0 and 1
+circ = QuantumCircuit(3)
+circ.crz(pi/2, 2, 0)
+circ.crz(pi/4, 2, 1)
+U = Operator(circ)
+
+# Embed this 3-qubit unitary into a 4-qubit circuit
+qae = QuantumRegister(2, 'qae')
+reg_b = QuantumRegister(2, 'b')
+qc = QuantumCircuit(qae, reg_b)
+
+# Map circ's qubits [0, 1, 2] -> [reg_b[0], reg_b[1], qae[0]]
+# so that the control (circ's qubit 2) is qae[0], and the targets are reg_b[0], reg_b[1]
+qc.append(U, [reg_b[0], reg_b[1], qae[0]])
+
+uni = Operator(qc)
+print(np.round(uni.data, 1))
+qc.draw('mpl')
+
+----- fix_description -----
+The Operator created from the 3‑qubit circuit uses the internal qubit order [0, 1, 2], where qubit 2 is the control. When appending this Operator to the 4‑qubit circuit, the qargs list must map these indices to the intended physical qubits in the same order. The original code mapped [0,1,2] -> [qae[0], reg_b[0], reg_b[1]], which made the control qubit be reg_b[1] instead of qae[0]. Reordered the mapping to [reg_b[0], reg_b[1], qae[0]] so that circ’s control (index 2) correctly maps to qae[0], and the targets (indices 0 and 1) map to reg_b[0] and reg_b[1], matching the expected behavior qc.crz(pi/2, qae[0], reg_b[0]) and qc.crz(pi/4, qae[0], reg_b[1]).

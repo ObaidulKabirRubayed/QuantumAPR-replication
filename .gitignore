@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+envs/
+
+# Credentials
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# IDE configuration
+.cursor/
+.vscode/
+
+# SLURM logs
+slurm_logs/
+slurm-*.out
+
+# Temporary files
+*.tmp
+.cache/

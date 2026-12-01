@@ -1,0 +1,24 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit, QuantumRegister, Aer, execute
+
+def main():
+    qr = QuantumRegister(5, 'qr')
+    ghz = QuantumCircuit(qr)
+
+    ghz.h(qr[0])
+    ghz.cx(qr[0], qr[1])
+    ghz.cx(qr[1], qr[2])
+    ghz.cx(qr[2], qr[3])
+    ghz.cx(qr[3], qr[4])
+
+    sim_backend = Aer.get_backend('statevector_simulator')
+    sim_result = execute(ghz, sim_backend).result()
+    return sim_result.get_statevector(ghz)
+
+if __name__ == "__main__":
+    print(main())
+```
+fix_description: Removed the classical register and measurement operations before running the statevector simulator. Measurements collapse the quantum state and/or are not supported in statevector simulation, leading to incorrect or unexpected results. The circuit now generates the 5-qubit GHZ state unmeasured and returns the correct statevector using Aer’s statevector_simulator.
+---

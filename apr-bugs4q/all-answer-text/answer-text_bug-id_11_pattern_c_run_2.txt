@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+
+# Do not modify the circuit in place; create a bound copy instead (and ignore it)
+circuit.assign_parameters({x: 0.001})
+
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The issue was caused by binding the global phase parameter in-place, which converted it to a numeric value and removed it from the circuit's parameters. Changed assign_parameters to avoid in-place modification so the original circuit retains Parameter(x) in parameters and keeps its global_phase as 'x'.
+---

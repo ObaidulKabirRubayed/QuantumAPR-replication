@@ -1,0 +1,20 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+
+# Convert nested circuits to Gate objects before composing/controlling
+inner_gate = inner_level.to_gate()
+outer_level.append(inner_gate, [0, 1])
+
+outer_gate = outer_level.to_gate()
+controlled_outer = outer_gate.control()
+
+qc.append(controlled_outer, [0, 1, 2])
+
+----- fix_description -----
+The error occurs because control() requires a Gate, but the outer circuit contained a nested QuantumCircuit ("inner") that wasn't converted to a gate, leading to "not a gate instruction". The fix converts the nested inner_level to a Gate before appending, and converts outer_level to a Gate before calling control(), allowing controlled composition regardless of nesting depth.

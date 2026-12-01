@@ -1,0 +1,1 @@
+Replaced non-unitary initialize/reset operations with a unitary preparation of |01> by applying X on qubit 1. The unitary_simulator accepts only unitary instructions; initialize (and reset) are non-unitary and caused the "Invalid qobj 'initialize' instruction" error. Also switched to explicit imports for clarity.

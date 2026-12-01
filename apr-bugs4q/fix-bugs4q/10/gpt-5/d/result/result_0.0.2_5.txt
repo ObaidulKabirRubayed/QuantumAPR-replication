@@ -1,0 +1,10 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+# Use a native gate equivalent to U1 that doesn't decompose into U3
+qc.rz(0.24, 0)
+print(qc.decompose())
+
+----- fix_description -----
+Replaced deprecated u1 with the equivalent native rotation gate rz to avoid its decomposition into u3. This aligns with modern Qiskit, where phase/rotation gates (p/rz) are preferred and do not decompose into u3 when calling decompose().

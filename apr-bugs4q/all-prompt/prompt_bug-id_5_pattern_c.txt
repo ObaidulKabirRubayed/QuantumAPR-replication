@@ -1,0 +1,68 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+
+# Bug Description
+```
+The from_qasm_str() method of QuantumCircuit does not seem to work
+```
+
+# Expected Behavior 
+```
+Should print the qasm string as defined in this snippet.
+```
+
+# Current Result
+```
+OPENQASM 2.0;
+include "qelib1.inc";
+
+F
+======================================================================
+FAIL: test_b5 (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/5/test_b5.py", line 18, in test_b5
+    self.assertEqual(str(qc.qasm()),'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\ncreg c[1];\nmeasure q[0] -> c[0];\n')
+AssertionError: 'OPEN[19 chars]"qelib1.inc";\n' != 'OPEN[19 chars]"qelib1.inc";\nqreg q[1];\ncreg c[1];\nmeasure q[0] -> c[0];\n'
+  OPENQASM 2.0;
+  include "qelib1.inc";
++ qreg q[1];
++ creg c[1];
++ measure q[0] -> c[0];
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.065s
+
+FAILED (failures=1)
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 19
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 19
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+```
+

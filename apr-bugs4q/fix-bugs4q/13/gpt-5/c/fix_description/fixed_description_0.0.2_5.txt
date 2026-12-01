@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate objects with to_gate() before appending and controlling. This ensures the outer circuit contains only gate instructions, allowing control() to succeed without requiring full decomposition.

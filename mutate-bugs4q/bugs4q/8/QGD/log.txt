@@ -1,0 +1,66 @@
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19155
+Job started at 2025-09-09 17:31:32
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_8.py
+   - tests: test_b8.py
+[[1. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  1. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  1. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  1. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  1. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  1. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  1. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  1. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0.4-0.9j 0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0.9+0.4j 0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0.4-0.9j 0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0.9+0.4j 0. +0.j  0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0.9-0.4j 0. +0.j  0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0.4+0.9j 0. +0.j  0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0.9-0.4j 0. +0.j ]
+ [0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j
+  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0.4+0.9j]]
+[*] Tests failed:
+   - fail in test_b8 (test_b8.Test) - AssertionError: '       ┌──────────┐\nqae_0: ┤0         ├\n       │          │\nqae_1: ┤          ├\n       │  Unitary │\n  b_0: ┤1         ├\n       │          │\n  b_1: ┤2         ├\n       └──────────┘' == '       ┌──────────┐\nqae_0: ┤0         ├\n       │          │\nqae_1: ┤          ├\n       │  Unitary │\n  b_0: ┤1         ├\n       │          │\n  b_1: ┤2         ├\n       └──────────┘'
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 27660
+Job started at 2025-09-09 22:28:05
+Running on: 0b461f1c8700
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 7112
+Job started at 2025-11-03 19:47:15
+Running on: 483d8e6b6d14
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 9176
+Job started at 2025-11-03 20:39:30
+Running on: 483d8e6b6d14
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 11435
+Job started at 2025-11-03 21:04:09
+Running on: 483d8e6b6d14
+Unsupported operator QGD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_8.py', '--unit-test', 'test_b8.py', '-m', '--operator', 'QGD', '--report', '/src/mutate-bugs4q/bugs4q/8/QGD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/8/QGD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 13473
+Job started at 2025-11-03 21:14:37
+Running on: 483d8e6b6d14

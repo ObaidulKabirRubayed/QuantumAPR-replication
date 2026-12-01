@@ -1,0 +1,1 @@
+Replaced incorrect and non-unitary initialize calls with a single X gate on qubit 1. This sets the initial state to |0>⊗|1> while keeping the circuit fully unitary, allowing it to run on the unitary_simulator and avoiding the "params incorrect length" error from initialize(0, 0).

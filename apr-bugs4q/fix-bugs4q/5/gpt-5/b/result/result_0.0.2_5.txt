@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+
+# from_qasm_str returns a new QuantumCircuit; assign it instead of calling on an empty instance
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+
+----- fix_description -----
+from_qasm_str returns a new QuantumCircuit and does not modify an existing instance in place. Previously, it was called on an empty circuit and the return value was ignored, resulting in an empty QASM output. The fix assigns the returned circuit to qc using the class method QuantumCircuit.from_qasm_str(qasm).

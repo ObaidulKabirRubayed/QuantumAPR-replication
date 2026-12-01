@@ -1,0 +1,58 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_42 ''
+  mutations:
+  - lineno: 54
+    operator: QMD
+  number: 1
+  status: timeout
+  tests_run: null
+  time: 10.025354146957397
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 55
+    operator: QMD
+  number: 2
+  status: timeout
+  tests_run: null
+  time: 10.0224289894104
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 56
+    operator: QMD
+  number: 3
+  status: timeout
+  tests_run: null
+  time: 10.021255731582642
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 57
+    operator: QMD
+  number: 4
+  status: timeout
+  tests_run: null
+  time: 10.00845718383789
+number_of_tests: 1
+targets:
+- buggy_42.py
+tests:
+- name: test_b42
+  target: null
+  time: 0.8297133445739746
+time_stats:
+  create_mutant_module: 0.002209186553955078
+  create_target_ast: 0.006213665008544922
+  mutate_module: 40.43149447441101
+  run_tests_with_mutant: 40.08360457420349
+total_time: 41.29651236534119

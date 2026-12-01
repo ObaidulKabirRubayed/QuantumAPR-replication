@@ -1,0 +1,1 @@
+Replaced direct construction of the ShiftPhase instruction (which did not support Parameter at this point) with the pulse builder directive shift_phase, which correctly emits a parameterized ShiftPhase instruction in the schedule.

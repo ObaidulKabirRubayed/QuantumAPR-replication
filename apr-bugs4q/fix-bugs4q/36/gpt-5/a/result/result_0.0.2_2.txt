@@ -1,0 +1,19 @@
+----- fixed_code -----
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit[0])
+# Replace unsupported wait with a no-op that simulators handle
+circuit.id(qubit[0])
+circuit.rx(3.1416, qubit[0])
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+
+----- fix_description -----
+The Aer simulators do not support the legacy "wait" instruction (no decomposition rules), causing NotImplementedError. Removed the simulator extension import and replaced circuit.wait(...) with an identity (no-op) gate that simulators accept, preserving circuit behavior while allowing execution.

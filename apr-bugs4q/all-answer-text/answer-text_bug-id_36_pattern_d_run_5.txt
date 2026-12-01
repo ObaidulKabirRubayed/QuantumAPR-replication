@@ -1,0 +1,20 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit[0])
+# Simulators do not support "wait" (no decomposition). Use a no-op barrier instead.
+circuit.barrier(qubit)
+circuit.rx(3.1416, qubit[0])
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+```
+fix_description: Replaced the unsupported "wait" gate (which has no decomposition for simulators) with a barrier, a no-op at the circuit level that is accepted by simulators. Also removed deprecated simulator extensions imports and used standard Qiskit imports. This allows the circuit to run on statevector_simulator without errors. If hardware timing is needed, use circuit.delay(...) with an appropriate backend instead.

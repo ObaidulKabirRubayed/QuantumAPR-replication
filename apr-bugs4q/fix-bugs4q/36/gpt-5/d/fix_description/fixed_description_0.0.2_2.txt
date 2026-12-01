@@ -1,0 +1,1 @@
+Replaced the unsupported 'wait' instruction (which has no decomposition for the simulators and raises NotImplementedError) with a barrier, which is a no-op recognized by the simulators. Also simplified imports and explicitly targeted the single qubit (qubit[0]) for gate applications.

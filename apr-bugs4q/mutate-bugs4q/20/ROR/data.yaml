@@ -1,0 +1,27 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_20 ''
+  mutations:
+  - lineno: 19
+    operator: ROR
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_20.py
+tests:
+- name: test_b20
+  target: null
+  time: 0.3972504138946533
+time_stats:
+  create_mutant_module: 0.1186065673828125
+  create_target_ast: 0.002899169921875
+  mutate_module: 0.14012455940246582
+total_time: 0.5693135261535645

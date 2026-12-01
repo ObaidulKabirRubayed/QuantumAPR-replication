@@ -1,0 +1,1 @@
+The measurement mapping was incorrect. Passing the same permutation for both qubits and classical bits (measure([1,0,2], [1,0,2])) results in identity mapping, not a permutation, so the outcome didn’t reflect the intended reordered measurement. Updated to measure([0,1,2], [1,0,2]) so q0→c1, q1→c0, q2→c2, yielding counts = {'010': 1} as expected.

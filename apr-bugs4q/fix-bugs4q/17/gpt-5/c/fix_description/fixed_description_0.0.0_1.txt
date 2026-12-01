@@ -1,0 +1,1 @@
+The original circuit applied an X gate to qubit 0, preparing |001>, which yields counts {'001': 1} under the given measurement mapping. To match the expected behavior and demonstrate the effect of the measurement ordering, the X gate should be applied to qubit 1, preparing |010>. This results in counts {'010': 1} as expected with measure([1, 0, 2], [1, 0, 2]).

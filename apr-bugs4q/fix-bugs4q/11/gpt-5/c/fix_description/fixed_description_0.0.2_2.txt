@@ -1,0 +1,1 @@
+The issue was caused by binding the global phase parameter in-place, which converted it to a numeric value and removed it from the circuit's parameters. Changed assign_parameters to avoid in-place modification so the original circuit retains Parameter(x) in parameters and keeps its global_phase as 'x'.

@@ -1,0 +1,1 @@
+Replaced the QuantumCircuit.ccx call (which doesn't accept label/ctrl_state in some versions) with an explicit 2-controlled X gate built via XGate().control, which supports label and ctrl_state, and appended it to the circuit.

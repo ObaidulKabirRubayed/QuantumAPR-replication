@@ -1,0 +1,1 @@
+The original measure call used identical permutations for qubits and classical bits (measure([1, 0, 2], [1, 0, 2])), which preserves the identity mapping and yields {'001': 1}. To achieve the expected {'010': 1}, the mapping must permute qubits relative to classical bits. Updated to measure([0, 1, 2], [1, 0, 2]) so q0 -> c1, q1 -> c0, q2 -> c2.

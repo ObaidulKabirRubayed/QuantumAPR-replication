@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate instructions using to_gate() before creating a controlled operation. This ensures all instructions inside the outer circuit are gate-convertible, allowing outer_level.to_gate().control() to succeed without requiring full decomposition.

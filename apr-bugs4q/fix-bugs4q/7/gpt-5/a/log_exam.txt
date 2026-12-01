@@ -1,0 +1,4 @@
+{
+  "fixed_code": "",
+  "fix_description": "substitute_node_with_dag maps replacement DAG qubits to the node's qargs by position, not by identity. The original code built the replacement DAG using the original circuit's register ordering (qr[0], qr[1], qr[2], qr[3]), which did not match the node's qarg order ([qr[3], qr[1], qr[0], qr[2]]), causing wires to be shuffled. The fix constructs a fresh replacement DAG with a new 4-qubit register whose order mirrors the node's qargs (control first, then targets). The base gate is applied only to the target qubits of this new register, and then substitute_node_with_dag is called, preserving wire order and leaving the control idle. Also removed duplicate DAG initialization and the incorrect extra argument to apply_operation_back."
+}

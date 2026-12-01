@@ -1,0 +1,1 @@
+Replaced deprecated U1 gate with the equivalent Phase (p) gate so decomposition no longer expands into U3. This preserves the intended operation and aligns with current Qiskit gate definitions.

@@ -1,0 +1,4 @@
+- Saving multiple statevectors requires giving each save operation a unique label and reading them from the result data, not via get_statevector().
+- Switched to AerSimulator(method='statevector') and used sim.run(...) instead of execute(..., shots=...), since statevector simulations are shot-free.
+- Replaced job.result().get_statevector() with result.data(0) access by labels to retrieve all saved statevectors.
+- Removed unnecessary wildcard imports.

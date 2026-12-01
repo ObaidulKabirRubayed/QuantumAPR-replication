@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+
+# from_qasm_str is a classmethod that returns a new circuit
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+
+----- fix_description -----
+Used QuantumCircuit.from_qasm_str as a classmethod and assigned its return value to qc. Calling it on an instance does not mutate that instance, which left qc empty and resulted in missing qreg/creg/measure lines in the output.

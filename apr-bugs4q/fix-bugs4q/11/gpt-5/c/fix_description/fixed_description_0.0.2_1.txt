@@ -1,0 +1,1 @@
+The inplace parameter binding replaced the global_phase parameter 'x' with a numeric value, removing it from circuit.parameters and printing 0.001. By avoiding inplace binding before inspection, 'x' remains symbolic, so it appears in the ParameterView and circuit.global_phase prints as 'x', matching the expected behavior.

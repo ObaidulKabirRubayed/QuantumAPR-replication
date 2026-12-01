@@ -1,0 +1,24 @@
+\begin{table}
+\caption{Count of TRUE values}
+\label{tab:rq2-result}
+\begin{tabular}{llllll}
+\toprule
+ &  & \multicolumn{4}{r}{Prompt Type} \\
+ & prompt type & S & S+D & S+D+M & S+M \\
+Category &  &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{Correctness} & Position & 12 & 12 & \textbf{14} & 13 \\
+ & Cause & \textbf{14} & 13 & 12 & 12 \\
+ & Change & 7 & \textbf{9} & 7 & 5 \\
+\cline{1-6}
+\multirow[t]{3}{*}{Completeness} & Position & 13 & \textbf{15} & \textbf{15} & 12 \\
+ & Cause & \textbf{18} & 15 & 15 & 16 \\
+ & Change & 13 & \textbf{16} & \textbf{16} & 13 \\
+\cline{1-6}
+\multirow[t]{3}{*}{Complexity} & Position & 2 & 2 & \textbf{1} & \textbf{1} \\
+ & Cause & 2 & 2 & \textbf{1} & \textbf{1} \\
+ & Change & 8 & 7 & \textbf{6} & 8 \\
+\cline{1-6}
+\bottomrule
+\end{tabular}
+\end{table}

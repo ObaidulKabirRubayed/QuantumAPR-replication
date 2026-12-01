@@ -1,0 +1,1 @@
+Replaced the removed/unsupported wait gate with the modern delay instruction (circuit.delay), specifying a time unit. Also removed deprecated simulator extension imports. The delay operation is timing-only and has no effect on the statevector, so the circuit now executes without raising AttributeError or NotImplementedError.

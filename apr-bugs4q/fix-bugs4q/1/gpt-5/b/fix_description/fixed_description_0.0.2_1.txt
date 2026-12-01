@@ -1,0 +1,1 @@
+Replaced the unsupported qc.ccx(..., label=..., ctrl_state=...) call with an equivalent constructed gate. Created a multi-controlled X (Toffoli) using XGate().control with the desired label and ctrl_state, and appended it to the circuit. This avoids the TypeError while preserving the intended behavior.

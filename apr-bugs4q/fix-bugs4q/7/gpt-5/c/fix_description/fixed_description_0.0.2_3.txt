@@ -1,0 +1,1 @@
+Provided an explicit wire mapping when calling DAGCircuit.substitute_node_with_dag to preserve the original node’s wire order. Also removed duplicate unctl_dag initialization. This ensures the control wire becomes idle and the target GHZ gate remains on the correct qubits without wire shuffling.

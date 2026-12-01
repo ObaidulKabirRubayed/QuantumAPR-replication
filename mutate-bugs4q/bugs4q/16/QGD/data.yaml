@@ -1,0 +1,68 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_16 ''
+  mutations:
+  - lineno: 8
+    operator: QGD
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.042104482650756836
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGD
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.019645214080810547
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGD
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.01543283462524414
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGD
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.017831802368164062
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 12
+    operator: QGD
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.01686692237854004
+number_of_tests: 1
+targets:
+- buggy_16.py
+tests:
+- name: test_b16
+  target: null
+  time: 0.600177526473999
+time_stats:
+  create_mutant_module: 0.00070953369140625
+  create_target_ast: 0.0038695335388183594
+  mutate_module: 0.5346629619598389
+  run_tests_with_mutant: 0.1145927906036377
+total_time: 1.1445903778076172

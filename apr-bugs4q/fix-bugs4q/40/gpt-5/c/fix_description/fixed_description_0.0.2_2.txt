@@ -1,0 +1,3 @@
+- Removed initialize/reset calls, which are non-unitary and caused the unitary simulator to fail (and initialize was used with incorrect parameter lengths). 
+- Set the initial state to |01⟩ by applying X to qubit 1 (circuits start in |00⟩ by default), which achieves the intended |0⟩ on qubit 0 and |1⟩ on qubit 1 using only unitary gates. 
+- Explicitly selected the experiment index in get_unitary to avoid the secondary selection error.

@@ -1,0 +1,1 @@
+The incorrect statevector arose because the circuit measured all qubits before running on the statevector simulator, collapsing the GHZ superposition to a computational basis state. To obtain the expected GHZ statevector, the measurement operations (and the classical register) were removed so the statevector is computed from the unmeasured quantum state.

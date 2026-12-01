@@ -1,0 +1,1 @@
+The issue was caused by assigning parameters in-place, which bound the global_phase parameter 'x' to 0.001 and removed it from the circuit's parameters. By performing a non-inplace assignment (default behavior) and ignoring the returned circuit, the original circuit remains unchanged: Parameter(x) stays in the ParameterView and circuit.global_phase prints as 'x'.

@@ -1,0 +1,24 @@
+bug_id,url,bug_type
+1,https://github.com/Qiskit/qiskit-terra/issues/5098,Throw Exceptions
+5,https://github.com/Qiskit/qiskit-terra/issues/1446,Output Wrong
+7,https://github.com/Qiskit/qiskit-terra/issues/3799,Output Wrong
+8,https://github.com/Qiskit/qiskit-terra/issues/5580,Output Wrong
+9,https://github.com/Qiskit/qiskit-terra/issues/5249,Wrong Command
+11,https://github.com/Qiskit/qiskit-terra/issues/6892,Output Wrong
+13,https://github.com/Qiskit/qiskit-terra/issues/6540,Throw Exceptions
+16,https://github.com/Qiskit/qiskit-aer/issues/135,Output Wrong
+17,https://github.com/Qiskit/qiskit-aer/issues/664,output Wtong
+18,https://github.com/Qiskit/qiskit/issues/1119,Throw Exceptions
+19,https://github.com/Qiskit/qiskit/issues/1003, Throw Exceptions
+20,https://github.com/Qiskit/qiskit/issues/193,Throw Exceptions
+24,https://stackoverflow.com/questions/64707625/visualizing-circuits-in-qiskit-with-matplotlib,Name conflict/TypeError
+28,https://quantumcomputing.stackexchange.com/questions/15966/was-the-quantum-circuit-attribute-iden-renamed,Throw Exceptions
+29,https://quantumcomputing.stackexchange.com/questions/9246/quantum-phase-estimation-implementation,Output Wrong
+31,https://quantumcomputing.stackexchange.com/questions/8893/why-is-the-order-reversed-on-measurement,Output Wrong
+35,https://quantumcomputing.stackexchange.com/questions/12076/real-device-error-mitigation-with-qiskit,Throw Exceptions
+36,https://quantumcomputing.stackexchange.com/questions/5557/wait-gate-throws-an-error-notimplementederror-no-decomposition-rules-defin,Throw Exceptions
+37,https://quantumcomputing.stackexchange.com/questions/6697/creating-and-running-parallel-circuits-in-qiskit,Throw Exceptions
+38,https://quantumcomputing.stackexchange.com/questions/20894/saving-statevector-on-more-than-one-location-in-a-quantum-circuit-in-qiskit,Throw Exceptions
+39,https://quantumcomputing.stackexchange.com/questions/18448/how-to-perform-a-plot-histogram-for-a-circuit,Output Wrong
+40,https://quantumcomputing.stackexchange.com/questions/17651/setting-initial-state-in-qiskit-unitary-simulator,Throw Exceptions
+42,https://quantumcomputing.stackexchange.com/questions/9195/attributeerror-result-object-has-no-attribute-get-data,Throw Exceptions

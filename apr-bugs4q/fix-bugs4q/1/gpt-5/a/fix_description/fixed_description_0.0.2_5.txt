@@ -1,0 +1,1 @@
+Replaced unsupported QuantumCircuit methods that do not accept label/ctrl_state (e.g., ccx) with explicit controlled XGate constructions. By creating ControlledGate instances via XGate().control(..., label=..., ctrl_state=...) and appending them, we achieve the intended behavior (labels and custom control states) without relying on method signatures that lack these parameters.

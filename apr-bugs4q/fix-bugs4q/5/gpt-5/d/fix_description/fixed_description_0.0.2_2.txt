@@ -1,0 +1,1 @@
+The code called from_qasm_str on an instance and ignored its return value, leaving qc as an empty circuit. Since from_qasm_str is a class method that returns a new QuantumCircuit, the fix assigns its result to qc by calling QuantumCircuit.from_qasm_str(qasm), ensuring qc contains the parsed circuit and prints the expected QASM.

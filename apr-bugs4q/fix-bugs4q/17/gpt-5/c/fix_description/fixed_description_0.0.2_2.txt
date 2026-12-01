@@ -1,0 +1,1 @@
+Corrected the measurement mapping to reflect the intended permutation. Previously, measuring [1, 0, 2] into [1, 0, 2] kept an identity mapping (q0->c0, q1->c1, q2->c2), yielding '001'. The updated mapping [1, 0, 2] -> [0, 1, 2] pairs q1->c0, q0->c1, q2->c2 so the X on qubit 0 is recorded in c1, producing the expected counts {'010': 1}.

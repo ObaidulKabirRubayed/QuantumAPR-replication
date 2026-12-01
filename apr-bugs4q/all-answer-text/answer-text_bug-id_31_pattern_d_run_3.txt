@@ -1,0 +1,45 @@
+---
+fixed_code:
+```python
+from qiskit import(
+  QuantumCircuit,
+  execute,
+  Aer)
+from qiskit.visualization import plot_histogram
+
+#Use Aer's qasm_simulator
+simulator = Aer.get_backend('qasm_simulator')
+
+#Create a Quantum Circuit acting on the q register
+circuit = QuantumCircuit(3, 3)
+
+'''
+Add a X gate on qubit 0
+'''
+circuit.x(0)
+
+'''
+Add a CX (CNOT) gate on control qubit 0 and target qubit 1
+'''
+circuit.cx(0, 1)
+
+circuit.barrier()
+# Map the quantum measurement to the classical bits (reverse to match expected order)
+circuit.measure([0,1,2], [2,1,0])
+
+#Execute the circuit on the qasm simulator
+job = execute(circuit, simulator, shots=1000)
+
+#Grab results from the job
+result = job.result()
+
+#Returns counts
+counts = result.get_counts(circuit)
+print("\nTotal count:",counts)
+
+#Draw the circuit
+circuit.draw()
+```
+fix_description: Qiskit prints bitstrings in little-endian order (c2 c1 c0), so mapping q0->c0, q1->c1, q2->c2 yields '011' for the state q0=1, q1=1, q2=0. To get the expected '110', the measurement mapping was reversed to circuit.measure([0,1,2], [2,1,0]), aligning the displayed bitstring with the intuitive qubit order.
+---
+

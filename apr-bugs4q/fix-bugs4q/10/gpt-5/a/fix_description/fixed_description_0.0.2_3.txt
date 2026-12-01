@@ -1,0 +1,1 @@
+Replaced deprecated u1 with the phase gate p and removed the explicit decompose() call. Decomposition was converting the gate to U3, which the bug report flags as undesirable. Printing the circuit directly preserves the phase gate representation instead of decomposing into U3.

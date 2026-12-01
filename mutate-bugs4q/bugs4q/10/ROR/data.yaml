@@ -1,0 +1,28 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_10 ''
+  mutations:
+  - lineno: 12
+    operator: ROR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.014023780822753906
+number_of_tests: 1
+targets:
+- buggy_10.py
+tests:
+- name: test_b10
+  target: null
+  time: 0.03505587577819824
+time_stats:
+  create_mutant_module: 0.0005388259887695312
+  create_target_ast: 0.012831449508666992
+  mutate_module: 0.0482325553894043
+  run_tests_with_mutant: 0.014186620712280273
+total_time: 0.3433501720428467

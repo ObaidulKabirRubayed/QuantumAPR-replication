@@ -1,0 +1,1 @@
+Replaced deprecated/removed QuantumCircuit.iden with QuantumCircuit.id, which is the current identity gate method in Qiskit. Also switched to explicit import of QuantumCircuit.

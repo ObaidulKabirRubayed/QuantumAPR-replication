@@ -1,0 +1,1 @@
+Qiskit displays counts in little-endian order (c2 c1 c0). The original measurement mapped q0→c0, q1→c1, q2→c2, producing '011' for the state |q2 q1 q0> = 0 1 1. To obtain the expected '110' (displaying as q0 q1 q2), the measurement mapping was reversed to circuit.measure([2,1,0], [0,1,2]), aligning the printed bitstring with qubit order.

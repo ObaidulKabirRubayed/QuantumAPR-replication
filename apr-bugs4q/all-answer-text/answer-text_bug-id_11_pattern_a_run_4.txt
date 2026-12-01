@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+
+# Do not bind in place; keep the original circuit symbolic
+circuit.assign_parameters({x: 0.001}, inplace=False)
+
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The issue was caused by binding parameters in place (inplace=True), which replaces the global phase parameter x with a numeric value and removes it from circuit.parameters. The fix avoids in-place binding (inplace=False), so the original circuit retains the symbolic Parameter(x), producing the expected ParameterView and global_phase output.
+---

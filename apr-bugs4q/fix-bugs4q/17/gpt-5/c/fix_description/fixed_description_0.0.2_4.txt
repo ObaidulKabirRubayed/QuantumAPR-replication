@@ -1,0 +1,1 @@
+The original code measured with identical qubit and classical index lists ([1, 0, 2] -> [1, 0, 2]), which applies no permutation and yields {'001': 1}. To reflect the intended permutation and obtain the expected {'010': 1}, the measurement mapping is corrected to [0, 1, 2] -> [1, 0, 2], so qubit 0 is recorded in classical bit 1.

@@ -1,0 +1,1 @@
+The original code bound parameters in-place, which replaced the symbolic global_phase Parameter(x) with a numeric value and removed it from circuit.parameters. Switching to non-in-place assignment preserves the original circuit’s parameterization so Parameter(x) appears in the ParameterView and the global phase remains symbolic.

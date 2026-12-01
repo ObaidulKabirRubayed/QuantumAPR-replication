@@ -1,0 +1,27 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_42 ''
+  mutations:
+  - lineno: 81
+    operator: COI
+  number: 1
+  status: incompetent
+  tests_run: 0
+  time: 0
+number_of_tests: 1
+targets:
+- buggy_42.py
+tests:
+- name: test_b42
+  target: null
+  time: 1.0043556690216064
+time_stats:
+  create_mutant_module: 0.10125207901000977
+  create_target_ast: 0.005571842193603516
+  mutate_module: 0.1434621810913086
+total_time: 1.226534366607666

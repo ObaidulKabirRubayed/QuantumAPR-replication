@@ -1,0 +1,118 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_17 ''
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 1
+  status: timeout
+  tests_run: null
+  time: 10.014663934707642
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 2
+  status: timeout
+  tests_run: null
+  time: 10.054280042648315
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 3
+  status: timeout
+  tests_run: null
+  time: 10.023843765258789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 4
+  status: timeout
+  tests_run: null
+  time: 10.020260572433472
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 5
+  status: timeout
+  tests_run: null
+  time: 10.057738304138184
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 6
+  status: timeout
+  tests_run: null
+  time: 10.02417278289795
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 7
+  status: timeout
+  tests_run: null
+  time: 10.010926008224487
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 8
+  status: timeout
+  tests_run: null
+  time: 10.024770736694336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 9
+  status: timeout
+  tests_run: null
+  time: 10.019989252090454
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 10
+  status: timeout
+  tests_run: null
+  time: 10.028215408325195
+number_of_tests: 1
+targets:
+- buggy_17.py
+tests:
+- name: test_b17
+  target: null
+  time: 0.29296159744262695
+time_stats:
+  create_mutant_module: 0.014787912368774414
+  create_target_ast: 0.006205081939697266
+  mutate_module: 110.0218858718872
+  run_tests_with_mutant: 100.33605408668518
+total_time: 110.4993748664856

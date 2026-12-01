@@ -1,0 +1,1 @@
+Replaced deprecated/removed QuantumCircuit.iden with QuantumCircuit.id, which is the current method to apply the identity gate to a qubit.

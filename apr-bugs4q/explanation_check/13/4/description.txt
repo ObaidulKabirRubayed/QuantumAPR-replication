@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate objects before controlling. Specifically, transformed the inner circuit to a gate before appending it to the outer circuit, and then converted the outer circuit to a gate before calling control(). This avoids the "not a gate instruction" error when creating a controlled unitary from a circuit containing nested circuits.

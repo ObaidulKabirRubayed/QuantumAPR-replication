@@ -1,0 +1,1 @@
+The original code called from_qasm_str on an empty QuantumCircuit instance without using its return value, leaving qc empty. Since from_qasm_str returns a new QuantumCircuit, assign its result to qc (using the classmethod form). This ensures qc contains the parsed registers and measure statement, producing the expected QASM output.

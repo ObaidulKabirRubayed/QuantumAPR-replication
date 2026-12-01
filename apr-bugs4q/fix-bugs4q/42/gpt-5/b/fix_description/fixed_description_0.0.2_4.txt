@@ -1,0 +1,1 @@
+Replaced the invalid Result.get_data usage with the supported Result.get_counts API and safely accessed specific bitstrings via dict.get to avoid KeyError when outcomes are absent. Also updated plot_histogram to use the retrieved counts directly.

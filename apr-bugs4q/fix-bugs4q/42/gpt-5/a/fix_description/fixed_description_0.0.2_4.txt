@@ -1,0 +1,1 @@
+Replaced the invalid Result.get_data call with Result.get_counts to access measurement outcomes. Also created a fresh QuantumCircuit inside the loop (instead of appending ops and using reset) and used dict.get to avoid KeyError when a bitstring is absent. This resolves the AttributeError and ensures correct per-iteration execution.

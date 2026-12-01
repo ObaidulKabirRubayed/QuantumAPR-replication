@@ -1,0 +1,28 @@
+[*] Start mutation process:
+   - targets: buggy_37.py
+   - tests: test_b37.py
+[*] Can't load module: test_b37 (ImportError: cannot import name 'compile' from 'qiskit' (/usr/local/lib/python3.9/site-packages/qiskit/__init__.py))
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/37/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/QGR', '--timeout-factor', '10']' returned non-zero exit status 254.
+PID: 28839
+Job started at 2025-09-09 22:28:30
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/37/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 7182
+Job started at 2025-11-03 19:47:16
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/37/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 9254
+Job started at 2025-11-03 20:39:31
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/37/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 11481
+Job started at 2025-11-03 21:04:10
+Running on: 483d8e6b6d14
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_37.py', '--unit-test', 'test_b37.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/37/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/37/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 13519
+Job started at 2025-11-03 21:14:38
+Running on: 483d8e6b6d14

@@ -1,0 +1,10 @@
+- mutations:
+  - line_number: 13
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 13
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived

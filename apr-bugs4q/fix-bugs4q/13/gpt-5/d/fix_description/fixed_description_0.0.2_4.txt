@@ -1,0 +1,1 @@
+Converted nested QuantumCircuit objects to Gate objects using to_gate() before appending and controlling. This ensures that when creating a controlled unitary, all nested instructions are valid gate instructions, avoiding the error that occurs when a QuantumCircuit (not yet a gate) is nested and then controlled.

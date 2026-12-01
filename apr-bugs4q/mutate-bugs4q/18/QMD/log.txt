@@ -1,0 +1,44 @@
+Unsupported operator QMD! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_18.py', '--unit-test', 'test_b18.py', '-m', '--operator', 'QMD', '--report', '/src/mutate-bugs4q/bugs4q/18/QMD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/18/QMD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19258
+Job started at 2025-09-09 17:31:34
+Running on: 0b461f1c8700
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_18.py
+   - tests: test_b18.py
+[*] 1 tests passed:
+   - test_b18 [0.27648 s]
+[*] Start mutants generation and execution:
+   - [#   1] QMD buggy_18: 
+--------------------------------------------------------------------------------
+   6:     qc = QuantumCircuit(2, 2)
+   7:     qc = QuantumCircuit(2, 2)
+   8:     qc.h(0)
+   9:     qc.cx(0, 1)
+- 10:     qc.measure([0, 1], [0, 1])
++ 10:     pass
+  11:     result = execute(qc, backend, 100).result()
+  12:     print(result.get_counts(qc))
+  13: 
+  14: if __name__ == '__main__':
+--------------------------------------------------------------------------------
+[0.01841 s] survived
+[*] Mutation score [0.34138 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 29190
+Job started at 2025-09-09 22:28:58
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:59
+DONE!

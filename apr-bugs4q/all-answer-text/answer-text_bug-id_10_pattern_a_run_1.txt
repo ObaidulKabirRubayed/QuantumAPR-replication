@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+qc.p(0.24, 0)
+print(qc.decompose())
+```
+fix_description: Replaced deprecated U1 gate with the equivalent Phase (p) gate so decomposition no longer expands into U3. This preserves the intended operation and aligns with current Qiskit gate definitions.
+---

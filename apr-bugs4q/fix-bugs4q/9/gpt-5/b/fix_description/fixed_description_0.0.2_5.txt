@@ -1,0 +1,1 @@
+Replaced direct construction of the instruction (pulse.ShiftPhase) with the builder API call pulse.shift_phase so the instruction is actually appended to the built schedule. The previous code instantiated an instruction without scheduling it, resulting in an empty instruction list. Now the schedule correctly contains ShiftPhase(phase, DriveChannel(0)) with a parameterized phase.

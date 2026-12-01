@@ -1,0 +1,1 @@
+The error came from an invalid initial_layout mapping that assigned two virtual qubits to the same physical qubit (duplicate index 12). Transpile requires a one-to-one mapping. The fix restricts the layout to only the qubits used by the calibration circuits and assigns them unique physical indices, which resolves the DAG construction error during transpilation.

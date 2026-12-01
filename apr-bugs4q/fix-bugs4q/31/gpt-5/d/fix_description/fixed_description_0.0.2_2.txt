@@ -1,0 +1,1 @@
+Qiskit returns bitstrings with classical bits ordered from highest to lowest index (left to right), while qubit 0 is the least significant bit. The original 1:1 measurement mapping produced '011'. Reversed the classical bit mapping in measurement to [2,1,0], so c2=c(q0), c1=c(q1), c0=c(q2), yielding the expected '110'.

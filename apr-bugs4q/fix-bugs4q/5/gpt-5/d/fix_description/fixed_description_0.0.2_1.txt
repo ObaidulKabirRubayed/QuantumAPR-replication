@@ -1,0 +1,1 @@
+The code incorrectly used from_qasm_str as an instance method. In Qiskit, from_qasm_str is a classmethod that returns a new QuantumCircuit. Updated the code to call QuantumCircuit.from_qasm_str(qasm) and assign the result to qc, so printing qc.qasm() reproduces the original QASM string.

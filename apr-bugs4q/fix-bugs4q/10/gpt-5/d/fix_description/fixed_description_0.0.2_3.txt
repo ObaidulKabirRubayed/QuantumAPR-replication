@@ -1,0 +1,1 @@
+Replaced the deprecated U1 gate with the phase (p) gate, which represents the same operation without being decomposed into U3. This avoids the undesired U1→U3 decomposition and ensures stable, modern Qiskit behavior.

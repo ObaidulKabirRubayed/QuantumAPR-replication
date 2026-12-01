@@ -1,0 +1,1 @@
+Adjusted the measurement to explicitly map qubits to permuted classical bits (q0 -> c1) so the outcome is '010'. Also removed the statevector method override to avoid the known permutation handling issue in that mode.

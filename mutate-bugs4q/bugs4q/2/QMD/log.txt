@@ -1,0 +1,5 @@
+Unsupported operator QMD! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_2.py', '--unit-test', 'test_b2.py', '-m', '--operator', 'QMD', '--report', '/src/mutate-bugs4q/bugs4q/2/QMD/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/2/QMD', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 16564
+Job started at 2025-11-04 15:37:36
+Running on: 483d8e6b6d14

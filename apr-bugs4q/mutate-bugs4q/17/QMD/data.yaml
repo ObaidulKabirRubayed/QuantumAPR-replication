@@ -1,0 +1,28 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: python/module:buggy_17 ''
+  mutations:
+  - lineno: 10
+    operator: QMD
+  number: 1
+  status: timeout
+  tests_run: null
+  time: 10.028347730636597
+number_of_tests: 1
+targets:
+- buggy_17.py
+tests:
+- name: test_b17
+  target: null
+  time: 0.35355520248413086
+time_stats:
+  create_mutant_module: 0.0001456737518310547
+  create_target_ast: 0.0012235641479492188
+  mutate_module: 10.077519655227661
+  run_tests_with_mutant: 10.029330492019653
+total_time: 10.722038269042969

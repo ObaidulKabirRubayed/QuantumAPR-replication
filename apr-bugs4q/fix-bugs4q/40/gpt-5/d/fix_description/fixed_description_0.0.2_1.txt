@@ -1,0 +1,1 @@
+Replaced invalid and non-unitary initialize calls with a unitary preparation: start from |00> (default) and apply X to qubit 1 to obtain |01>. This avoids the initialize params-length error and makes the circuit compatible with the unitary simulator. Removed non-unitary initialization/reset so the backend runs successfully.

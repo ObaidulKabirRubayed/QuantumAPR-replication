@@ -1,0 +1,1 @@
+Replaced the non-existent Result.get_data call with Result.get_counts to retrieve measurement outcomes. Accessed specific bitstrings safely via counts.get('1000', 0) and counts.get('1100', 0) to avoid KeyError when a key is absent. This resolves the AttributeError and correctly sums the desired counts.

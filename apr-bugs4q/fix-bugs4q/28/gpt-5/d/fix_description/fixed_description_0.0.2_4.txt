@@ -1,0 +1,1 @@
+The QuantumCircuit method 'iden' was deprecated/removed in newer Qiskit versions. Replaced it with the current identity gate method 'id' (also aliased as 'i'), which provides the same functionality.

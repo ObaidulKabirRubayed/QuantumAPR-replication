@@ -1,0 +1,4 @@
+The wire order was being shuffled after substitution because the base gate was applied to the parent DAG's node.qargs, which do not align with the positional mapping used by DAGCircuit.substitute_node_with_dag (it maps replacement DAG qubits to the node's qargs by index). Fixed by:
+- Creating the replacement DAG once and applying the base gate to unctl_dag.qubits[node.op.num_ctrl_qubits:], i.e., using the replacement DAG's own qubit ordering (controls first, then targets).
+- Removing duplicate unctl_dag initialization.
+This preserves the correct positional mapping and prevents wire permutation, yielding the expected circuit with the control removed and target wires unchanged.

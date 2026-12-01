@@ -1,0 +1,1 @@
+Removed the unsupported 'wait' operation (no longer available on QuantumCircuit and not meaningful for ideal simulators) and its legacy imports. Replaced it with a barrier as a no-op placeholder to preserve circuit structure. Also applied gates to the explicit qubit index (qubit[0]) for clarity and compatibility.

@@ -1,0 +1,49 @@
+[*] Start mutation process:
+   - targets: buggy_14.py
+   - tests: test_b14.py
+                         
+q_0: ─────────────■──────
+     ┌───┐┌─────┐ │ ┌───┐
+q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+     └───┘└─────┘   └───┘
+ComposedOp([
+  OperatorMeasurement(1.0 * ZI
+  + 1j * YI),
+  CircuitStateFn(
+                           
+  q_0: ─────────────■──────
+       ┌───┐┌─────┐ │ ┌───┐
+  q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+       └───┘└─────┘   └───┘
+  )
+])
+Eval  (-2.22e-16+0.9999999999999992j)
+Qasm  (-0.002019999999999911+0j)
+[*] 1 tests passed:
+   - test_b14 [0.60322 s]
+[*] Start mutants generation and execution:
+   - [#   1] LOD buggy_14: 
+--------------------------------------------------------------------------------
+  13:     print(state)
+  14:     
+  15:     obs = (Z ^ I) - (1j * (Y ^ I))
+  16:     
+- 17:     exp_val = (~(StateFn(obs))) @ StateFn(state)
++ 17:     exp_val = StateFn(obs) @ StateFn(state)
+  18:     
+  19:     print(exp_val)
+  20:     
+  21:     print('Eval ', exp_val.eval())
+--------------------------------------------------------------------------------
+[0.05882 s] killed by test_f14 (test_b14.Test)
+[*] Mutation score [1.15637 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 16080
+Job started at 2025-11-04 15:37:29
+Running on: 483d8e6b6d14
+Job finished at 2025-11-04 15:37:31
+DONE!

@@ -1,0 +1,28 @@
+[*] Start mutation process:
+   - targets: buggy_19.py
+   - tests: test_b19.py
+[*] 1 tests passed:
+   - test_b19 [0.39451 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_19: 
+--------------------------------------------------------------------------------
+  14:     
+  15:     
+  16:     qi.Operator.from_label('CX')
+  17: 
+- 18: if __name__ == '__main__':
++ 18: if not (__name__ == '__main__'):
+  19:     main()
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.43651 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)
+PID: 22189
+Job started at 2025-09-09 22:26:11
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:12
+DONE!

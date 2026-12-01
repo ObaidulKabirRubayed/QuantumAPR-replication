@@ -1,0 +1,1 @@
+The error occurred because multiple save_statevector calls used the default label "statevector", causing a duplicate-key conflict in Aer. Assigned unique labels to each save_statevector instruction and retrieved them via result.data(0) instead of get_statevector(), which expects a single statevector.

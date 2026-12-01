@@ -1,0 +1,57 @@
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[*] Start mutation process:
+   - targets: buggy_20.py
+   - tests: test_b20.py
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8fbf4340>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffffb8911340>
+[*] 1 tests passed:
+   - test_b20 [0.18541 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR buggy_20: 
+--------------------------------------------------------------------------------
+   9:     print(qc.h(qr[0]))
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+- 13:     test_Z = qc + measure_Z
++ 13:     test_Z = qc - measure_Z
+  14:     test_X = qc + measure_X
+  15:     job_1 = qk.execute([test_Z, test_X], backend='my_backend', shots=1000)
+  16:     result_1 = job_1.result()
+  17:     result_1.get_counts(test_Z)
+--------------------------------------------------------------------------------
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8fbfb040>
+<qiskit.circuit.instructionset.InstructionSet object at 0xffff8fbfbf00>
+[0.00997 s] survived
+   - [#   2] AOR buggy_20: 
+--------------------------------------------------------------------------------
+  10:     measure_Z = qk.QuantumCircuit(qr, cr)
+  11:     print(measure_Z.measure(qr, cr))
+  12:     measure_X = qk.QuantumCircuit(qr, cr)
+  13:     test_Z = qc + measure_Z
+- 14:     test_X = qc + measure_X
++ 14:     test_X = qc - measure_X
+  15:     job_1 = qk.execute([test_Z, test_X], backend='my_backend', shots=1000)
+  16:     result_1 = job_1.result()
+  17:     result_1.get_counts(test_Z)
+  18: 
+--------------------------------------------------------------------------------
+[0.00976 s] survived
+[*] Mutation score [0.32097 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 20709
+Job started at 2025-09-09 22:25:44
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:25:45
+DONE!

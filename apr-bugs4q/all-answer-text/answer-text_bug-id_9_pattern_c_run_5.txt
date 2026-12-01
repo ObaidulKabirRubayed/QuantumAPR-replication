@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import FakeAlmaden
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    # Use the pulse builder API to append the instruction to the schedule
+    pulse.shift_phase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions
+```
+fix_description: Previously, the code instantiated a ShiftPhase instruction object but did not append it to the schedule, leaving the schedule empty. Replaced direct class construction with the pulse builder API call pulse.shift_phase(...), which correctly inserts a parameterized ShiftPhase instruction into the built schedule.
+---

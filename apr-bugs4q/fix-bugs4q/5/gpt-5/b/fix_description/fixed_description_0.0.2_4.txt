@@ -1,0 +1,1 @@
+Used QuantumCircuit.from_qasm_str as a class method and assigned its return value to qc. The previous code created an empty circuit and called from_qasm_str without capturing the returned circuit, resulting in an empty QASM output. Now the circuit is correctly constructed from the QASM string.

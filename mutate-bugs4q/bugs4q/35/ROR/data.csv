@@ -1,0 +1,2 @@
+target,test,number_of_tests,time_to_run_tests_on_non_mutated_code,time_to_create_targets_ast,time_to_create_mutated_modules,time_to_run_tests_on_mutated_modules,time_to_generate_mutated_asts,time_to_mutate_module,total_time,mutation_id,line_number,operator,status,killer,exception_traceback,number_of_tests_executed,time_to_run_tests_on_mutated_module
+buggy_35.py,test_b35,1,1.4211583137512207,0.0026886463165283203,1.1115968227386475,NA,NA,1.1736631393432617,3.5325303077697754,1,24,ROR,incompetent,,,0,0

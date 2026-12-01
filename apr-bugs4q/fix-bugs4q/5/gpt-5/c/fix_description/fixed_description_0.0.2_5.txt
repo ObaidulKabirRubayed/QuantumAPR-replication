@@ -1,0 +1,1 @@
+from_qasm_str is a class method that returns a new QuantumCircuit and does not mutate an existing instance. The original code called it on an empty circuit without assigning the result, leaving qc empty. Updated to use QuantumCircuit.from_qasm_str(...) and assign the returned circuit to qc.

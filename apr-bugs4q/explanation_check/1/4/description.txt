@@ -1,0 +1,1 @@
+Replaced calls to QuantumCircuit.cx/ccx with keyword arguments (label, ctrl_state)—which those methods don’t support—with appends of ControlledGate instances built from XGate().control(...). This approach natively supports both label and ctrl_state and avoids the runtime error while preserving intended functionality.

@@ -1,0 +1,402 @@
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.01939 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_7: 
+--------------------------------------------------------------------------------
+  17:     print(circuit)
+  18:     
+  19:     dag = circuit_to_dag(circuit)
+  20:     for node in dag.topological_op_nodes():
+- 21:         if isinstance(node.op, ControlledGate):
++ 21:         if not (isinstance(node.op, ControlledGate)):
+  22:             controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]
+  23:             unctl_dag = DAGCircuit()
+  24:             for qreg in dag.qregs.values():
+  25:                 unctl_dag.add_qreg(qreg)
+--------------------------------------------------------------------------------
+[0.07017 s] killed by test_b7 (test_b7.Test)
+   - [#   2] COI buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if not (__name__ == '__main__'):
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.03119 s] survived
+[*] Mutation score [0.61270 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 15004
+Job started at 2025-09-09 16:56:00
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 16:56:01
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.02341 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_7: 
+--------------------------------------------------------------------------------
+  17:     print(circuit)
+  18:     
+  19:     dag = circuit_to_dag(circuit)
+  20:     for node in dag.topological_op_nodes():
+- 21:         if isinstance(node.op, ControlledGate):
++ 21:         if not (isinstance(node.op, ControlledGate)):
+  22:             controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]
+  23:             unctl_dag = DAGCircuit()
+  24:             for qreg in dag.qregs.values():
+  25:                 unctl_dag.add_qreg(qreg)
+--------------------------------------------------------------------------------
+[0.04990 s] killed by test_b7 (test_b7.Test)
+   - [#   2] COI buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if not (__name__ == '__main__'):
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.04158 s] survived
+[*] Mutation score [0.73845 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 15875
+Job started at 2025-09-09 17:27:52
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:27:53
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.03247 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_7: 
+--------------------------------------------------------------------------------
+  17:     print(circuit)
+  18:     
+  19:     dag = circuit_to_dag(circuit)
+  20:     for node in dag.topological_op_nodes():
+- 21:         if isinstance(node.op, ControlledGate):
++ 21:         if not (isinstance(node.op, ControlledGate)):
+  22:             controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]
+  23:             unctl_dag = DAGCircuit()
+  24:             for qreg in dag.qregs.values():
+  25:                 unctl_dag.add_qreg(qreg)
+--------------------------------------------------------------------------------
+[0.03670 s] killed by test_b7 (test_b7.Test)
+   - [#   2] COI buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if not (__name__ == '__main__'):
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.02461 s] survived
+[*] Mutation score [0.66441 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 17153
+Job started at 2025-09-09 17:31:04
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:05
+DONE!
+[*] Start mutation process:
+   - targets: buggy_7.py
+   - tests: test_b7.py
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[*] 1 tests passed:
+   - test_b7 [0.03147 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_7: 
+--------------------------------------------------------------------------------
+  17:     print(circuit)
+  18:     
+  19:     dag = circuit_to_dag(circuit)
+  20:     for node in dag.topological_op_nodes():
+- 21:         if isinstance(node.op, ControlledGate):
++ 21:         if not (isinstance(node.op, ControlledGate)):
+  22:             controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]
+  23:             unctl_dag = DAGCircuit()
+  24:             for qreg in dag.qregs.values():
+  25:                 unctl_dag.add_qreg(qreg)
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+[0.01548 s] killed by test_b7 (test_b7.Test)
+   - [#   2] COI buggy_7: 
+--------------------------------------------------------------------------------
+  36:     print(dag_to_circuit(dag))
+  37:     
+  38:     return (circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag))
+  39: 
+- 40: if __name__ == '__main__':
++ 40: if not (__name__ == '__main__'):
+  41:     main()
+--------------------------------------------------------------------------------
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──┬───┘
+qr_3: ───■────
+              
+      ┌──────┐
+qr_0: ┤1     ├
+      │      │
+qr_1: ┤0 ghz ├
+      │      │
+qr_2: ┤2     ├
+      └──────┘
+qr_3: ────────
+              
+      ┌──────┐
+qr_0: ┤2     ├
+      │      │
+qr_1: ┤0     ├
+      │  ghz │
+qr_2: ┤      ├
+      │      │
+qr_3: ┤1     ├
+      └──────┘
+[0.01831 s] survived
+[*] Mutation score [0.17974 s]: 50.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 1 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 22068
+Job started at 2025-09-09 22:26:09
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:10
+DONE!

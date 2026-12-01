@@ -1,0 +1,15 @@
+services:
+  cammy:
+    container_name: qmutpy-exp
+    tty: true
+    image: python3.9
+    build: ./
+    ports:
+      - "9999:9999"
+    volumes:
+      - .:/src
+
+
+
+
+

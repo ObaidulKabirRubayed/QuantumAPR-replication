@@ -1,0 +1,26 @@
+----- fixed_code -----
+import qiskit as qk
+from qiskit.ignis.mitigation.measurement import complete_meas_cal
+
+# Create a 7-qubit register (only 0,1,2 are used for the calibration circuits below)
+qreg = qk.QuantumRegister(7, 'q')
+
+# Provide a valid, one-to-one initial layout ONLY for the qubits being calibrated.
+# Do not map different virtual qubits to the same physical qubit.
+layout = {
+    qreg[0]: 12,
+    qreg[1]: 11,
+    qreg[2]: 13
+}
+
+########## error mitigation ##########
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal'
+)
+print(meas_calibs[0])
+
+# Apply the initial_layout once during transpilation (do not also pass it to execute)
+transpiled_calibs = qk.transpile(meas_calibs, initial_layout=layout)
+
+----- fix_description -----
+The error was caused by an invalid initial_layout that mapped two virtual qubits to the same physical qubit (both qreg[0] and qreg[5] were set to 12), which leads to an inconsistent layout and causes the transpiler to fail with a DAGCircuitError. The fix provides a valid, one-to-one initial_layout only for the qubits used in the calibration (0, 1, 2), and applies it once during transpilation (avoiding passing initial_layout again in execute). Additionally, updated to use qiskit.transpile.

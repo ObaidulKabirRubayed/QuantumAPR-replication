@@ -1,0 +1,1 @@
+The QuantumCircuit.ccx method in some versions does not accept label or ctrl_state, causing a TypeError. Replaced direct ccx/cx calls with appending explicitly constructed controlled-X gates using XGate().control(...), which natively supports label and ctrl_state. This preserves intended behavior while avoiding unsupported parameters on QuantumCircuit methods.

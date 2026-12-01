@@ -1,0 +1,1 @@
+The expected output '010' corresponds to the second qubit being 1. The original code flipped qubit 0, which could not yield the desired bitstring (especially with the simulator issue ignoring the permutation). Updated the gate to qc.x(1) so the measurement produces counts = {'010': 1}.

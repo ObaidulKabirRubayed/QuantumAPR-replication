@@ -1,0 +1,1 @@
+from_qasm_str returns a new QuantumCircuit and does not modify an existing instance in place. Previously, it was called on an empty circuit and the return value was ignored, resulting in an empty QASM output. The fix assigns the returned circuit to qc using the class method QuantumCircuit.from_qasm_str(qasm).

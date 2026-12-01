@@ -1,0 +1,1 @@
+Replaced deprecated u1 with the PhaseGate (p). This preserves the intended Z-phase rotation without decomposing into U3 when calling decompose(), aligning with modern Qiskit behavior.

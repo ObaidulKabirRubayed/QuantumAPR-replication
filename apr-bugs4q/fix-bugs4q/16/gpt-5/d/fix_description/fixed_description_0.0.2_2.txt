@@ -1,0 +1,1 @@
+The incorrect statevector was due to measurements collapsing the state before retrieval. Removed the barrier and measurement operations (and the unused classical register) so the statevector is taken from the unmeasured GHZ state, yielding the expected (|00000> + |11111>)/sqrt(2) statevector.

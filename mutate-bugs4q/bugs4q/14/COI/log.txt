@@ -1,0 +1,64 @@
+[*] Start mutation process:
+   - targets: buggy_14.py
+   - tests: test_b14.py
+                         
+q_0: ─────────────■──────
+     ┌───┐┌─────┐ │ ┌───┐
+q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+     └───┘└─────┘   └───┘
+ComposedOp([
+  OperatorMeasurement(1.0 * ZI
+  + 1j * YI),
+  CircuitStateFn(
+                           
+  q_0: ─────────────■──────
+       ┌───┐┌─────┐ │ ┌───┐
+  q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+       └───┘└─────┘   └───┘
+  )
+])
+Eval  (-2.22e-16+0.9999999999999992j)
+Qasm  (0.001740000000000075+0j)
+[*] 1 tests passed:
+   - test_b14 [0.47387 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_14: 
+--------------------------------------------------------------------------------
+  25:     exp_val_eval = exp_val.eval()
+  26:     return exp_val_eval
+  27: 
+  28: 
+- 29: if __name__ == '__main__':
++ 29: if not (__name__ == '__main__'):
+  30:     ret = main()
+--------------------------------------------------------------------------------
+                         
+q_0: ─────────────■──────
+     ┌───┐┌─────┐ │ ┌───┐
+q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+     └───┘└─────┘   └───┘
+ComposedOp([
+  OperatorMeasurement(1.0 * ZI
+  + 1j * YI),
+  CircuitStateFn(
+                           
+  q_0: ─────────────■──────
+       ┌───┐┌─────┐ │ ┌───┐
+  q_1: ┤ H ├┤ Sdg ├─■─┤ H ├
+       └───┘└─────┘   └───┘
+  )
+])
+Eval  (-2.22e-16+0.9999999999999992j)
+Qasm  (-0.002479999999999926+0j)
+[10.01744 s] timeout
+[*] Mutation score [11.16892 s]: 100.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (100.0%)
+PID: 15414
+Job started at 2025-11-04 15:37:21
+Running on: 483d8e6b6d14
+Job finished at 2025-11-04 15:37:33
+DONE!

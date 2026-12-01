@@ -1,0 +1,3 @@
+- initialize is both non-unitary (due to implicit reset) and was called with invalid parameters; it is not supported by the unitary_simulator and caused the error.
+- Replaced the two initialize calls with a single unitary operation qc.x(1) to set the initial state to |01⟩ (circuits start in |00⟩).
+- This keeps the circuit purely unitary and compatible with unitary_simulator while achieving the desired initial qubit states.

@@ -1,0 +1,1 @@
+The wait instruction has no unitary representation and no decomposition for circuit simulators, causing NotImplementedError during execution. Replaced the unsupported wait with a barrier (which is safely ignored by simulators) and cleaned up imports/explicit qubit indexing to ensure compatibility and clarity.

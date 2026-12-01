@@ -1,0 +1,12 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+# Use Phase (p) gate instead of deprecated u1 to avoid decomposition into U3
+qc = QuantumCircuit(1)
+qc.p(0.24, 0)
+
+# Decomposition now maps PhaseGate to RZ (not U3)
+print(qc.decompose())
+
+----- fix_description -----
+Replaced deprecated u1 with the Phase gate (p), which correctly decomposes to an RZ rotation instead of U3. This aligns with modern Qiskit behavior and prevents U1→U3 decomposition.

@@ -1,0 +1,1 @@
+Replaced deprecated/nonexistent Result.get_data usage with Result.get_counts to retrieve measurement results. Also used dict.get with default 0 to safely access specific bitstrings, avoiding potential KeyError. This resolves AttributeError: 'Result' object has no attribute 'get_data'.

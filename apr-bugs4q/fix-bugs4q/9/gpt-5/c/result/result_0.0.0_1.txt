@@ -1,0 +1,5 @@
+----- fixed_code -----
+
+
+----- fix_description -----
+The previous code instantiated the ShiftPhase instruction class inside the pulse builder context, which doesn't append anything to the schedule. Using the builder API function shift_phase properly appends a ShiftPhase directive to the schedule, and it supports Parameter, producing the expected instruction in phase_test_sched.instructions.

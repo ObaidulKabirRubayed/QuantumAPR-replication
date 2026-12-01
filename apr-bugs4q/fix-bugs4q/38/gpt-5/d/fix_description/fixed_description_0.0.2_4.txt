@@ -1,0 +1,4 @@
+- Specified AerSimulator with method='statevector' to ensure save_statevector is supported and avoid execute-time errors.
+- Assigned unique labels to each save_statevector so multiple snapshots are preserved.
+- Retrieved saved states from result.data(0) by label instead of using get_statevector(), which returns only a single state.
+- Removed shots argument since statevector saves are not shot-based.

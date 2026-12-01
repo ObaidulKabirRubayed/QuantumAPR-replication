@@ -1,0 +1,14 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The issue was caused by binding the parameter in-place before printing, which replaced the symbolic parameter with a numeric value and removed it from circuit.parameters. Removed the in-place assignment so the circuit remains parameterized, making Parameter(x) appear in the ParameterView and global_phase print as x as expected.
+---

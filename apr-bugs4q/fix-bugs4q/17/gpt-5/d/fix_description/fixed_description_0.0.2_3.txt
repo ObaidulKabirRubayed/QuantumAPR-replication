@@ -1,0 +1,1 @@
+Corrected the measurement mapping to implement the intended permutation (q1->c0, q0->c1, q2->c2), which yields counts {'010': 1} after applying X on qubit 0. Also switched to AerSimulator (and removed the statevector backend option) to avoid the QasmSimulator statevector method issue that ignored measurement permutations.

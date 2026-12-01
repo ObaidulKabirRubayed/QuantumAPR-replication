@@ -1,0 +1,1 @@
+The prints were executed after assign_parameters bound x to a numeric value, removing it from the set of free parameters and changing the global_phase to 0.001. Moved the assignment after the prints (or use non-inplace binding) so Parameter(x) appears in circuit.parameters and global_phase shows x as expected.

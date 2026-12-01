@@ -1,0 +1,30 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.visualization import *
+
+# Creating a quantum circuit with two qubits
+qc = QuantumCircuit(2)
+
+# Prepare |01>: start in |00> by default, flip the second qubit to |1>
+# (Use only unitary gates so the unitary simulator can run.)
+qc.x(1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# Applying CNOT operator, control qubit 0, target qubit 1
+qc.cx(0, 1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# display(qc.draw()) 
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+Replaced the invalid and non-unitary initialize calls with a unitary preparation: start from |00> (default) and apply X to qubit 1 to get |01>. initialize requires a statevector (e.g., [1, 0] for |0>, [0, 1] for |1>) and is non-unitary, so it is not supported by the unitary_simulator. Using only unitary gates allows the unitary simulator to compute the circuit matrix successfully.

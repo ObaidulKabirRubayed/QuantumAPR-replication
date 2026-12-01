@@ -1,0 +1,27 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit, QuantumRegister
+from math import pi
+import numpy as np
+from qiskit.quantum_info.operators import Operator
+
+# Build a 3-qubit unitary where the control is the first qubit,
+# and the targets are the second and third qubits.
+circ = QuantumCircuit(3)
+circ.crz(pi/2, 0, 1)
+circ.crz(pi/4, 0, 2)
+U = Operator(circ)
+
+# Embed this 3-qubit unitary into a 4-qubit circuit
+qae = QuantumRegister(2, 'qae')
+reg_b = QuantumRegister(2, 'b')
+qc = QuantumCircuit(qae, reg_b)
+
+# Map the operator's qubits [0,1,2] to [qae[0], reg_b[0], reg_b[1]]
+qc.append(U, [qae[0], reg_b[0], reg_b[1]])
+
+uni = Operator(qc)
+print(np.round(uni.data, 1))
+qc.draw('mpl')
+
+----- fix_description -----
+The discrepancy stemmed from a qubit-mapping mismatch when embedding a 3-qubit Operator into a 4-qubit circuit. In the original code, the control qubit of the 3-qubit unitary was qubit 2, which mapped to reg_b[1] upon appending, instead of the intended qae[0]. We rebuilt the 3-qubit circuit so that the control is qubit 0 and the targets are qubits 1 and 2, then appended it as [qae[0], reg_b[0], reg_b[1]]. This aligns the Operator-based implementation with the direct gates qc.crz(pi/2, qae[0], reg_b[0]) and qc.crz(pi/4, qae[0], reg_b[1]).

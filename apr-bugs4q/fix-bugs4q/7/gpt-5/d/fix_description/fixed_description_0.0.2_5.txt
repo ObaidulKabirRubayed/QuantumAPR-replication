@@ -1,0 +1,4 @@
+- Eliminated duplicate and unnecessary DAG creation that caused state confusion.
+- Constructed a replacement DAG with only the base gate’s qubits (no full-register copy), and applied the base gate without misusing params as cargs.
+- Used the 'wires' mapping in DAGCircuit.substitute_node_with_dag to explicitly map the temporary DAG’s qubits to the original node’s target qubits, preserving the intended qubit order and preventing wire shuffling.
+- Wrapped the logic in a main() function to return the original circuit, the temporary un-controlled circuit, and the final circuit as strings.

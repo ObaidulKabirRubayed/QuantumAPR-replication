@@ -1,0 +1,13 @@
+----- fixed_code -----
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+# Do not bind in-place; keep the original circuit symbolic
+circuit.assign_parameters({x: 0.001}, inplace=False)
+print(circuit.parameters)
+print(circuit.global_phase)
+
+----- fix_description -----
+Using inplace=False prevents the parameter assignment from modifying the original circuit. With inplace=True, the mapping bound x to 0.001 globally (including global_phase), removing Parameter(x) from the circuit’s parameters and changing global_phase to 0.001. Keeping the assignment non-inplace preserves Parameter(x) and keeps global_phase as 'x', matching the expected behavior.

@@ -1,0 +1,1 @@
+The initial_layout mapped two logical qubits (qreg[0] and qreg[5]) to the same physical qubit (12), creating an invalid, non-injective layout that caused a DAG cycle during transpilation and raised DAGCircuitError ("not a DAG"). Updated the layout to assign a unique physical qubit to each logical qubit (changed qreg[5] from 12 to 15), ensuring a valid one-to-one mapping.

@@ -1,0 +1,1 @@
+Used QuantumCircuit.from_qasm_str(...) as a class method to construct the circuit instead of calling it on an empty instance. This returns the parsed circuit so qc.qasm() prints the original QASM as expected.

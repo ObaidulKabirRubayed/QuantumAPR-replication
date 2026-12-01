@@ -1,0 +1,39 @@
+Please work on the Task.
+
+# Buggy Code
+```
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+exp_val = ~StateFn(obs) @ StateFn(state)
+
+print(exp_val)
+
+print('Eval ', exp_val.eval())  # = 0+1j
+print('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),
+                               shots=100000)).convert(exp_val).eval())  # = 0 (up to shot noise)
+```
+
+# Bug Description
+```
+The outcome for the expectation value -- see below -- varies between QASM and statevector/eval computation.
+Notably, the observable is non-Hermitian but can be decomposed into two Hermitian observables.
+```
+
+# Expected Behavior
+```
+The QASM output should be equivalent to the eval outcome.
+```
+

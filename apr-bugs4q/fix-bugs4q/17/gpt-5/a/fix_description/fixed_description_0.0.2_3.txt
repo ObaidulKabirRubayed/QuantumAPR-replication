@@ -1,0 +1,1 @@
+The measurement mapping used the same permutation for both qubits and classical bits ([1,0,2] → [1,0,2]), which is an identity mapping and thus produced the same result regardless of order. Updated the mapping to [0,1,2] → [1,0,2] so that qubit 0 is measured into classical bit 1, yielding the expected counts {'010': 1}.

@@ -1,0 +1,1 @@
+Removed the measurement operations before running the statevector simulator. Measuring collapses the GHZ superposition, leading to an incorrect/non-deterministic statevector. Using the circuit without measurements yields the expected (|00000> + |11111>)/sqrt(2) state. Also switched to Aer’s statevector_simulator for consistency.

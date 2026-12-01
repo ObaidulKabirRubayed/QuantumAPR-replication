@@ -1,0 +1,274 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 24.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_1 ''
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.07558655738830566
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.029317378997802734
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.011626958847045898
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.009401798248291016
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.014767169952392578
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.010913848876953125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.02681875228881836
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 8
+  status: survived
+  tests_run: 1
+  time: 0.0656120777130127
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.009565114974975586
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 10
+  status: survived
+  tests_run: 1
+  time: 0.011830806732177734
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.012234926223754883
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 12
+  status: survived
+  tests_run: 1
+  time: 0.016819000244140625
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 13
+  status: survived
+  tests_run: 1
+  time: 0.02927565574645996
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 14
+  status: killed
+  tests_run: 1
+  time: 0.049767255783081055
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 15
+  status: killed
+  tests_run: 1
+  time: 0.1272597312927246
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 16
+  status: survived
+  tests_run: 1
+  time: 0.024285554885864258
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 17
+  status: killed
+  tests_run: 1
+  time: 0.017969846725463867
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 18
+  status: killed
+  tests_run: 1
+  time: 0.026088237762451172
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 19
+  status: survived
+  tests_run: 1
+  time: 0.01790142059326172
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 20
+  status: survived
+  tests_run: 1
+  time: 0.006763458251953125
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 21
+  status: killed
+  tests_run: 1
+  time: 0.038443565368652344
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 22
+  status: survived
+  tests_run: 1
+  time: 0.008291244506835938
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 23
+  status: survived
+  tests_run: 1
+  time: 0.009686708450317383
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 24
+  status: survived
+  tests_run: 1
+  time: 0.009807825088500977
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 25
+  status: killed
+  tests_run: 1
+  time: 0.020197153091430664
+number_of_tests: 1
+targets:
+- buggy_1.py
+tests:
+- name: test_b1
+  target: null
+  time: 0.0006315708160400391
+time_stats:
+  create_mutant_module: 0.0030684471130371094
+  create_target_ast: 0.0009951591491699219
+  mutate_module: 1.5822210311889648
+  run_tests_with_mutant: 0.7129852771759033
+total_time: 1.5863032341003418

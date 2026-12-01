@@ -1,0 +1,3 @@
+The error was caused by an invalid initial_layout: two virtual qubits were mapped to the same physical qubit (duplicate 12), and the layout used device indices without providing a backend for transpilation. Fixes:
+- Made the layout injective and limited it to only the qubits used by the calibration circuits (0, 1, 2), avoiding duplicates.
+- Added an explicit backend to transpile so physical qubit indices (11, 12, 13) are valid. Also, only pass initial_layout to transpile (do not also pass it to execute).

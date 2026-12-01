@@ -1,0 +1,1 @@
+Replaced invalid/non-unitary initialize calls with a unitary X gate. The UnitarySimulator cannot handle non-unitary instructions like initialize/reset. Since qubits start in |0> by default, applying qc.x(1) sets the second qubit to |1> while keeping the first in |0>, matching the expected state and allowing unitary simulation.

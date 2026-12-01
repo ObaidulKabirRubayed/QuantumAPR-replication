@@ -1,0 +1,3 @@
+- Removed incorrect initialize calls. The initialize instruction expects a full statevector (length 2 for one qubit), and it is not supported by the unitary simulator. 
+- Achieved the desired input state |01> using only unitary operations: leave qubit 0 as |0> (default) and apply X to qubit 1 to set it to |1>. 
+- Specified the experiment index in get_unitary(0) to avoid ambiguity errors when retrieving the unitary.

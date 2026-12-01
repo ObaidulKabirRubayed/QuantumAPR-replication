@@ -1,0 +1,136 @@
+[*] Start mutation process:
+   - targets: buggy_5.py
+   - tests: test_b5.py
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[*] 1 tests passed:
+   - test_b5 [0.05444 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_5: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     return qc.qasm()
+  17: 
+  18: 
+- 19: if __name__ == '__main__':
++ 19: if not (__name__ == '__main__'):
+  20:     main()
+--------------------------------------------------------------------------------
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[0.06771 s] survived
+[*] Mutation score [0.56956 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 15002
+Job started at 2025-09-09 16:56:00
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 16:56:01
+DONE!
+[*] Start mutation process:
+   - targets: buggy_5.py
+   - tests: test_b5.py
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[*] 1 tests passed:
+   - test_b5 [0.05083 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_5: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     return qc.qasm()
+  17: 
+  18: 
+- 19: if __name__ == '__main__':
++ 19: if not (__name__ == '__main__'):
+  20:     main()
+--------------------------------------------------------------------------------
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[0.03318 s] survived
+[*] Mutation score [0.63644 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 15872
+Job started at 2025-09-09 17:27:52
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:27:53
+DONE!
+[*] Start mutation process:
+   - targets: buggy_5.py
+   - tests: test_b5.py
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[*] 1 tests passed:
+   - test_b5 [0.02432 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_5: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     return qc.qasm()
+  17: 
+  18: 
+- 19: if __name__ == '__main__':
++ 19: if not (__name__ == '__main__'):
+  20:     main()
+--------------------------------------------------------------------------------
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[0.06161 s] survived
+[*] Mutation score [0.62595 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 17151
+Job started at 2025-09-09 17:31:04
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 17:31:05
+DONE!
+[*] Start mutation process:
+   - targets: buggy_5.py
+   - tests: test_b5.py
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[*] 1 tests passed:
+   - test_b5 [0.03950 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI buggy_5: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     return qc.qasm()
+  17: 
+  18: 
+- 19: if __name__ == '__main__':
++ 19: if not (__name__ == '__main__'):
+  20:     main()
+--------------------------------------------------------------------------------
+OPENQASM 2.0;
+include "qelib1.inc";
+
+[0.03855 s] survived
+[*] Mutation score [0.22709 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 22023
+Job started at 2025-09-09 22:26:08
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:26:09
+DONE!

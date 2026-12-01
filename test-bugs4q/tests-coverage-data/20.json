@@ -1,0 +1,137 @@
+{
+    "meta": {
+        "format": 3,
+        "version": "7.6.3",
+        "timestamp": "2024-12-16T02:16:51.121624",
+        "branch_coverage": false,
+        "show_contexts": false
+    },
+    "files": {
+        "/src/bugs4q/20/buggy_20.py": {
+            "executed_lines": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                19
+            ],
+            "summary": {
+                "covered_lines": 15,
+                "num_statements": 18,
+                "percent_covered": 83.33333333333333,
+                "percent_covered_display": "83",
+                "missing_lines": 3,
+                "excluded_lines": 0
+            },
+            "missing_lines": [
+                16,
+                17,
+                20
+            ],
+            "excluded_lines": [],
+            "functions": {
+                "main": {
+                    "executed_lines": [
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15
+                    ],
+                    "summary": {
+                        "covered_lines": 11,
+                        "num_statements": 13,
+                        "percent_covered": 84.61538461538461,
+                        "percent_covered_display": "85",
+                        "missing_lines": 2,
+                        "excluded_lines": 0
+                    },
+                    "missing_lines": [
+                        16,
+                        17
+                    ],
+                    "excluded_lines": []
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        4,
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 4,
+                        "num_statements": 5,
+                        "percent_covered": 80.0,
+                        "percent_covered_display": "80",
+                        "missing_lines": 1,
+                        "excluded_lines": 0
+                    },
+                    "missing_lines": [
+                        20
+                    ],
+                    "excluded_lines": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 15,
+                        "num_statements": 18,
+                        "percent_covered": 83.33333333333333,
+                        "percent_covered_display": "83",
+                        "missing_lines": 3,
+                        "excluded_lines": 0
+                    },
+                    "missing_lines": [
+                        16,
+                        17,
+                        20
+                    ],
+                    "excluded_lines": []
+                }
+            }
+        }
+    },
+    "totals": {
+        "covered_lines": 15,
+        "num_statements": 18,
+        "percent_covered": 83.33333333333333,
+        "percent_covered_display": "83",
+        "missing_lines": 3,
+        "excluded_lines": 0
+    }
+}

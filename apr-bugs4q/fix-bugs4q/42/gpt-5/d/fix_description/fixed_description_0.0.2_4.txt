@@ -1,0 +1,1 @@
+Replaced the incorrect use of Result.get_data (which does not exist) with Result.get_counts to access measurement results. Also used dict.get for safe access to specific bitstrings, avoiding KeyError when a key is absent.

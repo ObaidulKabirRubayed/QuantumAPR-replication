@@ -1,0 +1,1 @@
+QuantumCircuit.ccx does not accept label or ctrl_state parameters. To achieve the expected behavior, construct the Toffoli as a controlled-X gate using XGate().control(2, label=..., ctrl_state=...) and append it to the circuit. This provides both label and arbitrary control state support without relying on unsupported QuantumCircuit method parameters.

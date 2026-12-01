@@ -1,0 +1,1 @@
+Replaced the removed/deprecated QuantumCircuit.iden() with the current identity gate method QuantumCircuit.id(). Also switched to explicit import for clarity.

@@ -1,0 +1,25 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+circ = QuantumCircuit(3)
+circ.crz(pi/2,2,0)
+circ.crz(pi/4,2,1)
+U = Operator(circ)
+
+qae = QuantumRegister(2,'qae')
+reg_b = QuantumRegister(2,'b')
+qc = QuantumCircuit(qae,reg_b)
+# Map circ qubits [0,1,2] -> [reg_b[0], reg_b[1], qae[0]] so that control (circ qubit 2) is qae[0]
+qc.append(U,[reg_b[0], reg_b[1], qae[0]])
+uni = Operator(qc)
+print(np.round(uni.data,1))
+qc.draw('mpl')
+```
+fix_description: The 3-qubit operator U was appended to the 4-qubit circuit with the wrong qubit mapping. In the source circuit, the control is on qubit 2, but it was mapped to qae[0] by passing [qae[0], reg_b[0], reg_b[1]], which made qae[0] correspond to circ qubit 0 and changed the gate semantics. Reordered the mapping to [reg_b[0], reg_b[1], qae[0]] so that circ qubits [0,1,2] map to [reg_b[0], reg_b[1], qae[0]], ensuring the control remains on qae[0] and matching the expected unitary.
+---

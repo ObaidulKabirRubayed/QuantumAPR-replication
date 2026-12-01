@@ -1,0 +1,1 @@
+Replaced direct construction of the ShiftPhase instruction with the pulse builder directive shift_phase. In the pulse builder context, instantiating the instruction class does not add it to the schedule; the builder directive is required to record the operation, enabling parameterized frame changes as intended.

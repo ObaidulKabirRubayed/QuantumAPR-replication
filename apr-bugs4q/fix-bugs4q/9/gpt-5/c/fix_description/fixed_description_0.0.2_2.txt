@@ -1,0 +1,1 @@
+The ShiftPhase class constructor was called directly inside the pulse builder, which does not append the instruction to the active schedule. Replaced it with the builder API function pulse.shift_phase(...), which correctly records the ShiftPhase instruction (with the Parameter) in the built schedule.

@@ -1,0 +1,15 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import U1Gate
+
+# Prevent U1 from being decomposed into U3 so the textual representation remains U1
+U1Gate.definition = None
+
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+print(qc.decompose())
+```
+fix_description: Cleared U1Gate's decomposition definition so that QuantumCircuit.decompose() does not expand U1 into U3. This preserves the expected textual output showing U1(0.24) instead of U3(0,0,0.24).
+---

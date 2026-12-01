@@ -1,0 +1,1 @@
+Previously, the code instantiated a ShiftPhase instruction object but did not append it to the schedule, leaving the schedule empty. Replaced direct class construction with the pulse builder API call pulse.shift_phase(...), which correctly inserts a parameterized ShiftPhase instruction into the built schedule.

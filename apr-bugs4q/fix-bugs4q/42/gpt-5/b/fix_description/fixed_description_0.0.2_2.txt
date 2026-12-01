@@ -1,0 +1,1 @@
+Replaced the deprecated/incorrect Result.get_data() usage with Result.get_counts() to access measurement counts. This resolves the AttributeError by using the proper Qiskit API and safely retrieves specific outcomes via counts.get('bitstring', 0).

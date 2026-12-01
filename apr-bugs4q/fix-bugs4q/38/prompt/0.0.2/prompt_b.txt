@@ -1,0 +1,52 @@
+Please work on the Task.
+
+
+# Buggy Code 
+```
+from qiskit import *
+from qiskit.providers.aer.library import *
+
+q1 = QuantumCircuit(2)
+q1.save_statevector() # Save initial state
+q1.h(0)
+q1.save_statevector() # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector() # Save state after CNOT (also a final state)
+job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+statevectors = job.result().get_statevector()
+```
+
+# Bug Description
+```
+if I were to try and run this, an error occurs upon reaching execute command.
+```
+
+# Expected Behavior 
+```
+Saving statevector on more than one location in a quantum circuit in Qiskit
+```
+
+
+# Current Result
+```
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.9/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+Simulation failed and returned the following error message:
+ERROR: Failed to load qobj: Duplicate key "statevector" in save instruction.
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/38/buggy_38.py", line 11, in <module>
+    statevectors = job.result().get_statevector()
+  File "/usr/local/lib/python3.9/site-packages/qiskit/result/result.py", line 325, in get_statevector
+    self.data(experiment)["statevector"], decimals=decimals
+  File "/usr/local/lib/python3.9/site-packages/qiskit/result/result.py", line 198, in data
+    return self._get_experiment(experiment).data.to_dict()
+  File "/usr/local/lib/python3.9/site-packages/qiskit/result/result.py", line 368, in _get_experiment
+    raise QiskitError(
+qiskit.exceptions.QiskitError: 'You have to select a circuit or schedule when there is more than one available'
+```

@@ -1,0 +1,1 @@
+Result.get_data was removed in newer Qiskit versions, causing AttributeError. Replaced calls to result.get_data(...) with result.get_counts(qc) and updated the subsequent indexing to use the returned counts dictionary directly. Also used dict.get with a default of 0 to avoid KeyError when specific bitstrings are absent. The histogram now plots using the counts dictionary.

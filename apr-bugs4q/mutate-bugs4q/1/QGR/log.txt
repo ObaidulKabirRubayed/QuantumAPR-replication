@@ -1,0 +1,735 @@
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/1/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 15516
+Job started at 2025-09-09 16:56:06
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/1/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 16400
+Job started at 2025-09-09 17:27:57
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/1/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19201
+Job started at 2025-09-09 17:31:32
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/1/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19525
+Job started at 2025-09-09 17:54:50
+Running on: 0b461f1c8700
+Unsupported operator QGR! Use -l to show all operators.
+[ERROR] Command '['/src/qmutpy/bin/mut.py', '--target', 'buggy_1.py', '--unit-test', 'test_b1.py', '-m', '--operator', 'QGR', '--report', '/src/mutate-bugs4q/bugs4q/1/QGR/data.yaml', '--report-html', '/src/mutate-bugs4q/bugs4q/1/QGR', '--timeout-factor', '10']' returned non-zero exit status 255.
+PID: 19798
+Job started at 2025-09-09 17:58:24
+Running on: 0b461f1c8700
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00148 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.swap(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00442 s] survived
+   - [#   2] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.cz(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00421 s] survived
+   - [#   3] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.cy(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00366 s] survived
+   - [#   4] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.rx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00324 s] survived
+   - [#   5] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ch(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00317 s] survived
+   - [#   6] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ry(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00277 s] survived
+   - [#   7] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.p(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00296 s] survived
+   - [#   8] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.csx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00318 s] survived
+   - [#   9] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.u1(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00308 s] survived
+   - [#  10] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.dcx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00304 s] survived
+   - [#  11] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.rz(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00321 s] survived
+   - [#  12] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.iswap(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00280 s] survived
+   - [#  13] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ms(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00743 s] survived
+   - [#  14] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cswap(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00841 s] killed by test_b1 (test_b1.Test)
+   - [#  15] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.r(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00397 s] survived
+   - [#  16] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rzx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00454 s] survived
+   - [#  17] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.u2(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00472 s] survived
+   - [#  18] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cry(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00631 s] killed by test_b1 (test_b1.Test)
+   - [#  19] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.crx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00445 s] killed by test_b1 (test_b1.Test)
+   - [#  20] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rzz(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00350 s] survived
+   - [#  21] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cu1(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00486 s] killed by test_b1 (test_b1.Test)
+   - [#  22] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.crz(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00402 s] killed by test_b1 (test_b1.Test)
+   - [#  23] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rxx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00315 s] survived
+   - [#  24] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.ryy(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00367 s] survived
+   - [#  25] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cp(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00360 s] killed by test_b1 (test_b1.Test)
+[*] Mutation score [0.35694 s]: 24.0%
+   - all: 25
+   - killed: 6 (24.0%)
+   - survived: 19 (76.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 20078
+Job started at 2025-09-09 18:03:40
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 18:03:41
+DONE!
+[*] Start mutation process:
+   - targets: buggy_1.py
+   - tests: test_b1.py
+[*] 1 tests passed:
+   - test_b1 [0.00063 s]
+[*] Start mutants generation and execution:
+   - [#   1] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.rx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.07559 s] survived
+   - [#   2] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ry(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02932 s] survived
+   - [#   3] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.cz(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01163 s] survived
+   - [#   4] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ms(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00940 s] survived
+   - [#   5] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.dcx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01477 s] survived
+   - [#   6] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.ch(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01091 s] survived
+   - [#   7] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.swap(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02682 s] survived
+   - [#   8] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.iswap(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.06561 s] survived
+   - [#   9] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.rz(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00957 s] survived
+   - [#  10] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.u1(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01183 s] survived
+   - [#  11] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.csx(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01223 s] survived
+   - [#  12] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.p(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01682 s] survived
+   - [#  13] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  1: def main():
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+- 5:     qc.cx(0, 1, label='Label', ctrl_state=0)
++ 5:     qc.cy(0, 1, label='Label', ctrl_state=0)
+  6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02928 s] survived
+   - [#  14] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cry(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.04977 s] killed by test_b1 (test_b1.Test)
+   - [#  15] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cu1(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.12726 s] killed by test_b1 (test_b1.Test)
+   - [#  16] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.u2(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02429 s] survived
+   - [#  17] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.crz(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01797 s] killed by test_b1 (test_b1.Test)
+   - [#  18] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.crx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02609 s] killed by test_b1 (test_b1.Test)
+   - [#  19] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rxx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.01790 s] survived
+   - [#  20] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.r(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00676 s] survived
+   - [#  21] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cp(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.03844 s] killed by test_b1 (test_b1.Test)
+   - [#  22] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.ryy(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00829 s] survived
+   - [#  23] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rzx(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00969 s] survived
+   - [#  24] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.rzz(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.00981 s] survived
+   - [#  25] QGR buggy_1: 
+--------------------------------------------------------------------------------
+  2:     from qiskit import QuantumCircuit
+  3:     
+  4:     qc = QuantumCircuit(3)
+  5:     qc.cx(0, 1, label='Label', ctrl_state=0)
+- 6:     qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
++ 6:     qc.cswap(0, 1, 2, label='Label', ctrl_state=1)
+  7: 
+  8: if __name__ == '__main__':
+  9:     main()
+--------------------------------------------------------------------------------
+[0.02020 s] killed by test_b1 (test_b1.Test)
+[*] Mutation score [1.58630 s]: 24.0%
+   - all: 25
+   - killed: 6 (24.0%)
+   - survived: 19 (76.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
+PID: 28016
+Job started at 2025-09-09 22:28:13
+Running on: 0b461f1c8700
+Job finished at 2025-09-09 22:28:16
+DONE!
