@@ -1,0 +1,1 @@
+Changed the backend name from 'qasm_simulator' to 'aer_simulator' and updated the test case to expect the correct result.

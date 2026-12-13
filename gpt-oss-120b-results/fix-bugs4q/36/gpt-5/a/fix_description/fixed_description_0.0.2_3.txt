@@ -1,0 +1,1 @@
+Replaced the obsolete `circuit.wait` gate (which lacks a decomposition rule in Aer backends) with the supported `circuit.delay` instruction, specifying the delay duration in seconds (`unit='s'`). This eliminates the `NotImplementedError` and allows the circuit to be executed normally.

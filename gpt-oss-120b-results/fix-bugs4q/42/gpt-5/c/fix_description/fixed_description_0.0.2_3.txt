@@ -1,0 +1,1 @@
+Replaced the non‑existent `Result.get_data` call with the correct `Result.get_counts` method, properly accessed the measurement counts, and fixed the typo that added the second count to `n0` instead of `n1`. Added safe handling for division by zero when computing the ratio. This resolves the AttributeError and ensures accurate tallying of results.

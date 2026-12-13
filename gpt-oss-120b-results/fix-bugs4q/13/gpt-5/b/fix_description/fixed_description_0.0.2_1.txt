@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate using `to_gate()` before appending it to `outer_level`. This ensures that all instructions inside `outer_level` are unitary gates, allowing `outer_level.control()` to succeed without raising errors.

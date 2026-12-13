@@ -1,0 +1,1 @@
+Replaced the non‑existent `iden` method with the correct `id` method, which applies the identity gate to the specified qubit in a Qiskit `QuantumCircuit`. This resolves the AttributeError.

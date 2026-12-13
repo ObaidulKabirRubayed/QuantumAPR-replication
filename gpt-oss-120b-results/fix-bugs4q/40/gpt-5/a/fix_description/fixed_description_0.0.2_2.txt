@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize(0,0)` calls (which caused a “params is incorrect length” error) with proper state‑preparation using `reset` and an `x` gate to set qubit 0 to |0⟩ and qubit 1 to |1⟩. Cleaned up imports and added comments for clarity. This resolves the unitary‑simulator error and correctly prepares the desired initial state.

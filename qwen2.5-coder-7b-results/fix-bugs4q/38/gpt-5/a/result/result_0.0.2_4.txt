@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+from qiskit.providers.aer import AerSimulator
+
+q1 = QuantumCircuit(2)
+q1.save_statevector() # Save initial state
+q1.h(0)
+q1.save_statevector() # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector() # Save state after CNOT (also a final state)
+backend = AerSimulator()
+job = execute(q1, backend=backend, shots=1024)
+statevectors = job.result().get_statevector()
+
+----- fix_description -----
+Corrected the import statement for `AerSimulator` and assigned it to a variable for the `execute` function.

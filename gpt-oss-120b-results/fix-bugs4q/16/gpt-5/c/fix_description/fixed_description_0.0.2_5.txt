@@ -1,0 +1,1 @@
+Removed the measurement operation from the GHZ circuit because measuring before extracting the statevector collapses the superposition, resulting in an incorrect statevector (only the |11111⟩ component). Added a `main` function that builds the circuit without measurement and returns the correct GHZ statevector, aligning the output with the expected behavior.

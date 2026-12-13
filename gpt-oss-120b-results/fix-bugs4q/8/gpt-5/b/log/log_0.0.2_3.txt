@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\nfrom qiskit.quantum_info import Operator\nfrom math import pi\nimport numpy as np\n\n# ----------------------------------------------------------------------\n# Sub‑circuit that implements the two controlled‑RZ gates.\n# Qubit 0 will be the control (the first qubit of the larger circuit),\n# qubits 1 and 2 are the targets (the two qubits of the second register).\n# ----------------------------------------------------------------------\nsub_circ = QuantumCircuit(3)\nsub_circ.crz(pi / 2, 0, 1)  # CRZ with control = 0, target = 1\nsub_circ.crz(pi / 4, 0, 2)  # CRZ with control = 0, target = 2\n\n# Convert the sub‑circuit to an Operator (3‑qubit unitary)\nU = Operator(sub_circ)\n\n# ----------------------------------------------------------------------\n# Main registers: 2 qubits for the control register (qae) and\n# 2 qubits for the target register (b). Only the first qubit of qae\n# participates in the sub‑circuit.\n# ----------------------------------------------------------------------\nqae = QuantumRegister(2, \"qae\")\nreg_b = QuantumRegister(2, \"b\")\nqc = QuantumCircuit(qae, reg_b)\n\n# Append the 3‑qubit operator, mapping its qubits to the desired registers.\n# The order [qae[0], reg_b[0], reg_b[1]] matches the ordering used when\n# building `sub_circ` (control, target‑1, target‑2).\nqc.append(U, [qae[0], reg_b[0], reg_b[1]])\n\n# Convert the full 4‑qubit circuit to an Operator and display its matrix.\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\n```\nfix_description: The original sub‑circuit defined the control qubit as index 2, which mismatched the ordering when the operator was appended to a larger 4‑qubit circuit. This caused the resulting unitary to act on the wrong qubits. The fix rebuilds the sub‑circuit with the correct qubit ordering (control = 0, targets = 1 and 2) so that appending `U` with `[qae[0], reg_b[0], reg_b[1]]` yields the intended unitary. Additional imports and comments were added for clarity."
+        }
+      ]
+    }
+  ]
+}

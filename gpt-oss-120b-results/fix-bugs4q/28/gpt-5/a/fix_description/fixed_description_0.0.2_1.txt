@@ -1,0 +1,1 @@
+Replaced the non‑existent `iden` method with Qiskit's correct `id` method for adding an identity gate to a qubit. This aligns the code with the current Qiskit API.

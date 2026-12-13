@@ -1,0 +1,1 @@
+Replaced the direct `pulse.ShiftPhase` class call with the builder‑compatible `pulse.shift_phase` function, ensuring the ShiftPhase instruction (with the `phase` Parameter) is correctly added to the schedule. This resolves the empty‑instruction result and satisfies the expected behavior.

@@ -1,0 +1,1 @@
+Added proper imports and used `AerSimulator` with the `statevector` method. Provided unique labels to each `save_statevector` call, ran the circuit via `sim.run`, and extracted the saved statevectors from the snapshot data. This resolves the runtime error at the `execute` step and enables saving and accessing multiple statevectors in a single circuit.

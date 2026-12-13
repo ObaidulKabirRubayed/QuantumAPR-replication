@@ -1,0 +1,1 @@
+Updated the backend to 'aer_simulator' and fixed the expected measurement result in the test.

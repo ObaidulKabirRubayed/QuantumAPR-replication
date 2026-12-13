@@ -1,0 +1,1 @@
+Replaced the removed `iden` method with the current `id` method (the identity gate) and updated the import to explicitly bring in `QuantumCircuit`. This resolves the AttributeError caused by the deprecated name.

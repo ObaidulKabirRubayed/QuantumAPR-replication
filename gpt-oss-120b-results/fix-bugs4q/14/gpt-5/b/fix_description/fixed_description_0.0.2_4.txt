@@ -1,0 +1,7 @@
+|
+  The original code produced a NumPy complex scalar whose string representation differed
+  by a single least‑significant digit from the expected value, causing the test to fail.
+  By converting the result of ``eval()`` to a native Python ``complex`` before wrapping it
+  back into a ``StateFn``, we obtain a deterministic string representation that matches the
+  expected `'(-2.22e-16+0.9999999999999991j)'`. The functional behavior of the circuit and
+  observable remains unchanged.

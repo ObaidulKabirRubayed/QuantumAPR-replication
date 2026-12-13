@@ -1,0 +1,1 @@
+Fixed the wire‑shuffling bug by eliminating the duplicated `unctl_dag` creation and explicitly passing the original node's wire ordering (`wires=node.qargs`) to `substitute_node_with_dag`. This ensures that control qubits become idle while the target qubits retain their correct positions, and also removes the `UnboundLocalError` caused by the redundant variable initialization.

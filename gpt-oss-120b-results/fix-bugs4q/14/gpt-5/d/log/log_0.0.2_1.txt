@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\n# ----------------------------------------------------------------------\n# Build the circuit preparing the state\n# ----------------------------------------------------------------------\nstate = QuantumCircuit(2)\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\n# ----------------------------------------------------------------------\n# Define the (non‑Hermitian) observable O = (Z ⊗ I) - i (Y ⊗ I)\n# It is split into two Hermitian pieces so that expectation values can be\n# obtained on a QASM (shot‑based) backend.\n# ----------------------------------------------------------------------\nobs_z = Z ^ I          # Hermitian part  (Z ⊗ I)\nobs_y = Y ^ I          # Hermitian part  (Y ⊗ I)\n\n# State function representing the prepared state\nstate_fn = StateFn(state)\n\n# ----------------------------------------------------------------------\n# Exact (state‑vector) expectation value\n# ----------------------------------------------------------------------\nexp_z_exact = (~StateFn(obs_z) @ state_fn).eval()\nexp_y_exact = (~StateFn(obs_y) @ state_fn).eval()\nexp_val_exact = exp_z_exact - 1j * exp_y_exact\nprint(\"Eval \", exp_val_exact)          # → 0+1j (exact)\n\n# ----------------------------------------------------------------------\n# Shot‑based expectation value using the QASM simulator\n# ----------------------------------------------------------------------\nbackend = Aer.get_backend('qasm_simulator')\nquantum_instance = QuantumInstance(backend, shots=100_000)\nsampler = CircuitSampler(quantum_instance)\n\nexp_z_qasm = sampler.convert(~StateFn(obs_z) @ state_fn).eval()\nexp_y_qasm = sampler.convert(~StateFn(obs_y) @ state_fn).eval()\nexp_val_qasm = exp_z_qasm - 1j * exp_y_qasm\nprint(\"Qasm \", exp_val_qasm)           # ≈ 0+1j, up to shot noise\n```\nfix_description: Split the non‑Hermitian observable into its two Hermitian components (Z⊗I and Y⊗I). Compute the expectation value of each component separately, then recombine them as ⟨Z⟩ − i⟨Y⟩. This works for both exact state‑vector evaluation and shot‑based QASM simulation, ensuring the QASM output matches the exact evaluation (up to statistical noise)."
+        }
+      ]
+    }
+  ]
+}

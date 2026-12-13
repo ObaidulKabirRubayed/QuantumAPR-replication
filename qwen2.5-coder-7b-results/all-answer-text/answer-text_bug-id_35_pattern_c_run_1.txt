@@ -1,0 +1,28 @@
+The bug is caused by the `initial_layout` argument being passed to `qk.compiler.transpile` and `qk.execute` simultaneously. The `initial_layout` argument is not compatible with the `meas_calibs` circuit, causing a DAGCircuitError.
+
+To fix this, we can either remove the `initial_layout` argument from `qk.compiler.transpile` or from `qk.execute`. In this case, we will remove it from `qk.compiler.transpile`.
+
+Here is the fixed code:
+
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+    ########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+qk.compiler.transpile(meas_calibs)
+```
+
+The fix_description is: Removed the `initial_layout` argument from `qk.compiler.transpile`.

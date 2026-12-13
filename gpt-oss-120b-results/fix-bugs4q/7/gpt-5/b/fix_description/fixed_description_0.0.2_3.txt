@@ -1,0 +1,8 @@
+|
+  The original implementation built the replacement DAG twice and omitted any
+  operation on the control qubits, causing Qiskit’s `substitute_node_with_dag`
+  to reorder wires. The fix creates a single replacement DAG, adds an
+  `IGate` (identity) on each control qubit to keep those wires idle, then
+  applies the base (uncontrolled) gate on the target qubits. This preserves
+  the original wire ordering, eliminating the shuffle bug and producing the
+  expected circuit layout.

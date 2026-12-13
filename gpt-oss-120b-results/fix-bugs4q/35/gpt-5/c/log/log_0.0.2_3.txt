@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Define a quantum register that will be used for the calibration circuits.\nqreg = qk.QuantumRegister(7, \"q\")\n\n# Initial layout must map **virtual qubit indices** (integers) to physical qubit\n# indices on the backend. Using the QuantumRegister objects as keys creates an\n# invalid mapping that leads to a ``'not a DAG'`` error when the circuits are\n# transpiled.\nlayout = {\n    0: 12,\n    1: 11,\n    2: 13,\n    3: 17,\n    4: 14,\n    5: 12,\n    6: 6,\n}\n\n# Generate the measurement‑calibration circuits.\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal')\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits with the correct initial layout.\n# ``qk.transpile`` can accept a list of circuits; the layout dict now uses the\n# proper integer keys, so the transpiler no longer raises the DAGCircuitError.\ntranspiled_calibs = qk.transpile(meas_calibs, initial_layout=layout)\n```\nfix_description: Replaced the invalid layout dictionary (which used QuantumRegister objects as keys) with a correct mapping from virtual qubit indices (integers) to physical qubit indices. Updated comments and used `qk.transpile` on the list of calibration circuits with this proper layout, eliminating the DAGCircuitError that occurred during transpilation."
+        }
+      ]
+    }
+  ]
+}

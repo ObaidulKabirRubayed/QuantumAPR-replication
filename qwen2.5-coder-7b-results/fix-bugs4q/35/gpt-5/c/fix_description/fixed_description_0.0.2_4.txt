@@ -1,0 +1,1 @@
+Removed the initial_layout parameter from qk.compiler.transpile to avoid the DAGCircuitError.

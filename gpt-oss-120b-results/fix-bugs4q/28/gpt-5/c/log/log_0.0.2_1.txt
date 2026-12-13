@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\ncircuit = QuantumCircuit(1)\ncircuit.id(0)\nprint(circuit)\n```\nfix_description: Replaced the non‑existent `iden` method with the correct `id` method, which applies the identity gate to the specified qubit in a Qiskit `QuantumCircuit`. This resolves the AttributeError."
+        }
+      ]
+    }
+  ]
+}

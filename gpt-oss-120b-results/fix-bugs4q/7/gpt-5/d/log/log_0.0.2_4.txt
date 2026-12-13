@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # Build a DAG that contains only the uncontrolled (base) gate.\n        unctl_dag = DAGCircuit()\n        # Preserve the same quantum registers as the original DAG.\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        # Apply the base gate on the target qubits (i.e., all qubits except the control).\n        unctl_dag.apply_operation_back(\n            node.op.base_gate,\n            node.qargs[node.op.num_ctrl_qubits:],\n            node.op.params,\n        )\n        print(dag_to_circuit(unctl_dag))\n\n        # Substitute the controlled node with the new DAG while keeping the original\n        # wire ordering.  The explicit `wires` argument maps the DAG's qubits to the\n        # original node's qubits, preventing the shuffle observed previously.\n        dag.substitute_node_with_dag(node, unctl_dag, wires=node.qargs)\n\nprint(dag_to_circuit(dag))\n```\nfix_description: Fixed the UnboundLocalError by removing the duplicated `unctl_dag` initialization and defining it once inside the ControlledGate block. Added explicit wire mapping (`wires=node.qargs`) when calling `dag.substitute_node_with_dag` to preserve the original qubit ordering, preventing the wire‑shuffle bug. Also cleaned up redundant code and clarified comments."
+        }
+      ]
+    }
+  ]
+}

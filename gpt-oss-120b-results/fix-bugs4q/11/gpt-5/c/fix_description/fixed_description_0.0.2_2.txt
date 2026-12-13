@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that bound the symbolic Parameter `x` to a numeric value (0.001). By not assigning a concrete value, `x` remains part of `circuit.parameters` and the circuit's `global_phase` stays symbolic (`x`), matching the expected behavior.

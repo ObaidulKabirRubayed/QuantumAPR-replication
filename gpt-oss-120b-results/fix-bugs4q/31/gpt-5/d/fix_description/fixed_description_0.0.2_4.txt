@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `circuit.measure([2, 1, 0], [0, 1, 2])` so that the resulting bitstring order matches the expected `'110'` instead of the reversed `'011'`. This resolves the measurement order reversal issue.

@@ -1,0 +1,1 @@
+Replaced the removed `iden` method with the current Qiskit identity gate method `id`. The `iden` attribute was renamed to `id` in newer Qiskit versions, so calling `circuit.id(0)` correctly adds an identity gate to qubit 0 and eliminates the AttributeError.

@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait` gate (which raises a NotImplementedError) with the supported `circuit.delay` instruction. `delay` is a valid gate for all back‑ends and is ignored by the statevector simulator, preserving the intended behavior without causing errors. Also cleaned up imports to only include necessary Qiskit symbols.

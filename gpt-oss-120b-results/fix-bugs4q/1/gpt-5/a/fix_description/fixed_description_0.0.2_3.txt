@@ -1,0 +1,1 @@
+Removed the unsupported `label` and `ctrl_state` arguments from the `ccx` method call, which caused a TypeError because those parameters are not accepted by this gate in Qiskit. The `cx` call remains unchanged as it supports those arguments. The circuit now creates without errors.

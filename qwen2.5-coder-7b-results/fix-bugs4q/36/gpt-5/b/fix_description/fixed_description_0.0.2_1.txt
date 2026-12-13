@@ -1,0 +1,1 @@
+Removed the `wait` gate as it is not a valid gate in Qiskit and causes an error.

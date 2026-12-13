@@ -1,0 +1,1 @@
+Corrected the qubit ordering when appending the 3‑qubit Operator to the 4‑qubit circuit. The operator’s control qubit (third in its definition) must be mapped to the intended control register `qae[0]`, so the `append` call now uses `[reg_b[0], reg_b[1], qae[0]]` instead of `[qae[0], reg_b[0], reg_b[1]]`. This aligns the unitary matrices from both construction methods.

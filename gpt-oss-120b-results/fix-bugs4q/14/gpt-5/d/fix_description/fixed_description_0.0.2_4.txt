@@ -1,0 +1,2 @@
+|
+  The original code tried to evaluate a non‑Hermitian observable directly with the QASM sampler, which is unsupported and yielded a zero result. The fix splits the observable into its Hermitian components — \(Z⊗I\) (real part) and \(Y⊗I\) (imaginary part) — evaluates each part separately using the sampler, and then recombines them as ⟨O⟩ = ⟨Z⊗I⟩ − i⟨Y⊗I⟩. This produces a QASM result that matches the exact state‑vector evaluation.

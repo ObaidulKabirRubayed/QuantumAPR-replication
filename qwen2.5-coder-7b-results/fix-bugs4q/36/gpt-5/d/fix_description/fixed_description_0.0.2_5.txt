@@ -1,0 +1,1 @@
+The "wait" gate is not supported by the statevector simulator, so it was removed. If you need to use the wait gate, you should use a simulator that supports it, such as qasm_simulator.

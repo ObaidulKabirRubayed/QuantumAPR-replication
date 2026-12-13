@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer import AerSimulator\n\n# Create a 2‑qubit circuit\nqc = QuantumCircuit(2)\n\n# Save the statevector at three different points using labelled snapshots\nqc.save_statevector(label=\"init\")          # initial state |00⟩\nqc.h(0)                                    # Hadamard on qubit 0\nqc.save_statevector(label=\"after_h\")       # state after H\nqc.cx(0, 1)                                # CNOT\nqc.save_statevector(label=\"final\")         # final state\n\n# Run the circuit on the Aer statevector simulator\nsim = AerSimulator(method=\"statevector\")\nresult = sim.run(qc).result()\n\n# Extract the saved statevectors from the snapshot data\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstate_init = snapshots[\"init\"][0]\nstate_after_h = snapshots[\"after_h\"][0]\nstate_final = snapshots[\"final\"][0]\n\n# (Optional) Print the statevectors\nprint(\"Initial statevector:\", state_init)\nprint(\"After Hadamard:\", state_after_h)\nprint(\"Final statevector:\", state_final)\n```\nfix_description: Replaced the generic `execute` call with an `AerSimulator` configured for statevector simulation, added labelled `save_statevector` snapshots, removed the incompatible `shots` argument, and retrieved each saved statevector from the result’s snapshot data. This resolves the runtime error and correctly captures multiple statevectors within a single circuit."
+        }
+      ]
+    }
+  ]
+}

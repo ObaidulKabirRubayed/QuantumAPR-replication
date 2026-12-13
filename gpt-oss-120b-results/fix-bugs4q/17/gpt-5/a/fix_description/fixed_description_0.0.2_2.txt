@@ -1,0 +1,1 @@
+Replaced the integer‑based `measure` call with one that explicitly passes `Qubit` and `Clbit` objects (`qc.measure([q[1], q[0], q[2]], [c[1], c[0], c[2]])`). This ensures the intended permutation of qubits to classical bits is respected, yielding the correct result `{'010': 1}` instead of the previous constant output. Also cleaned up imports and variable names for clarity.

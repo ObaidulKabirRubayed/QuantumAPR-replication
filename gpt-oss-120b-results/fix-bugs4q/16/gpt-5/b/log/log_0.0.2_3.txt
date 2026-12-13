@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit, BasicAer, execute\n\n# Create a 5‑qubit quantum register and a corresponding classical register\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build the GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\nghz.barrier(qr)\n\n# NOTE: Do **not** measure the qubits when using the statevector simulator.\n# Measuring collapses the superposition and yields only one basis state.\n# ghz.measure(qr, cr)\n\n# Simulate the circuit and obtain the statevector\nsim_backend = BasicAer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nprint(sim_result.get_statevector())\n```\nfix_description: Removed the measurement operation before running the statevector simulator because measurement collapses the GHZ superposition, causing the simulator to return a basis state instead of the correct |00000⟩ + |11111⟩ statevector. The circuit now generates the proper GHZ statevector."
+        }
+      ]
+    }
+  ]
+}

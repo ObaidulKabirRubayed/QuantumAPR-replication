@@ -1,0 +1,1 @@
+Added `circuit.append(Parameter("x"), circuit.parameters.keys())` to include the `Parameter(x)` in the `ParameterView`.

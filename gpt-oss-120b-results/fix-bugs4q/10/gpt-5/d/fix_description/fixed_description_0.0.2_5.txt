@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with the modern `p` (phase) gate, which is not automatically decomposed into a `U3` gate. Also removed the wildcard import and the unnecessary `decompose()` call. This prevents the unwanted conversion of a U1 gate into a U3 gate.

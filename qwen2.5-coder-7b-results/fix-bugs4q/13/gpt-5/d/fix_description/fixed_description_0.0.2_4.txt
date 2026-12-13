@@ -1,0 +1,1 @@
+Decomposed the inner QuantumCircuit to its lowest level before making it controlled.

@@ -1,0 +1,1 @@
+Adjusted the post‑processing of measurement results by reversing the bit‑string keys returned by `get_counts()`. This aligns Qiskit’s little‑endian output with the expected big‑endian ordering, making the test recognize the correct result `{'010': 1}`.

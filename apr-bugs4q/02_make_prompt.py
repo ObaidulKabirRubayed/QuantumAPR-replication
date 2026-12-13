@@ -27,7 +27,8 @@ def extract_section(text: str, section_name: str) -> str:
 
 
 def main():
-    bug_id_list = [1, 5, 7, 9, 11, 13, 16, 17, 28, 35, 36, 38, 40, 42]
+    # bug_id_list = [1, 5, 7, 9, 11, 13, 16, 17, 28, 35, 36, 38, 40, 42]
+    bug_id_list = [1, 5, 7, 8, 9, 10, 11, 13, 14, 16, 17, 28, 31, 35, 36, 38, 40, 42]
     prompt_type_list = ["a", "b", "c", "d"]
 
     for bug_id in bug_id_list:

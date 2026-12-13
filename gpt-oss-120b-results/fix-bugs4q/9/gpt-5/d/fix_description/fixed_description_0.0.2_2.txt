@@ -1,0 +1,1 @@
+Changed the final line to convert the schedule's instructions iterator into a list (`list(phase_test_sched.instructions)`). This makes the contained `ShiftPhase` instruction—including its `phase` Parameter—visible when the code is executed, matching the expected behavior.

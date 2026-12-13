@@ -1,0 +1,1 @@
+The error is caused by trying to transpile the measurement calibration circuits directly, which are not meant to be run on a quantum computer. Instead, we should transpile a circuit that uses the same qubits as the calibration circuits.

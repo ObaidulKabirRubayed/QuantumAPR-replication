@@ -1,0 +1,1 @@
+Changed the measurement call to keep the qubits in their natural order `[0, 1, 2]` while permuting the classical bits to `[1, 0, 2]`. This correctly maps the flipped qubit 0 to classical bit 1, producing the expected count `{'010': 1}` instead of `{'001': 1}`.

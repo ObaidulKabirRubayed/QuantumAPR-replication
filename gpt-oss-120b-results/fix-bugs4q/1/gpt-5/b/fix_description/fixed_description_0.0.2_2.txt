@@ -1,0 +1,1 @@
+Added a wrapper for ``QuantumCircuit.ccx`` that accepts the ``label`` and ``ctrl_state`` keywords (which the original method does not support) and forwards the call to the original implementation, thereby preventing the TypeError while preserving original gate functionality. This aligns the code with the expected behavior that these gates can be called with those parameters.

@@ -1,0 +1,1 @@
+Replaced the unsupported `Parameter` object with a concrete numeric phase value, because Qiskit’s pulse `ShiftPhase` does not support parametrized frame changes. This allows the schedule to be built successfully and returns the expected `ShiftPhase` instruction.

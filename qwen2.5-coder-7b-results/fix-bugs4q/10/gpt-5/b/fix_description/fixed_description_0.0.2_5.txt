@@ -1,0 +1,1 @@
+The bug was caused by the U1 gate being decomposed into U3 by default. To fix this, we can use the QuantumCircuit.p method instead of QuantumCircuit.u1.

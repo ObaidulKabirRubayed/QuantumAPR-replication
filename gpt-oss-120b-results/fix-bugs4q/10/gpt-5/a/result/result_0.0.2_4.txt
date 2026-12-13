@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+# Replaced deprecated `u1` with the modern equivalent `p` (phase gate)
+qc.p(0.24, 0)
+
+print(qc.decompose())
+
+----- fix_description -----
+Replaced the removed `u1` gate with the supported `p` (phase) gate, fixing the AttributeError and preventing unwanted decomposition into a U3 gate. The import was also narrowed to `QuantumCircuit` for clarity.

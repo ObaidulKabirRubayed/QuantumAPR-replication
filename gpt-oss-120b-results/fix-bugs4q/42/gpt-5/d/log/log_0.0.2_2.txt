@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.visualization import *\nfrom math import pi \n\n# Set up the backend\nbackend = Aer.get_backend('qasm_simulator')\n\n# Create Quantum and Classical Registers with 4 bits each\nqr = QuantumRegister(4, name=\"qr\")\ncr = ClassicalRegister(4, name=\"cr\")\n\n# Create a Quantum Circuit using the registers\nqc = QuantumCircuit(qr, cr, name=\"solve_linear_sys\")        \n\n# Initialize counters for the result vector\nn0 = 0\nn1 = 0\n\nfor i in range(10):\n    # Set the input |b> state\n    qc.x(qr[2])\n\n    # Phase estimation circuit\n    qc.h(qr[0])\n    qc.h(qr[1]) \n    qc.u1(pi, qr[0])\n    qc.u1(pi/2, qr[1])\n    qc.cx(qr[1], qr[2])\n\n    # Inverse Quantum Fourier Transform\n    qc.h(qr[0])\n    qc.cu1(-pi/2, qr[0], qr[1])\n    qc.h(qr[1])\n\n    # R(λ⁻¹) Rotation\n    qc.x(qr[1])\n    qc.cu3(pi/16, 0, 0, qr[0], qr[3])\n    qc.cu3(pi/8, 0, 0, qr[1], qr[3])   \n\n    # Uncomputation\n    qc.x(qr[1])\n    qc.h(qr[1])\n    qc.cu1(pi/2, qr[0], qr[1])\n    qc.h(qr[0])\n\n    qc.cx(qr[1], qr[2])\n    qc.u1(-pi/2, qr[1])\n    qc.u1(-pi, qr[0])\n\n    qc.h(qr[1]) \n    qc.h(qr[0])\n\n    # Measure all qubits\n    qc.measure(qr[0], cr[0])\n    qc.measure(qr[1], cr[1])\n    qc.measure(qr[2], cr[2])\n    qc.measure(qr[3], cr[3])\n\n    # Execute the circuit\n    job = execute(qc, backend=backend, shots=8192)\n    result = job.result()\n\n    # Retrieve the counts dictionary and update counters\n    counts = result.get_counts(qc)\n    n0 += counts.get('1000', 0)\n    n1 += counts.get('1100', 0)\n\n    # Print the raw result and show the histogram\n    print(result)\n    plot_histogram(counts)\n\n    # Reset the circuit for the next iteration\n    qc.reset(qr)\n\n    # Compute and print the ratio of the accumulated results\n    if n1 != 0:\n        p = n0 / n1\n    else:\n        p = float('inf')\n    print(f\"Iteration {i+1}: n0 = {n0}, n1 = {n1}, p = {p}\")\n```\nfix_description: Replaced the deprecated/incorrect `Result.get_data` calls with the proper `Result.get_counts` method to obtain measurement results. Updated the accumulation of counts using `counts.get(key, 0)` and added a safeguard for division by zero when computing the ratio. This resolves the `AttributeError` and aligns the code with the current Qiskit API."
+        }
+      ]
+    }
+  ]
+}

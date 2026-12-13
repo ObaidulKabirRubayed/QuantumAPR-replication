@@ -1,0 +1,1 @@
+Added distinct labels to each `save_statevector` call to avoid the duplicate‑key error, switched to the Aer statevector simulator, and retrieved the saved snapshots via `result.data()['snapshots']['statevector']` instead of `get_statevector()`. This enables saving and accessing multiple statevectors from a single circuit.

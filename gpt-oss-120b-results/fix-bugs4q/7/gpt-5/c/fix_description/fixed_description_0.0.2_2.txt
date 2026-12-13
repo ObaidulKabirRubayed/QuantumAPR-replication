@@ -1,0 +1,1 @@
+Fixed the `UnboundLocalError` and wire‑shuffling bug by removing duplicate DAG creation, correctly extracting and sorting target qubits, and constructing a single replacement DAG that preserves the original register ordering. This ensures the control qubit becomes idle and the remaining GHZ gate acts on the intended wires.

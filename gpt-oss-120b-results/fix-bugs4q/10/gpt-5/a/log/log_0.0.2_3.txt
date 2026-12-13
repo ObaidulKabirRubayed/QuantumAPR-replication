@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(1)\nqc.u1(0.24, 0)\nprint(qc)\n```\nfix_description: Replaced the call to `qc.decompose()` with a direct print of the circuit (`print(qc)`). This prevents the automatic decomposition of the `U1` gate into a `U3` gate, preserving the original `U1` gate as intended. The import was also narrowed to only `QuantumCircuit` for clarity."
+        }
+      ]
+    }
+  ]
+}

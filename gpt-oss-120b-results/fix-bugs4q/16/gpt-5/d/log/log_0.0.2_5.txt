@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create a 5‑qubit quantum register and a classical register for optional measurement\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build the GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\n\n# Do NOT measure the qubits when we want the pure statevector.\n# Measurement collapses the superposition, causing the incorrect result observed.\n\n# Simulate the circuit with the statevector simulator\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nstatevector = sim_result.get_statevector()\nprint(statevector)\n```\nfix_description: Removed the measurement operation (which collapses the GHZ superposition) before running the statevector simulator and switched to the modern `Aer` backend. This allows the simulator to return the correct GHZ statevector `|00000⟩ + |11111⟩` with amplitudes 0.70710678 on the first and last basis states."
+        }
+      ]
+    }
+  ]
+}

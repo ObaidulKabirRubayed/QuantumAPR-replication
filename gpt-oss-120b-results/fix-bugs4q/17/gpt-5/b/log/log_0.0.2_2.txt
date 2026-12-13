@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer import *\n\nn = 3\nq = QuantumRegister(n)\nc = ClassicalRegister(n)\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Flip qubit 0 to |1>\nqc.x(0)\n\n# Perform a permuted measurement: qubit 0 -> classical bit 1,\n# qubit 1 -> classical bit 0, qubit 2 -> classical bit 2\nqc.measure(0, 1)\nqc.measure(1, 0)\nqc.measure(2, 2)\n\nBACKEND_OPTS_SV = {\"method\": \"statevector\"}\nres_SV = execute(\n    [qc],\n    QasmSimulator(),\n    backend_options=BACKEND_OPTS_SV,\n    shots=1,\n).result()\n\nprint(\"counts = \" + str(res_SV.get_counts()))\n```\nfix_description: Replaced the single `measure` call with three explicit measurements to correctly map each qubit to its intended classical bit, fixing the permutation issue and producing the expected count `{'010': 1}`."
+        }
+      ]
+    }
+  ]
+}

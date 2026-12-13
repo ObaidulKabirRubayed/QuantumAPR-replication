@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with its modern equivalent `p`. The `p` (Phase) gate is displayed as `U1` and is not automatically decomposed into a `U3`, ensuring that `qc.decompose()` produces the expected circuit diagram (`U1(0.24)` with qubit label `q_0`). This resolves the test failure caused by the unwanted decomposition.

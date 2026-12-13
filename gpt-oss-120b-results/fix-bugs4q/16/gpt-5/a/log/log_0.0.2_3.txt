@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create quantum and classical registers\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build a 5‑qubit GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\nghz.barrier(qr)\n\n# ----- Statevector simulation (measurements must be omitted) -----\n# Use the Aer statevector simulator which does not support measurement\n# operations; keeping the measurements would collapse the state.\nbackend = Aer.get_backend('statevector_simulator')\nstatevector_result = execute(ghz, backend).result()\nstatevector = statevector_result.get_statevector(ghz)\n\nprint(statevector)\n\n# If you later need to measure, create a copy of the circuit that includes the measurements.\n# measured_ghz = ghz.copy()\n# measured_ghz.measure(qr, cr)\n# execute(measured_ghz, Aer.get_backend('qasm_simulator')).result()\n```\nfix_description: Removed the measurement operations from the circuit before running the statevector simulator (measurements collapse the quantum state and are not supported by the statevector backend). Also switched to the modern `Aer` provider instead of the deprecated `BasicAer`. This yields the correct GHZ statevector with amplitudes only on |00000⟩ and |11111⟩."
+        }
+      ]
+    }
+  ]
+}

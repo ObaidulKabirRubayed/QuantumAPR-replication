@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit, assemble\nfrom qiskit.visualization import array_to_latex\n\n# Creating a quantum circuit with two qubits\nqc = QuantumCircuit(2)\n\n# Initialise the first qubit to |0⟩ (default) and the second qubit to |1⟩\nqc.reset(0)          # ensure qubit 0 is |0⟩\nqc.reset(1)          # ensure qubit 1 is |0⟩\nqc.x(1)              # flip qubit 1 to |1⟩\n\n# Applying Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n# Applying CNOT operator (control=0, target=1)\nqc.cx(0, 1)\n\n# Applying Hadamard to both qubits again\nqc.h(0)\nqc.h(1)\n\n# Compute the unitary matrix of the circuit\nbackend = Aer.get_backend('unitary_simulator')\nqobj = assemble(qc)\nunitary = backend.run(qobj).result().get_unitary()\narray_to_latex(unitary, pretext=\"\\\\text{Circuit = }\\\\n\")\n```\nfix_description: Replaced the incorrect `qc.initialize(0,0)` calls (which caused a “params is incorrect length” error) with proper state‑preparation using `reset` and an `x` gate to set qubit 0 to |0⟩ and qubit 1 to |1⟩. Cleaned up imports and added comments for clarity. This resolves the unitary‑simulator error and correctly prepares the desired initial state."
+        }
+      ]
+    }
+  ]
+}

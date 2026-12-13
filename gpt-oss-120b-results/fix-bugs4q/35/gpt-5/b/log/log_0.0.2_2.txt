@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Create a quantum register with 7 qubits\nqreg = qk.QuantumRegister(7)\n\n# Define a layout that maps each virtual qubit to a **unique** physical qubit.\n# The previous layout had two virtual qubits (0 and 5) mapped to the same\n# physical qubit (12), which caused the transpiler to raise a DAG error.\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    qreg[3]: 17,\n    qreg[4]: 14,\n    qreg[5]: 15,   # changed from 12 to a free physical qubit\n    qreg[6]: 6,\n}\n\n# ---------- error mitigation ----------\n# Generate measurement calibration circuits for qubits 0, 1, and 2.\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal'\n)\n\n# Optionally inspect one of the calibration circuits\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits using the specified layout.\n# With a valid, conflict‑free layout the transpiler no longer raises\n# the \"not a DAG\" exception.\ntranspiled_circuits = qk.compiler.transpile(meas_calibs, initial_layout=layout)\n\n# (Further steps such as executing the circuits can be added here.)\n```\nfix_description: Fixed the `initial_layout` by ensuring each virtual qubit maps to a unique physical qubit (removed duplicate mapping of qubit 0 and 5 to the same physical index). This prevents the transpiler from generating an invalid DAG, eliminating the `DAGCircuitError`. Additionally, cleaned up imports and added explanatory comments."
+        }
+      ]
+    }
+  ]
+}

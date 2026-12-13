@@ -1,0 +1,1 @@
+The issue arises because the `get_statevector()` method does not accept an index as an argument. It was mistakenly trying to get the statevector of the first qubit (`0`), but it should be called without any arguments to get the entire statevector. Additionally, I added the import statement for `Statevector` from `qiskit.quantum_info` to ensure the code is complete and correct.

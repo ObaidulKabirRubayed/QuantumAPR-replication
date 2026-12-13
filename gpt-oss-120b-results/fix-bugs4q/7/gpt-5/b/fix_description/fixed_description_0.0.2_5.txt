@@ -1,0 +1,1 @@
+Added a `wires=node.qargs` argument to `dag.substitute_node_with_dag` so the replacement DAG respects the original wire ordering, preventing the qubits from being shuffled. Also removed the duplicated DAG construction block and clarified comments.

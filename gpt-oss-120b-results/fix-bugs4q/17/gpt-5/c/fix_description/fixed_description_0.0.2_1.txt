@@ -1,0 +1,1 @@
+Added reversal of the bit‑string order returned by Qiskit’s `get_counts()` to align with the user‑specified measurement order. Switched to the non‑deprecated `AerSimulator` backend and included explicit imports for clarity. This produces the expected `{'010': 1}` output.

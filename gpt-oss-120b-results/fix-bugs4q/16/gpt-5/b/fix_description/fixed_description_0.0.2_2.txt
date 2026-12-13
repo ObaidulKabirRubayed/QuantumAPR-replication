@@ -1,0 +1,1 @@
+Removed the measurement operations before running the statevector simulator because measuring collapses the quantum state to a basis state, causing the GHZ statevector to appear incorrect. The circuit now prepares the GHZ state and is simulated without measurements, yielding the expected superposition.

@@ -1,0 +1,1 @@
+Corrected the order of qubits in the measure instructions.

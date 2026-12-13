@@ -1,0 +1,1 @@
+Replaced the call to `qc.decompose()` with a direct print of the circuit (`print(qc)`). This prevents the automatic decomposition of the `U1` gate into a `U3` gate, preserving the original `U1` gate as intended. The import was also narrowed to only `QuantumCircuit` for clarity.

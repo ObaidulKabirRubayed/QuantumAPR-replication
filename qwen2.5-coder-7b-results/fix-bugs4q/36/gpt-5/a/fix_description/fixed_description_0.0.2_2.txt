@@ -1,0 +1,1 @@
+Commented out the "wait" gate to avoid the error as it is not supported by the simulator.

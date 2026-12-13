@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with the modern `p` (phase) gate and imported only `QuantumCircuit` instead of using a wildcard import, ensuring the code runs on current Qiskit versions where `u1` has been removed.

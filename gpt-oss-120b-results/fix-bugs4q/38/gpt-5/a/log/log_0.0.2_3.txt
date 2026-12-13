@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\n# Create a 2‑qubit circuit\nqc = QuantumCircuit(2)\n\n# Save statevectors at different points in the circuit\nqc.save_statevector(label=\"sv_initial\")\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")\n\n# Run the circuit on the AerSimulator\nsim = AerSimulator()\nresult = sim.run(qc).result()\n\n# Extract the saved statevectors from the snapshot data\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevectors = {\n    \"initial\": snapshots[\"sv_initial\"][0],\n    \"after_h\": snapshots[\"sv_after_h\"][0],\n    \"final\": snapshots[\"sv_final\"][0],\n}\n```\nfix_description: Replaced the generic `execute` call with the AerSimulator API, imported `AerSimulator` correctly, added explicit labels to each `save_statevector` snapshot, and retrieved the saved statevectors from the result’s snapshot dictionary. This resolves the runtime error and enables saving and accessing multiple statevectors from a single circuit."
+        }
+      ]
+    }
+  ]
+}

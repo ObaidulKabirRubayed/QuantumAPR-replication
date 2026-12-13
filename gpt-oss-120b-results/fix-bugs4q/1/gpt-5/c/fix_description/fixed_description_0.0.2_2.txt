@@ -1,0 +1,1 @@
+Added a subclass `MyQuantumCircuit` that overrides the `ccx` method to accept the extra `label` and `ctrl_state` parameters (discarding `ctrl_state` since Qiskit does not use it). This prevents the TypeError thrown by the original `QuantumCircuit.ccx` when those keywords are supplied. The rest of the code now runs without errors.

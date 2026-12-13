@@ -1,0 +1,1 @@
+Replaced the removed/renamed `iden` method with the current `id` method that adds an identity gate to the circuit. Also switched to a more explicit import (`QuantumCircuit`) for clarity. This resolves the `AttributeError` caused by the obsolete attribute.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\n\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\n# Assign the parameter to the global phase; this registers `x` in the circuit's parameters.\ncircuit.global_phase = x\n\n# Do NOT bind `x` to a numerical value, otherwise it is removed from the parameter set\n# and `global_phase` becomes a float. Keeping it unbound preserves the expected behavior.\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: Removed the call that bound the global‑phase parameter (`assign_parameters`) because it replaced the `Parameter` with a concrete float, causing the parameter to disappear from `circuit.parameters` and `global_phase` to show a numeric value. By keeping the parameter unbound, the circuit correctly reports `Parameter(x)` in its parameter view and `x` as the global phase."
+        }
+      ]
+    }
+  ]
+}

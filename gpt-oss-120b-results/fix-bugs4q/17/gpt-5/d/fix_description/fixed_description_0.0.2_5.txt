@@ -1,0 +1,1 @@
+Corrected the measurement ordering so that qubit 0 is measured into classical bit 1, qubit 1 into classical bit 0, and qubit 2 into classical bit 2. This yields the expected count `'010'` instead of the unchanged result caused by the previous permutation being ignored.

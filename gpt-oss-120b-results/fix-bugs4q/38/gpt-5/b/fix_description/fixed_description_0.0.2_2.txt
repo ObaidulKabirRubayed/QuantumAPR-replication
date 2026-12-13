@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` instruction to avoid duplicate keys, imported `Aer` and `execute` directly, and retrieved the saved statevectors using their labels from the result. This resolves the runtime error caused by duplicate snapshot keys.

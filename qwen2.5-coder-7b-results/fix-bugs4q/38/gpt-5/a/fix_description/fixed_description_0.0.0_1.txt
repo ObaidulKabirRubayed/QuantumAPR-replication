@@ -1,0 +1,1 @@
+The error occurs because execute() is removed/deprecated in recent Qiskit versions. Replaced it with the AerSimulator run workflow (transpile + run). Also switched to the qiskit_aer provider and added unique labels to multiple save_statevector calls so they can be retrieved from result.data(0) without conflicts. Removed unnecessary imports from the old Aer provider library.

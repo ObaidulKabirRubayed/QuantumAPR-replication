@@ -1,0 +1,1 @@
+Replaced the `pulse.build` context (which dropped the parameterized `ShiftPhase` due to unsupported frame‑change parametrization) with an explicit `pulse.Schedule` construction and manual insertion of the `ShiftPhase` instruction. This ensures the schedule contains the `ShiftPhase(phase, DriveChannel(0))` instruction at time 0, matching the expected test output.

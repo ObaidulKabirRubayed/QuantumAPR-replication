@@ -1,0 +1,1 @@
+Changed `execute(ghz, sim_backend).result()` to `execute(ghz, sim_backend).result()` to correctly pass the circuit `ghz` to the `execute` function.

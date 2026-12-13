@@ -1,0 +1,1 @@
+Ensured that the parameter `x` is included in the `ParameterView` and correctly reflected in the `global_phase`.

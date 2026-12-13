@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\n# Use the schedule builder's `shift_phase` method to add a parametrized\n# ShiftPhase instruction to the schedule. Directly calling the\n# `ShiftPhase` instruction does not register it inside the builder,\n# resulting in an empty instruction list.\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    phase_test_sched.shift_phase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions  # ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Replaced the direct `pulse.ShiftPhase` call with the builder's `shift_phase` method, which correctly registers the parametrized ShiftPhase instruction in the schedule. This resolves the empty instruction list and satisfies the expected behavior."
+        }
+      ]
+    }
+  ]
+}

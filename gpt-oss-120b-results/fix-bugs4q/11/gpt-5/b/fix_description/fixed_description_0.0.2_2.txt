@@ -1,0 +1,1 @@
+Removed the premature assignment of a concrete value to the symbolic global‑phase parameter and rebuilt the circuit so that the symbolic `Parameter(x)` is added **before** the `EfficientSU2` parameters. This restores `x` in `circuit.parameters` and keeps `circuit.global_phase` symbolic, matching the expected behavior.

@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[0, 1, 2] → [1, 0, 2]` so that the `|1⟩` state on qubit 0 is recorded in classical bit 1, producing the expected counts `{'010': 1}`. This resolves the issue where the simulator previously returned the same result regardless of the qubit‑classical bit ordering.

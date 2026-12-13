@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\n# Define a parameter that we would like to use in the schedule.\nphase = Parameter('phase')\n\n# Build a pulse schedule on a mock backend.  The Qiskit Pulse library does\n# not support parametrizing a `ShiftPhase` instruction (frame change).  The\n# correct instruction that *does* support parametrization is `SetPhase`.\n# Using `SetPhase` allows the schedule to contain a phase instruction that\n# carries the symbolic `phase` parameter, which can later be bound to a\n# concrete value with `assign_parameters`.\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.SetPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains a single `SetPhase` instruction with the\n# symbolic parameter.\nphase_test_sched.instructions  # (<SetPhase ...>,)\n```\nfix_description: Replaced the unsupported `pulse.ShiftPhase` (frame change) with `pulse.SetPhase`, which allows the phase instruction to be parameterized. Added comments explaining the limitation and the change, ensuring the schedule returns an instruction that carries the `phase` Parameter."
+        }
+      ]
+    }
+  ]
+}

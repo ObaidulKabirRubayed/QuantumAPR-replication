@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[0, 1, 2] -> [2, 1, 0]` so that the output bitstring aligns with the qubit ordering (producing '110' instead of the reversed '011'). This resolves the reversed order issue observed in the measurement results.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute\nfrom qiskit.providers.aer import QasmSimulator\n\nn = 3\nq = QuantumRegister(n)\nc = ClassicalRegister(n)\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Flip qubit 0\nqc.x(0)\n\n# Measure with the mapping that yields the expected bit‑string.\n# We want the classical bit 1 to contain the result of measuring qubit 0.\nqc.measure([0, 1, 2], [1, 0, 2])\n\n# Run the circuit on the state‑vector backend (single shot is enough).\nbackend_opts = {\"method\": \"statevector\"}\nresult = execute([qc], QasmSimulator(), backend_options=backend_opts, shots=1).result()\nprint(\"counts = \" + str(result.get_counts()))\n```\nfix_description: The original measurement order (`qc.measure([1, 0, 2], [1, 0, 2])`) always placed the result of the X‑gate on qubit 0 into classical bit 0, which, because Qiskit reports counts in big‑endian order, produced the string `'001'`. By permuting the measurement to map qubit 0 onto classical bit 1 (`qc.measure([0, 1, 2], [1, 0, 2])`), the counted bit‑string becomes `'010'`, matching the expected output. The fix also replaces wildcard imports with explicit ones for clarity."
+        }
+      ]
+    }
+  ]
+}

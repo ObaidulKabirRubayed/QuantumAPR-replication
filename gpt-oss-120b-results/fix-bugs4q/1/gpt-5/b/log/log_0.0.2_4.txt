@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.circuit.library import CCXGate\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1, label='Label', ctrl_state=0)\n\n# Use the gate class directly because QuantumCircuit.ccx does not expose\n# the `label` and `ctrl_state` keyword arguments.\nqc.append(CCXGate(label='Label', ctrl_state=1), [0, 1, 2])\n```\nfix_description: Replaced the `qc.ccx` call with `qc.append(CCXGate(...))` since the `ccx` method does not accept `label` or `ctrl_state`. Using the gate class directly provides the desired parameters without raising a TypeError. ---\n"
+        }
+      ]
+    }
+  ]
+}

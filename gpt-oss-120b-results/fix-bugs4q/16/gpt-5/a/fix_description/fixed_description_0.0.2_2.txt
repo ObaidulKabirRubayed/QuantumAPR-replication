@@ -1,0 +1,1 @@
+Removed the premature measurement operation that collapsed the GHZ superposition before simulation. With the measurement omitted, the statevector simulator now returns the correct GHZ statevector \([1/√2, 0, …, 0, 1/√2]\). Also switched to the modern `Aer` backend import.

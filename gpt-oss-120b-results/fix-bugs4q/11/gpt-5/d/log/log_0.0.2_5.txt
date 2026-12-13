@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit.circuit.library import EfficientSU2\n\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\ncircuit.global_phase = x\n\n# The parameter should remain unbound so it appears in the circuit's\n# ParameterView. Therefore we do NOT assign a concrete value to it.\n# circuit.assign_parameters({x: 0.001}, inplace=True)\n\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: Removed the in‑place `assign_parameters` call that bound the global‑phase parameter to a numeric value. By keeping the parameter unbound, it stays in `circuit.parameters` and `circuit.global_phase` remains the symbolic `Parameter(x)`, matching the expected behavior."
+        }
+      ]
+    }
+  ]
+}

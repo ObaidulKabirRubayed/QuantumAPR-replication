@@ -1,0 +1,1 @@
+Removed the `wait` gate from the circuit as it is not supported in the current version of Qiskit.

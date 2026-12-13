@@ -1,0 +1,1 @@
+Removed the final measurement operation, which collapsed the GHZ state to a classical basis state. Without measurement, the statevector simulator returns the intended superposition \(|00000\rangle + |11111\rangle\) (amplitudes 1/√2 at indices 0 and 31). This aligns the output with the expected GHZ statevector.

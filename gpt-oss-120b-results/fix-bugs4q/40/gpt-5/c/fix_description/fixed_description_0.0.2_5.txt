@@ -1,0 +1,1 @@
+Replaced the incorrect `initialize` calls (which required a full statevector) with a proper reset of both qubits followed by an X gate on the second qubit to prepare the |0⟩⊗|1⟩ state. Added explicit imports for `Aer` and `assemble`, and cleaned up comments. This resolves the “Invalid qobj 'initialize' instruction” error and correctly prepares the desired quantum state.

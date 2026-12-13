@@ -1,0 +1,5 @@
+----- fixed_code -----
+
+
+----- fix_description -----
+The QuantumCircuit methods ccx, toffoli, mcx, rccx, rcccx, fredkin, and mcu1 did not accept label and ctrl_state parameters. I added wrapper implementations that construct and append the appropriate controlled gate objects, enabling both label and ctrl_state support. For ccx/toffoli/mcx/fredkin/mcu1, the wrappers use the .control(...) method on the base gates (XGate, SwapGate, U1/Phase) to natively support arbitrary control states and labels. For rccx and rcccx, when available, RCCXGate and RC3XGate are used (label supported); if a non-default control-state is requested or those gates are unavailable, the code falls back to a standard multi-controlled X constructed via XGate().control(...), ensuring ctrl_state is honored. This makes all listed gates accept and correctly process label and ctrl_state without changing user code.

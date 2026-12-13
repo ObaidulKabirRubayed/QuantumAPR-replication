@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\n\n# Define a symbolic phase parameter\nphase = Parameter('phase')\n\n# Build a schedule without tying it to a specific (non‑parametric) backend.\n# This allows the use of parametric frame‑change instructions such as ShiftPhase.\nwith pulse.build() as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains a ShiftPhase instruction parameterized by `phase`.\nphase_test_sched.instructions\n```\nfix_description: Removed the explicit `FakeAlmaden()` backend from `pulse.build`. The mock backend does not support parametric frame changes, causing the “Frame change parametrization is not supported.” error. Building the schedule without a backend (or with a backend that supports parametric frames) allows the `ShiftPhase` instruction to retain the `Parameter('phase')`, satisfying the expected behavior."
+        }
+      ]
+    }
+  ]
+}

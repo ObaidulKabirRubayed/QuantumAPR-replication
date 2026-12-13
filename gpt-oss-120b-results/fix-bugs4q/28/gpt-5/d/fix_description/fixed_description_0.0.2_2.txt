@@ -1,0 +1,1 @@
+Replaced the removed/renamed `iden` method with the current Qiskit identity gate method `id`. This restores the circuit creation without raising an AttributeError.

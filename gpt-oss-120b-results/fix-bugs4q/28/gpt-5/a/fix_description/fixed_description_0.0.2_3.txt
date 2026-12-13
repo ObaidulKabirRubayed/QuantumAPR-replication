@@ -1,0 +1,1 @@
+Replaced the obsolete `iden` method (removed in newer Qiskit versions) with the current `id` method that applies the identity gate to a qubit. Adjusted imports to explicitly bring in `QuantumCircuit`. This resolves the AttributeError and restores the circuit creation functionality.

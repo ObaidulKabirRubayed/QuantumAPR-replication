@@ -1,0 +1,1 @@
+Replaced the `qc.ccx` call (which doesn't accept `label` or `ctrl_state`) with an explicit `CCXGate` instance that supports these parameters, appended to the circuit. Added the necessary import for `CCXGate`. This resolves the TypeError and allows both gates to accept `label` and `ctrl_state` as intended.

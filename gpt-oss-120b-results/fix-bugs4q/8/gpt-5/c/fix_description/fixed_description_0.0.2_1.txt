@@ -1,0 +1,1 @@
+Corrected the qubit ordering when appending the Operator to the larger circuit. The operator was built with the control qubit as the third qubit, so the appended arguments must be `[reg_b[0], reg_b[1], qae[0]]` (targets first, control last) instead of `[qae[0], reg_b[0], reg_b[1]]`. This aligns the unitary with the intended CRZ operations and produces the expected matrix.

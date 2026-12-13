@@ -1,0 +1,1 @@
+Removed the measurement operation (which collapses the GHZ superposition) before running the statevector simulator and switched to the modern `Aer` backend. This allows the simulator to return the correct GHZ statevector `|00000⟩ + |11111⟩` with amplitudes 0.70710678 on the first and last basis states.

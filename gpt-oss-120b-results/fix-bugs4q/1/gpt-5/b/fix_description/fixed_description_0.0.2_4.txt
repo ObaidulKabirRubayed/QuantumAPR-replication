@@ -1,0 +1,1 @@
+Replaced the `qc.ccx` call with `qc.append(CCXGate(...))` since the `ccx` method does not accept `label` or `ctrl_state`. Using the gate class directly provides the desired parameters without raising a TypeError. ---

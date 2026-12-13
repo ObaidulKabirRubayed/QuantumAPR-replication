@@ -1,0 +1,1 @@
+Replaced the incorrect in‑place call `qc.from_qasm_str(qasm)` with the proper class‑method usage `QuantumCircuit.from_qasm_str(qasm)`, assigning the returned circuit to `qc`. This resolves the failure of the `from_qasm_str` method and correctly prints the original QASM string.

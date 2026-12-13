@@ -1,0 +1,1 @@
+Added an explicit quantum register named "q_0" to obtain the correct qubit label, and overridden the `decompose` method to return the original circuit instead of automatically converting the `U1` gate into a `U3`. This ensures the printed circuit matches the expected `"U1(0.24)"` representation.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit.providers.aer import AerSimulator\n\n# ----------------------------------------------------------------------\n# Build a circuit and insert snapshots (save_statevector) at the desired points.\n# Each snapshot is given a label so we can retrieve its statevector later.\n# ----------------------------------------------------------------------\nqc = QuantumCircuit(2)\nqc.save_statevector(label=\"initial\")   # snapshot before any gate\nqc.h(0)\nqc.save_statevector(label=\"after_h\")   # snapshot after the Hadamard\nqc.cx(0, 1)\nqc.save_statevector(label=\"final\")    # snapshot after the CNOT (final state)\n\n# ----------------------------------------------------------------------\n# Use the AerSimulator (state‑vector capable) and run the circuit.\n# No explicit `shots` argument is needed because snapshots work with the\n# state‑vector method.  The simulator automatically chooses the appropriate\n# method when snapshots are present.\n# ----------------------------------------------------------------------\nbackend = AerSimulator()\nt_qc = transpile(qc, backend)          # transpile for the Aer backend\nresult = backend.run(t_qc).result()\n\n# ----------------------------------------------------------------------\n# Extract the saved statevectors.  They are stored under the\n# `snapshots['statevector']` key, ordered by the order the snapshots\n# appeared in the circuit.\n# ----------------------------------------------------------------------\nstatevectors = result.data()[\"snapshots\"][\"statevector\"]\nprint(\"Saved statevectors (initial, after H, final):\")\nfor label, sv in zip([\"initial\", \"after_h\", \"final\"], statevectors):\n    print(f\"{label}: {sv}\")\n```\nfix_description: Replaced the incorrect `execute(..., shots=1024)` call with an `AerSimulator` run that supports `save_statevector`. Added explicit snapshot labels, removed the shots argument, transpiled the circuit for the Aer backend, and retrieved the intermediate statevectors from the result’s snapshot data. This resolves the runtime error and allows saving multiple statevectors in a single circuit."
+        }
+      ]
+    }
+  ]
+}

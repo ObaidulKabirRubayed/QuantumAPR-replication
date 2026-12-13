@@ -1,0 +1,75 @@
+Please work on the Tasks.
+
+
+# Tasks
+- Fix the Buggy Code based on the information provided in Bug Description, Expected Output and Current Result.
+  - Bug Description: Description of the bug contained in the Buggy Code written by the developer.
+  - Expected Output: Shows the correct behavior that the source code should exhibit.
+  - Current Result: The result of executing the Buggy Code.
+- Return the fixed source code and a description of the fix in the format specified by Output Format.
+
+
+# Buggy Code 
+```
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+```
+
+
+# Bug Description
+```
+Some Quantum Circuit methods have label parameter, some not. 
+The following controlled-gate methods in QuantumCircuit do not accept label or ctrl_state as a param.
+- ccx, toffoli, mcx, rccx, rcccx, fredkin, mcu1
+```
+
+
+# Expected Output 
+```
+All the above gates should accept label and ctrl_state
+```
+
+
+# Current Result
+```
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/1/buggy_1.py", line 5, in <module>
+    qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+TypeError: ccx() got an unexpected keyword argument 'label'
+```
+
+
+# Output Format
+Please output in the following format.
+
+```
+{
+  "fixed_code": """
+  (Paste the fixed source code here exactly as-is)
+  """,
+  "fix_description": "(Explanation of the fix)"
+}
+```
+
+Important:
+- For `fixed_code`, output the full source code **exactly as-is**, preserving all line breaks and indentations.
+- Do NOT escape newlines (no "\n").  
+- The format does not need to be valid JSON. Use **a JSON-like format with triple quotes (""")** for the multiline code.
+
+Example:
+```
+{
+  "fixed_code": """
+  from qiskit import QuantumCircuit
+
+  qc = QuantumCircuit(2)
+  qc.h(0)
+  qc.cx(0, 1)
+  qc.measure_all()
+  """,
+  "fix_description": "Added missing measurement operations."
+}
+```

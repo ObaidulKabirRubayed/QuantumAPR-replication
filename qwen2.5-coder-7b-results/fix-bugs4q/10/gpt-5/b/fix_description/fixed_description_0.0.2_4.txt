@@ -1,0 +1,1 @@
+Replaced deprecated `u1` method with `p` method to avoid decomposition into `U3`.

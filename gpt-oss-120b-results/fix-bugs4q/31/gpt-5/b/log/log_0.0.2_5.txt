@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import (\n    QuantumCircuit,\n    execute,\n    Aer,\n)\nfrom qiskit.visualization import plot_histogram\n\n# Use Aer's qasm_simulator\nsimulator = Aer.get_backend(\"qasm_simulator\")\n\n# Create a Quantum Circuit acting on 3 qubits and 3 classical bits\ncircuit = QuantumCircuit(3, 3)\n\n# Add a X gate on qubit 0\ncircuit.x(0)\n\n# Add a CX (CNOT) gate with control qubit 0 and target qubit 1\ncircuit.cx(0, 1)\n\ncircuit.barrier()\n\n# Map the quantum measurement to the classical bits.\n# Measuring qubit i into classical bit (2-i) restores the natural ordering\n# (i.e., the output bit‑string will be in the same order as the quantum state).\ncircuit.measure([0, 1, 2], [2, 1, 0])\n\n# Execute the circuit on the qasm simulator\njob = execute(circuit, simulator, shots=1000)\n\n# Grab results from the job\nresult = job.result()\n\n# Returns counts\ncounts = result.get_counts(circuit)\nprint(\"\\nTotal count:\", counts)\n\n# Draw the circuit\ncircuit.draw()\n```\nfix_description: Adjusted the measurement mapping so that qubit 0 is stored in classical bit 2, qubit 1 in bit 1, and qubit 2 in bit 0. This compensates for Qiskit’s big‑endian output format, producing the expected bit‑string `'110'` instead of `'011'`."
+        }
+      ]
+    }
+  ]
+}

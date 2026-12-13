@@ -1,0 +1,1 @@
+Assigned unique labels to each `save_statevector` instruction to avoid the duplicate key error, and accessed the saved statevectors via the result’s data dictionary instead of `get_statevector()`. This enables saving and retrieving multiple statevectors from the same circuit.

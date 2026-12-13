@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to reverse the classical bit order (`circuit.measure([0, 1, 2], [2, 1, 0])`). Qiskit returns counts in little‑endian order, so this change aligns the output string with the expected `'110'` result.

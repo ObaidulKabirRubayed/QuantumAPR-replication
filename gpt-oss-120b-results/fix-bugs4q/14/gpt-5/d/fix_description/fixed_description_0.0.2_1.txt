@@ -1,0 +1,1 @@
+Split the non‑Hermitian observable into its two Hermitian components (Z⊗I and Y⊗I). Compute the expectation value of each component separately, then recombine them as ⟨Z⟩ − i⟨Y⟩. This works for both exact state‑vector evaluation and shot‑based QASM simulation, ensuring the QASM output matches the exact evaluation (up to statistical noise).

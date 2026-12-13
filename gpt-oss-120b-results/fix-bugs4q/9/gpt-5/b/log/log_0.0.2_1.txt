@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock import FakeAlmaden\n\n# Create a backend instance.  The mock backends do not claim to support\n# parameterised frame changes, which causes the `ShiftPhase` instruction to be\n# dropped when built.  We manually enable the feature so that the schedule can\n# contain a parametrised `ShiftPhase`.\nbackend = FakeAlmaden()\nbackend.configuration().supports_parameterized_frame_change = True\n\nphase = Parameter('phase')\n\n# Build a schedule that contains a parametrised ShiftPhase instruction.\nwith pulse.build(backend) as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now holds the expected instruction.\nphase_test_sched.instructions\n```\nfix_description: Enabled support for parametrized frame changes on the mock backend (`FakeAlmaden`) by setting `supports_parameterized_frame_change = True`. This allows `pulse.ShiftPhase` with a `Parameter` to be retained in the built schedule, fixing the test that expected a `ShiftPhase` instruction."
+        }
+      ]
+    }
+  ]
+}

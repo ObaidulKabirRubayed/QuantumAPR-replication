@@ -1,0 +1,1 @@
+Fixed the layout to use unique physical qubit indices (removed duplicate mapping) and switched to the modern `qk.transpile` API. The duplicate mapping caused the DAG conversion error during transpilation. The corrected code now creates valid measurement‑calibration circuits and successfully transpiles them with the provided layout.

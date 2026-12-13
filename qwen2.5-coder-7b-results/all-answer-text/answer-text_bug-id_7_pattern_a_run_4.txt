@@ -1,0 +1,47 @@
+The bug described in the Bug Description occurs because the `substitute_node_with_dag` method is not correctly handling the wires when replacing a controlled gate with a base gate. Specifically, the wires are being shuffled, which leads to an incorrect circuit representation.
+
+To fix this, we need to ensure that the wires are correctly mapped when replacing the controlled gate with a base gate. We can achieve this by maintaining the original wire order when substituting the node.
+
+Here's the fixed code:
+
+```python
+from qiskit import QuantumRegister, QuantumCircuit
+from qiskit.converters import dag_to_circuit, circuit_to_dag
+from qiskit.circuit import ControlledGate
+from qiskit.dagcircuit import DAGCircuit
+
+qr = QuantumRegister(4, 'qr')
+ghz_circuit = QuantumCircuit(3, name='ghz')
+ghz_circuit.h(0)
+ghz_circuit.cx(0, 1)
+ghz_circuit.cx(1, 2)
+ghz = ghz_circuit.to_gate()
+cghz = ghz.control(1)
+circuit = QuantumCircuit(qr)
+circuit.append(cghz, [3, 1, 0, 2])
+
+print(circuit)
+
+dag = circuit_to_dag(circuit)
+for node in dag.topological_op_nodes():
+    if isinstance(node.op, ControlledGate):
+        controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]
+        unctl_dag = DAGCircuit()
+        for qreg in dag.qregs.values():
+            unctl_dag.add_qreg(qreg)
+
+        unctl_dag.apply_operation_back(node.op.base_gate,
+                                       node.qargs[node.op.num_ctrl_qubits:],
+                                       node.op.params)
+        unctl_dag.remap_qubits({q: q for q in dag.qubits})
+        print(dag_to_circuit(unctl_dag))
+        dag.substitute_node_with_dag(node, unctl_dag)
+
+print(dag_to_circuit(dag))
+```
+
+### Explanation of the Fix
+1. **Maintaining Original Wire Order**: When creating the `unctl_dag`, we remap the qubits to ensure that the original wire order is preserved.
+2. **Correct Substitution**: By remapping the qubits, we ensure that the wires are correctly aligned when substituting the node with the uncontrolled gate.
+
+This fix ensures that the wires are not shuffled, and the circuit remains in the expected form.

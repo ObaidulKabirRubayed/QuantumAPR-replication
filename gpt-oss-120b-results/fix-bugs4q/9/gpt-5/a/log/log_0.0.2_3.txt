@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import FakeAlmaden\n\n# Use a concrete numeric value for the phase (parameterized frame changes are not supported)\nphase = 0.0\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains the ShiftPhase instruction\nprint(phase_test_sched.instructions)\n```\nfix_description: Replaced the unsupported `Parameter` object with a concrete numeric phase value, because Qiskit’s pulse `ShiftPhase` does not support parametrized frame changes. This allows the schedule to be built successfully and returns the expected `ShiftPhase` instruction."
+        }
+      ]
+    }
+  ]
+}

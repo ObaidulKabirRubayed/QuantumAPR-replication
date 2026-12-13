@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit into a gate using `to_gate()` before appending it to `outer_level`. This ensures that all sub‑circuits are gate instructions, allowing `outer_level.control()` to succeed without requiring manual decomposition.

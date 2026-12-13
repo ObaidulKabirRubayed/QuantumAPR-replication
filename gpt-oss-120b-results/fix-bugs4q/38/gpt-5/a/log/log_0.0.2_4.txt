@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer import AerSimulator\n\n# Create a 2‑qubit circuit\nq1 = QuantumCircuit(2)\n\n# Save the statevector at three different points using labelled snapshots\nq1.save_statevector(label=\"initial\")   # before any gate\nq1.h(0)\nq1.save_statevector(label=\"hadamard\") # after Hadamard on qubit 0\nq1.cx(0, 1)\nq1.save_statevector(label=\"final\")    # after CNOT (final state)\n\n# Run the circuit on the Aer statevector simulator\nsimulator = AerSimulator(method=\"statevector\")\nresult = simulator.run(q1).result()\n\n# Retrieve all saved statevectors as a dictionary keyed by the snapshot labels\nstatevectors = result.data()[\"snapshots\"][\"statevector\"]\nprint(statevectors)\n```\nfix_description: Added explicit labels to each `save_statevector` call (required for multiple snapshots) and switched to the `AerSimulator` API (`AerSimulator.run`) which correctly returns snapshot data. Also removed the unnecessary `shots` argument and accessed the saved statevectors via `result.data()[\"snapshots\"][\"statevector\"]`. This resolves the runtime error and allows the circuit to store and retrieve multiple statevectors."
+        }
+      ]
+    }
+  ]
+}

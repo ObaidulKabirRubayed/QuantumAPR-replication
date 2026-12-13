@@ -1,0 +1,1 @@
+Replaced `qc.u1(0.24,0)` with `qc.p(0.24,0)` to use the recommended method according to the deprecation warning.

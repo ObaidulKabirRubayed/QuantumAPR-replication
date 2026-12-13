@@ -1,0 +1,1 @@
+Replaced the incorrect `initialize(0,0)` calls (which caused a malformed "initialize" instruction) with explicit `reset` operations and an `x` gate to set qubit 0 to |0⟩ and qubit 1 to |1⟩. Added proper imports and used `assemble(qc, backend=backend)` to build a valid Qobj for the unitary simulator. This restores the intended state preparation and eliminates the simulation error.

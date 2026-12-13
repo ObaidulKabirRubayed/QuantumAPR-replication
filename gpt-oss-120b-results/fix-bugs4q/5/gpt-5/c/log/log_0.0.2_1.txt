@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\n\n# Use the classmethod to create a circuit from the QASM string\nqc = QuantumCircuit.from_qasm_str(qasm)\n\nprint(qc.qasm())\n```\nfix_description: Replaced the incorrect use of the instance method `from_qasm_str` with the proper classmethod call `QuantumCircuit.from_qasm_str(qasm)`. The original code created an empty circuit and called `from_qasm_str` without capturing its return value, resulting in a circuit missing registers. The fix constructs the circuit directly from the QASM string, ensuring the printed QASM matches the expected output.\n---"
+        }
+      ]
+    }
+  ]
+}

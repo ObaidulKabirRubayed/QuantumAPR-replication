@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to reverse the classical bit order (`circuit.measure([0,1,2], [2,1,0])`). In Qiskit the default little‑endian ordering makes the output string appear reversed (e.g., state |110⟩ becomes '011'). By swapping the classical registers, the measured result now aligns with the expected '110' representation.

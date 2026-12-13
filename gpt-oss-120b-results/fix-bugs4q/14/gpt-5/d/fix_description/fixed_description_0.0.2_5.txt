@@ -1,0 +1,3 @@
+|
+  The original code attempted to evaluate a non‑Hermitian observable directly with a QASM sampler, which can only measure Hermitian operators, leading to a mismatch (zero) between the exact and sampled results.  
+  The fix decomposes the observable into its two Hermitian components ((Z⊗I) and (Y⊗I)), evaluates each component separately using `CircuitSampler`, and then recombines them with the appropriate complex coefficient (‑1j). This yields a QASM‑based expectation value that matches the exact state‑vector evaluation (0 + 1j).

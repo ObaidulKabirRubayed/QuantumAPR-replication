@@ -1,0 +1,1 @@
+Changed the measurement mapping to `circuit.measure([0, 1, 2], [2, 1, 0])` so that qubit 0 maps to the most‑significant classical bit. This corrects the reversed bit‑string order, producing the expected result `'110'` instead of `'011'`.

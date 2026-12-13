@@ -1,0 +1,1 @@
+Replaced the deprecated and unavailable `circuit.wait` call with the modern `circuit.delay` instruction (using a 1 µs delay in seconds). This resolves the AttributeError and the NotImplementedError, allowing the circuit to execute correctly on the simulator.

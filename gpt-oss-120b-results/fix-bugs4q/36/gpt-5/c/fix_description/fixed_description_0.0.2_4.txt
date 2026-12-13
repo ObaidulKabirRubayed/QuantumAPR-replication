@@ -1,0 +1,1 @@
+Replaced the obsolete `circuit.wait()` call (which caused an AttributeError) with the modern `circuit.delay()` instruction that introduces a pause on the specified qubits. Cleaned up imports to only those needed, restoring successful execution on the statevector simulator.

@@ -1,0 +1,1 @@
+Added a second assignment to ensure Parameter(x) is included in the circuit's parameters.

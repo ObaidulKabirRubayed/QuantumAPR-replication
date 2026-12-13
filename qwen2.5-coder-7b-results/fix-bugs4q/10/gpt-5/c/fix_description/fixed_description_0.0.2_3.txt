@@ -1,0 +1,1 @@
+Replaced `u1(0.24, 0)` with `p(0.24, 0)` to comply with the deprecation warning and expected behavior.

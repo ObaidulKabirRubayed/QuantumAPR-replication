@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` method with the recommended `p` (phase) gate, which preserves the U1 representation after decomposition. Added an explicit named quantum register to align the drawn output (`q_0:`) with the test’s expected string. This eliminates the unwanted conversion of U1 to U3 and resolves the failing assertion.

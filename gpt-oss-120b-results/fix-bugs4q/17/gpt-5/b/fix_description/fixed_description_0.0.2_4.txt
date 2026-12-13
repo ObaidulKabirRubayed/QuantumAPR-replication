@@ -1,0 +1,1 @@
+Replaced the generic QasmSimulator with AerSimulator (statevector method) and corrected the measurement mapping to `[0, 1, 2] → [1, 0, 2]`. This permutation ensures that the flipped qubit 0 is recorded in classical bit 1, producing the expected output `{'010': 1}` instead of the erroneous `{'001': 1}`.

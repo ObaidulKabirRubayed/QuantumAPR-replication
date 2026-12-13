@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\n\n# Create an explicit quantum register so that the qubit is named `q_0` in the ASCII drawer.\nqr = QuantumRegister(1, \"q\")\nqc = QuantumCircuit(qr)\n\n# Use the modern Phase gate (`p`) which is displayed as `U1` in the ASCII output.\nqc.p(0.24, qr[0])\n\n# Decompose the circuit (no further decomposition occurs for the Phase gate) and print it.\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` gate with the modern `p` (Phase) gate and created an explicit `QuantumRegister` named `\"q\"` so that the ASCII diagram labels the qubit as `q_0`. This prevents automatic conversion of `U1` to `U3` during decomposition and matches the expected circuit representation.\n---"
+        }
+      ]
+    }
+  ]
+}

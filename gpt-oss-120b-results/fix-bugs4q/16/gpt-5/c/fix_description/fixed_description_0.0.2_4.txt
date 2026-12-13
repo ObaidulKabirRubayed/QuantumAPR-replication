@@ -1,0 +1,1 @@
+Removed the measurement operation before extracting the statevector. Measuring the circuit collapses the GHZ superposition to a basis state (observed as only |111...⟩), causing the test to fail. By omitting the measurement, the statevector simulator returns the correct GHZ state (|000...⟩ + |111...⟩)/√2.

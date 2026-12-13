@@ -1,0 +1,1 @@
+Replaced the removed `u1` gate with the supported `p` (phase) gate, fixing the AttributeError and preventing unwanted decomposition into a U3 gate. The import was also narrowed to `QuantumCircuit` for clarity.

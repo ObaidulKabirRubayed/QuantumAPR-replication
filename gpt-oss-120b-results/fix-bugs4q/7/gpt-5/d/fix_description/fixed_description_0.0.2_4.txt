@@ -1,0 +1,1 @@
+Fixed the UnboundLocalError by removing the duplicated `unctl_dag` initialization and defining it once inside the ControlledGate block. Added explicit wire mapping (`wires=node.qargs`) when calling `dag.substitute_node_with_dag` to preserve the original qubit ordering, preventing the wire‑shuffle bug. Also cleaned up redundant code and clarified comments.

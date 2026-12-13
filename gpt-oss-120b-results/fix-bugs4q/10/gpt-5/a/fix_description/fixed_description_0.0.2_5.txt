@@ -1,0 +1,1 @@
+Removed the explicit call to `decompose()`, which automatically expands the legacy `U1` gate into a `U3` (or equivalent) representation. Printing the circuit directly preserves the original `U1` gate, matching the intended behavior.

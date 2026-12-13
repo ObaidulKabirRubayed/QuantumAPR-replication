@@ -1,0 +1,12 @@
+----- fixed_code -----
+from qiskit.circuit import Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+
+----- fix_description -----
+Removed the `assign_parameters` call that bound the parameter `x` to a numeric value. Binding `x` caused it to disappear from `circuit.parameters` and replaced the global phase with a concrete number, contradicting the expected behavior where `x` should remain symbolic and appear in the parameter view. By omitting this binding, `Parameter(x)` stays in the `ParameterView` and `circuit.global_phase` remains the symbolic parameter.

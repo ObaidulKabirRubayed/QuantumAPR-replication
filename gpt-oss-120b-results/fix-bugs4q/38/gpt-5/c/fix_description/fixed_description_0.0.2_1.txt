@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` call to avoid the duplicate‑key error and retrieved the saved statevectors using `result.get_statevector(label=…)`, enabling multiple statevector snapshots within a single circuit.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 2, 0)\ncirc.crz(pi/4, 2, 1)\nU = Operator(circ)\n\nqae = QuantumRegister(2, 'qae')\nreg_b = QuantumRegister(2, 'b')\nqc = QuantumCircuit(qae, reg_b)\n\n# Map the 3‑qubit operator U onto the appropriate qubits:\n#   - circ qubit 0 -> reg_b[0]\n#   - circ qubit 1 -> reg_b[1]\n#   - circ qubit 2 (control) -> qae[0]\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\n\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\nqc.draw('mpl')\n```\nfix_description: Corrected the qubit ordering when appending the 3‑qubit Operator `U` to the 4‑qubit circuit. The original code mapped `[qae[0], reg_b[0], reg_b[1]]`, which mismatched the control/target layout of `U`. The fix reorders the arguments to `[reg_b[0], reg_b[1], qae[0]]`, aligning `U`'s control (original qubit 2) with `qae[0]` and its targets with `reg_b[0]` and `reg_b[1]`. This yields the correct combined unitary matrix."
+        }
+      ]
+    }
+  ]
+}

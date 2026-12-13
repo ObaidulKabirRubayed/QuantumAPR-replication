@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\n# Build a 3‑qubit GHZ state and turn it into a controlled gate.\nqr = QuantumRegister(4, \"qr\")\nghz_circuit = QuantumCircuit(3, name=\"ghz\")\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\n\n# Append the controlled GHZ gate to a 4‑qubit circuit.\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\n# Convert the circuit to a DAG so that we can manipulate its nodes.\ndag = circuit_to_dag(circuit)\n\n# Walk over the DAG nodes. For each ControlledGate we replace it with a\n# temporary DAG that contains the *un‑controlled* version of the gate.\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # Create a fresh DAG that will hold the base (un‑controlled) gate.\n        unctl_dag = DAGCircuit()\n\n        # Copy the quantum registers from the original DAG. This preserves the\n        # ordering of the wires, ensuring that the control qubit stays in its\n        # original position (as an idle wire) after the substitution.\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        # Identify the target qubits (i.e. the qubits that are *not* controls).\n        target_qargs = node.qargs[node.op.num_ctrl_qubits :]\n\n        # Insert the base gate on the target qubits. The control qubits are\n        # intentionally left untouched, which makes them idle wires in the\n        # resulting circuit.\n        unctl_dag.apply_operation_back(\n            node.op.base_gate, target_qargs, node.op.params\n        )\n\n        # Replace the original controlled‑gate node with the newly created DAG.\n        dag.substitute_node_with_dag(node, unctl_dag)\n\n# Convert the modified DAG back to a QuantumCircuit and display it.\nprint(dag_to_circuit(dag))\n```\nfix_description: Removed the duplicate creation of `unctl_dag`, ensured the DAG is built only once, copied the original quantum registers to preserve wire ordering, and correctly applied the base (un‑controlled) gate only to the target qubits before substituting the node. This prevents the wires from being shuffled and yields the expected circuit where the control qubit becomes an idle wire."
+        }
+      ]
+    }
+  ]
+}

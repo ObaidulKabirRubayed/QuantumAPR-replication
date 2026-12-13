@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Use the Phase gate (p) which is synonymous with the deprecated U1 gate.\n# It is not decomposed into a U3, so the circuit diagram matches the expected\n# representation in the test suite.\nqc = QuantumCircuit(1)\nqc.p(0.24, 0)\n\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` gate with its modern equivalent `p`. The `p` (Phase) gate is displayed as `U1` and is not automatically decomposed into a `U3`, ensuring that `qc.decompose()` produces the expected circuit diagram (`U1(0.24)` with qubit label `q_0`). This resolves the test failure caused by the unwanted decomposition."
+        }
+      ]
+    }
+  ]
+}

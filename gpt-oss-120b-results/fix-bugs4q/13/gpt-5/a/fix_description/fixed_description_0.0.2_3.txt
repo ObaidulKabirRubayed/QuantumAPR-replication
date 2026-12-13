@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit into a `Gate` using `.to_gate()` before appending it to `outer_level`. This allows the outer circuit to be transformed into a controlled gate without raising the “inner is not a gate instruction” error. The rest of the logic remains unchanged.

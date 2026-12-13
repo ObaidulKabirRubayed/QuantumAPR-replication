@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose())
+
+----- fix_description -----
+The bug was caused by the U1 gate being decomposed into U3 by default. To fix this, we can use the QuantumCircuit.p method instead of QuantumCircuit.u1.

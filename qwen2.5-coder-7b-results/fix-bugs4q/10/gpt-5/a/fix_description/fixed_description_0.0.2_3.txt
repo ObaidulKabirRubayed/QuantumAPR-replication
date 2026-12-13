@@ -1,0 +1,1 @@
+The bug description indicates that U1 gates are decomposed into U3. However, the provided code does not show any decomposition. The `decompose()` method is called on the quantum circuit, which should decompose the gates. The current code is correct as it uses the `decompose()` method to decompose the gates.

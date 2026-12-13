@@ -1,0 +1,1 @@
+Converted the nested `inner` QuantumCircuit into a gate using `inner.to_gate()` before appending it to `outer`. This ensures that `outer` contains only gate instructions, allowing `outer.control()` to succeed without raising a QiskitError.

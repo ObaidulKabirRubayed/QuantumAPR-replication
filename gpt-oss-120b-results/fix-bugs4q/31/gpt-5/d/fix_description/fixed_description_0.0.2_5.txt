@@ -1,0 +1,1 @@
+Changed the measurement mapping to `[2, 1, 0]` instead of `[0, 1, 2]` so the output bit‑string order matches the qubit order, producing the expected `'110'` result.

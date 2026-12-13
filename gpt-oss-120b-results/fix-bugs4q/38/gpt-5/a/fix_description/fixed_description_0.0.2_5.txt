@@ -1,0 +1,1 @@
+Added the missing import of `Aer`, configured the backend to use the `statevector` method, gave each `save_statevector` call a unique label, and retrieved the saved statevectors from the result’s snapshot data. This resolves the runtime error at the `execute` step and correctly captures multiple statevectors during simulation.

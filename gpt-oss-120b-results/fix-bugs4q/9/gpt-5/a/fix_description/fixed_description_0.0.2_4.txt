@@ -1,0 +1,1 @@
+Replaced the unsupported Parameter‑based phase shift with a concrete numeric value, because Qiskit does not currently allow parametrization of frame‑change instructions like `ShiftPhase`. This eliminates the runtime error and returns a schedule containing a `ShiftPhase` instruction.

@@ -1,0 +1,1 @@
+Replaced the non‑existent `iden` method with the correct Qiskit identity gate method `id`. Also refined the import to only bring in `QuantumCircuit`, eliminating the unnecessary wildcard import. This resolves the AttributeError and aligns the code with the current Qiskit API.

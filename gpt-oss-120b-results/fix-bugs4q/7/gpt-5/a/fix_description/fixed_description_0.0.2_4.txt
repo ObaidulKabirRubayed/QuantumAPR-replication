@@ -1,0 +1,9 @@
+|
+  The original implementation built a replacement DAG without ensuring that the control qubit was part of the DAG’s `input_qubits`. As a result, `DAGCircuit.substitute_node_with_dag` remapped the wires, causing the control wire to be shuffled with the target wires.  
+
+  The fix creates a proper temporary DAG that:
+  1. Copies the original quantum registers.
+  2. Inserts a **dummy identity operation** on the control qubit so it is retained in the DAG’s wire ordering.
+  3. Applies the base (uncontrolled) gate to the target qubits.
+
+  By guaranteeing the control qubit appears in the DAG’s input list, `substitute_node_with_dag` now preserves the original wire ordering, yielding the expected circuit layout. The duplicate DAG creation lines were removed and the code is now clearer and correctly handles any number of control qubits.

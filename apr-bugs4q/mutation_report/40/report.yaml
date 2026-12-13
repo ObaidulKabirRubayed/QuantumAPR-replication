@@ -142,12 +142,12 @@
   - line_number: 22
   - mutation_operator: QGR
   exception_traceback: ''
-  status: timeout
+  status: survived
 - mutations:
   - line_number: 22
   - mutation_operator: QGR
   exception_traceback: ''
-  status: survived
+  status: timeout
 - mutations:
   - line_number: 22
   - mutation_operator: QGR

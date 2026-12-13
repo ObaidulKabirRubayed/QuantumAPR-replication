@@ -1,0 +1,1 @@
+Replaced the deprecated and nonexistent `Result.get_data` call with `Result.get_counts` to correctly retrieve measurement outcomes. Updated the counting logic to use the counts dictionary, fixed the histogram call, and rebuilt the circuit each iteration to avoid accumulating gates. This resolves the AttributeError and aligns the code with the current Qiskit API.

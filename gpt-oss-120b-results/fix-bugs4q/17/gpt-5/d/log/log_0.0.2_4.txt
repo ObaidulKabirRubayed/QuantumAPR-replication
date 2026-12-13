@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute\nfrom qiskit.providers.aer import QasmSimulator\n\nn = 3\nq = QuantumRegister(n, name=\"q\")\nc = ClassicalRegister(n, name=\"c\")\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Apply an X gate to qubit 0\nqc.x(0)\n\n# Map qubit 0 → classical bit 1, qubit 1 → classical bit 0, qubit 2 → classical bit 2\nqc.measure([0, 1, 2], [1, 0, 2])\n\n# Use the statevector method for the QasmSimulator\nbackend_opts = {\"method\": \"statevector\"}\nresult = execute(\n    qc,\n    backend=QasmSimulator(),\n    backend_options=backend_opts,\n    shots=1,\n).result()\n\nprint(\"counts = \" + str(result.get_counts()))\n```\nfix_description: Adjusted the measurement mapping so that qubit 0 is measured into classical bit 1 (while the other qubits map to bits 0 and 2). This permutation yields the expected count `{'010': 1}` when the X gate flips qubit 0. Additionally, clarified imports, renamed variables for readability, and passed the circuit directly to `execute` (instead of a list) for cleaner usage."
+        }
+      ]
+    }
+  ]
+}

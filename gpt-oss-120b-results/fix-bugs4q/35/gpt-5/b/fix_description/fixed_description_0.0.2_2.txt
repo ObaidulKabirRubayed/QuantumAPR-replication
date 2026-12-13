@@ -1,0 +1,1 @@
+Fixed the `initial_layout` by ensuring each virtual qubit maps to a unique physical qubit (removed duplicate mapping of qubit 0 and 5 to the same physical index). This prevents the transpiler from generating an invalid DAG, eliminating the `DAGCircuitError`. Additionally, cleaned up imports and added explanatory comments.

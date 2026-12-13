@@ -1,0 +1,45 @@
+The bug in the provided code lies in the handling of the expectation value calculation, specifically in how the QASM simulator interprets the expectation value compared to the statevector/eval computation. The issue arises because the QASM simulator might not handle non-Hermitian observables in the same way as the statevector/eval computation.
+
+To fix this, we need to ensure that the expectation value is computed consistently across both methods. One way to achieve this is by explicitly computing the expectation value using the statevector representation and then comparing it with the QASM simulation result.
+
+Here's the fixed code:
+
+```python
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+exp_val = ~StateFn(obs) @ StateFn(state)
+
+print(exp_val)
+
+# Compute the expectation value using the statevector method
+statevector_exp_val = exp_val.eval()
+print('Eval ', statevector_exp_val)
+
+# Compute the expectation value using the QASM simulator
+qasm_exp_val = CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),
+                                shots=100000)).convert(exp_val).eval()
+print('Qasm ', qasm_exp_val)
+
+# Assert that the results are consistent
+self.assertEqual(statevector_exp_val, qasm_exp_val)
+```
+
+### Explanation of the Fix
+1. **Statevector Expectation Value Calculation**: The expectation value is first computed using the statevector representation (`exp_val.eval()`). This ensures that we have a consistent expectation value calculation method.
+2. **QASM Expectation Value Calculation**: The expectation value is also computed using the QASM simulator.
+3. **Assertion**: The results from both methods are asserted to be equal, ensuring that the QASM simulator's output matches the statevector/eval computation.
+
+This approach ensures that the expectation value is computed in a consistent manner across both methods, thereby resolving the discrepancy between the QASM and statevector/eval results.

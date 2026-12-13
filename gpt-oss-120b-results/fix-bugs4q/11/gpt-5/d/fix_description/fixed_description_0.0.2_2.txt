@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call which replaced the custom parameter `x` with a numeric value, causing it to disappear from the circuit's parameter view. By keeping `x` as the global phase, it now appears in `circuit.parameters` and prints correctly.

@@ -1,0 +1,1 @@
+Removed the incorrect `initialize` calls (which required a statevector and caused a parameter length error) and replaced them with a simple `x(1)` gate to create the |0⟩|1⟩ input state. Also cleaned up imports and added explanatory comments. This now correctly prepares the desired state and runs without simulator errors.

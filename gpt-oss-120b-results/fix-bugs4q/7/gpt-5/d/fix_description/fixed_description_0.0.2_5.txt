@@ -1,0 +1,6 @@
+|
+  * Fixed an `UnboundLocalError` by removing the duplicated initialization of `unctl_dag` and ensuring that the variable is created exactly once before it is used.
+  * Streamlined the construction of the temporary uncontrolled DAG:
+    - The DAG now copies all quantum registers from the original circuit once.
+    - The base (uncontrolled) gate is added with the correct target qubits (`node.qargs` after the control qubits).
+  * Added explanatory comments and clean output sections to make the intent of the substitution clear.

@@ -1,0 +1,1 @@
+Added unique `label` arguments to each `save_statevector` call to avoid the duplicate key error, switched to a proper Aer simulator backend, and retrieved the saved statevectors by their labels from the result object. This enables saving and accessing multiple statevectors within the same circuit.

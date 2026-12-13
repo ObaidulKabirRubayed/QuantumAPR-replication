@@ -1,0 +1,1 @@
+Replaced the use of `pulse.build`, which rejects parametrised frame changes, with an explicit `pulse.Schedule` construction and `insert` of the `ShiftPhase` instruction at time 0. This preserves the `Parameter` object in the instruction, yielding the expected instruction tuple.

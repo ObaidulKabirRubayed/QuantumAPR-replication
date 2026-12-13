@@ -1,0 +1,1 @@
+Corrected the ordering of qubits in the original 3‑qubit circuit. The control qubit is now the first qubit (index 0) and the two target qubits are indices 1 and 2, matching the intended mapping `[qae[0], reg_b[0], reg_b[1]]`. This resolves the mismatch that produced an incorrect overall unitary when the operator was embedded into the 4‑qubit circuit.

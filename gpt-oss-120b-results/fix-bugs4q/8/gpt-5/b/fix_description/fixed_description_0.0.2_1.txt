@@ -1,0 +1,1 @@
+Adjusted the order of qubits in the 3‑qubit subcircuit so that the control qubit is the first (index 0) and the two target qubits are indices 1 and 2. This aligns the Operator's qubit ordering with the intended mapping `[qae[0], reg_b[0], reg_b[1]]` when appending to the larger 4‑qubit circuit, resulting in the correct overall unitary matrix.

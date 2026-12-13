@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\n# ----------------------------------------------------------------------\n# 1. Build the 3‑qubit unitary that contains the two CRZ gates.\n#    In this circuit qubit 2 is the control, qubits 0 and 1 are the targets.\n# ----------------------------------------------------------------------\ncirc = QuantumCircuit(3)\ncirc.crz(pi / 2, 2, 0)\ncirc.crz(pi / 4, 2, 1)\n\n# Convert the circuit to a gate (instruction) that can be appended later.\n# Using .to_gate() (or .to_instruction()) is required because Operator\n# itself is not a Qiskit Instruction.\nU_gate = Operator(circ).to_gate()\n\n# ----------------------------------------------------------------------\n# 2. Create a larger circuit (4 qubits) where we want the control to be\n#    the first qubit of the 'qae' register and the targets to be the\n#    two qubits of the 'b' register.\n# ----------------------------------------------------------------------\nqae = QuantumRegister(2, 'qae')\nreg_b = QuantumRegister(2, 'b')\nqc = QuantumCircuit(qae, reg_b)\n\n# Append the previously built unitary.\n# The order of the qubits supplied must match the ordering used when the\n# unitary was created: [target0, target1, control].\n# Therefore we map: target0 -> reg_b[0], target1 -> reg_b[1], control -> qae[0].\nqc.append(U_gate, [reg_b[0], reg_b[1], qae[0]])\n\n# ----------------------------------------------------------------------\n# 3. Show the resulting 4‑qubit unitary matrix.\n# ----------------------------------------------------------------------\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\n\n# Optional: draw the circuit (requires matplotlib)\nqc.draw('mpl')\n```\nfix_description: Fixed the qubit mapping when appending the 3‑qubit unitary to the 4‑qubit circuit. The original code supplied the qubits in the order `[qae[0], reg_b[0], reg_b[1]]`, which mismatched the original circuit’s ordering (targets first, control last) and produced an incorrect overall unitary. The corrected code maps `[reg_b[0], reg_b[1], qae[0]]` to match the original control‑target layout and converts the Operator to a gate before appending, yielding the expected unitary matrix."
+        }
+      ]
+    }
+  ]
+}

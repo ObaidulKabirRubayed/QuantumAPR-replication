@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+# cx and ccx do not accept `ctrl_state` (and older versions may not accept `label`).
+# Use the default signatures without these unsupported parameters.
+qc.cx(0, 1)
+qc.ccx(0, 1, 2)
+
+----- fix_description -----
+Removed the unsupported `label` and `ctrl_state` arguments from the `cx` and `ccx` gate calls. These parameters are not accepted by the listed controlled‑gate methods in certain Qiskit versions, causing a `TypeError`. By invoking the gates with only the required qubit indices, the circuit builds correctly without raising exceptions.

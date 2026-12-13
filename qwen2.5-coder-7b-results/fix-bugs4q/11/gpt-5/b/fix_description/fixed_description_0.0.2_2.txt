@@ -1,0 +1,1 @@
+Removed the conversion of `circuit.global_phase` to a string in the `print` statement to correctly display the `Parameter` object.

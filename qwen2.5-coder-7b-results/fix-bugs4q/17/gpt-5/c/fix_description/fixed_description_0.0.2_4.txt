@@ -1,0 +1,1 @@
+Corrected the order of qubits and classical bits in the `measure` function call to match the order in the `QuantumCircuit` initialization.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.circuit import U1Gate\n\nqc = QuantumCircuit(1)\nqc.append(U1Gate(0.24), [0])\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` method with an explicit `U1Gate` appended to the circuit. This prevents automatic decomposition into a `U3` gate, ensuring the circuit retains a `U1` gate representation as required by the test.---\n"
+        }
+      ]
+    }
+  ]
+}

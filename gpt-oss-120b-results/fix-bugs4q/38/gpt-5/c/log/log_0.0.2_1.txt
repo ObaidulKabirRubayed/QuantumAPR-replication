@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\n# Create a 2‑qubit circuit\nqc = QuantumCircuit(2)\n\n# Save the initial statevector with a unique label\nqc.save_statevector(label=\"sv_initial\")\n\n# Apply a Hadamard gate and save the intermediate statevector\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")\n\n# Apply a CNOT gate and save the final statevector\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")\n\n# Execute the circuit on the Aer simulator\nbackend = Aer.get_backend(\"aer_simulator\")\njob = execute(qc, backend=backend, shots=1024)\nresult = job.result()\n\n# Retrieve each labelled statevector separately\nstatevectors = {\n    \"initial\": result.get_statevector(label=\"sv_initial\"),\n    \"after_h\": result.get_statevector(label=\"sv_after_h\"),\n    \"final\": result.get_statevector(label=\"sv_final\"),\n}\n```\nfix_description: Added unique labels to each `save_statevector` call to avoid the duplicate‑key error and retrieved the saved statevectors using `result.get_statevector(label=…)`, enabling multiple statevector snapshots within a single circuit."
+        }
+      ]
+    }
+  ]
+}

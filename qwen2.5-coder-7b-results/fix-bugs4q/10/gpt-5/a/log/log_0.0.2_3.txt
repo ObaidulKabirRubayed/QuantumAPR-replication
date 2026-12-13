@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.u1(0.24,0)\nprint(qc.decompose())\n```\nfix_description: The bug description indicates that U1 gates are decomposed into U3. However, the provided code does not show any decomposition. The `decompose()` method is called on the quantum circuit, which should decompose the gates. The current code is correct as it uses the `decompose()` method to decompose the gates.\n---"
+        }
+      ]
+    }
+  ]
+}

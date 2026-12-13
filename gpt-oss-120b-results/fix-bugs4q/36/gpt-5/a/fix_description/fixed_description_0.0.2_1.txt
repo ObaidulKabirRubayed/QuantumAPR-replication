@@ -1,0 +1,1 @@
+Removed the unsupported `circuit.wait` call, which caused a `NotImplementedError` because the wait gate has no decomposition rules for the simulator backends. Replaced it with a `barrier` (or could use a `Delay` gate) and cleaned up unused imports, allowing the circuit to execute correctly on the statevector simulator.

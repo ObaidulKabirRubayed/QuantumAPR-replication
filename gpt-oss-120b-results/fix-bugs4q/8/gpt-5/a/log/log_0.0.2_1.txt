@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\nfrom qiskit.quantum_info import Operator\nimport numpy as np\nfrom math import pi\n\n# ----------------------------------------------------------------------\n# 1. Create the 3‑qubit subcircuit that contains the two controlled‑Rz gates.\n#    In this subcircuit qubit 2 is the control and qubits 0 and 1 are\n#    the targets.\n# ----------------------------------------------------------------------\nsub_circ = QuantumCircuit(3)\nsub_circ.crz(pi / 2, 2, 0)   # CRZ with control = 2, target = 0\nsub_circ.crz(pi / 4, 2, 1)   # CRZ with control = 2, target = 1\n\n# Turn the subcircuit into an Operator (8 × 8 matrix).\nU = Operator(sub_circ)\n\n# ----------------------------------------------------------------------\n# 2. Build the full 4‑qubit circuit.  It contains two ancilla qubits\n#    (qae) and two data qubits (b).  Only qae[0] participates as the\n#    control for the two CRZ gates; qae[1] is unused.\n# ----------------------------------------------------------------------\nqae = QuantumRegister(2, \"qae\")\nreg_b = QuantumRegister(2, \"b\")\nqc = QuantumCircuit(qae, reg_b)\n\n# IMPORTANT: the order of the qubits supplied to `append` must match the\n# ordering used when the Operator `U` was created.  In `sub_circ` the order\n# is [target0, target1, control]; therefore we map them accordingly.\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\n\n# Obtain the full 4‑qubit unitary and display it (rounded for readability).\nfull_U = Operator(qc)\nprint(np.round(full_U.data, 3))\n\n# Optional visualisation\nqc.draw('mpl')\n```\nfix_description: Fixed the qubit ordering when appending the 3‑qubit Operator to the 4‑qubit circuit. The original code passed `[qae[0], reg_b[0], reg_b[1]]`, which incorrectly mapped the control and target qubits, leading to a different unitary. By supplying `[reg_b[0], reg_b[1], qae[0]]`—matching the subcircuit’s internal order (target‑target‑control)—the resulting unitary now correctly implements `qc.crz(pi/2, qae[0], reg_b[0])` and `qc.crz(pi/4, qae[0], reg_b[1])`. Additional clean‑up of imports and explicit construction of the full unitary are also included."
+        }
+      ]
+    }
+  ]
+}

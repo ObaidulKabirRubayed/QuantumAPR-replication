@@ -1,0 +1,1 @@
+Replaced the nonexistent `Result.get_data` call with the correct `Result.get_counts` method to obtain measurement outcomes. Updated the counting logic to use dictionary access with safe defaults, preventing the AttributeError and ensuring proper accumulation of results. Added a safeguard for division by zero when computing the ratio `p`.

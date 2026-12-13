@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\n\n# Use a named quantum register to get the expected label \"q_0\"\nqr = QuantumRegister(1, \"q_0\")\nqc = QuantumCircuit(qr)\n\n# Use the phase gate (`p`) which is the modern equivalent of `u1`.\n# It retains the `U1` representation after decomposition.\nqc.p(0.24, qr[0])\n\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` gate with the modern `p` (phase) gate, which keeps the `U1` representation when the circuit is decomposed. Added a named `QuantumRegister` (`q_0`) so that the printed circuit matches the expected label format. This prevents the automatic conversion of `U1` to `U3` and aligns the output with the test expectations.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The error is caused by a bug in the Qiskit library. As a workaround, you can transpile the circuits separately and then combine them. This will avoid the issue with the initial layout.

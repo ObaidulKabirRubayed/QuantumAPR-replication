@@ -1,0 +1,5 @@
+----- fixed_code -----
+
+
+----- fix_description -----
+Removed the measurement and classical register from the circuit before running the statevector simulator. Measuring collapses the quantum state to a computational basis state (e.g., |11111>), which is why the simulator returned a single basis state instead of the GHZ superposition. By constructing the GHZ circuit without measurements and querying the statevector, the simulator now returns the expected superposition with nonzero amplitudes only at |00000> and |11111>.

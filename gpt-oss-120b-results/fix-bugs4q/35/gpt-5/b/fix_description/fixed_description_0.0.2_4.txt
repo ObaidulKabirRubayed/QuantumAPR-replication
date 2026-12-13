@@ -1,0 +1,1 @@
+Fixed the `initial_layout` dictionary by removing duplicate physical‑qubit assignments and limiting the layout to the qubits actually used in the calibration circuits (0, 1, 2). This provides a one‑to‑one mapping required by Qiskit’s transpiler, eliminating the “not a DAG” error.

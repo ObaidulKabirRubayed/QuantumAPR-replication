@@ -1,0 +1,1 @@
+Replaced the invalid `Result.get_data` calls with the correct `Result.get_counts` method to obtain measurement results. Updated the accumulation of counts using dictionary `.get` with default values, and adjusted the histogram call accordingly. Added a zero‑division guard when computing the ratio.

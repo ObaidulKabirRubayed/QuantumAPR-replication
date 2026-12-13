@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer import AerSimulator\n\n# ----- Build the circuit ----------------------------------------------------\nqc = QuantumCircuit(2)\n\n# Save the statevector at three different points.  Labels are required so we\n# can retrieve each snapshot later.\nqc.save_statevector(label=\"sv_initial\")   # before any gate\nqc.h(0)                                   # Hadamard on qubit 0\nqc.save_statevector(label=\"sv_after_h\")  # after Hadamard\nqc.cx(0, 1)                               # CNOT\nqc.save_statevector(label=\"sv_final\")    # final state\n\n# ----- Execute on the statevector simulator ---------------------------------\n# The AerSimulator must be configured to use the statevector method; no shots\n# are needed because we are not performing measurements.\nsimulator = AerSimulator(method=\"statevector\")\nresult = simulator.run(qc).result()\n\n# ----- Retrieve the saved statevectors ---------------------------------------\nstatevectors = {\n    \"initial\": result.data()[\"sv_initial\"],\n    \"after_hadamard\": result.data()[\"sv_after_h\"],\n    \"final\": result.data()[\"sv_final\"],\n}\n\n# Example: print the final statevector\nprint(\"Final statevector:\", statevectors[\"final\"])\n```\nfix_description: Updated imports to use `AerSimulator`, added explicit labels to each `save_statevector` call, configured the simulator with the `statevector` method, removed the unsupported `shots` argument, and fetched the saved statevectors from the result using their labels. This resolves the runtime error that occurred at `execute` and correctly captures multiple statevector snapshots."
+        }
+      ]
+    }
+  ]
+}

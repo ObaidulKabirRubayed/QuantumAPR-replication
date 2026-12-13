@@ -1,0 +1,1 @@
+Updated imports to use `AerSimulator`, added explicit labels to each `save_statevector` call, configured the simulator with the `statevector` method, removed the unsupported `shots` argument, and fetched the saved statevectors from the result using their labels. This resolves the runtime error that occurred at `execute` and correctly captures multiple statevector snapshots.

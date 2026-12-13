@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\n# Use the Aer statevector simulator\nbackend = Aer.get_backend('aer_simulator')\nbackend.set_options(method='statevector')  # ensure statevector method is used\n\n# Build the circuit and save the statevector at several points\nqc = QuantumCircuit(2)\nqc.save_statevector(label='initial')      # save initial state\nqc.h(0)\nqc.save_statevector(label='after_h')      # save after Hadamard\nqc.cx(0, 1)\nqc.save_statevector(label='final')        # save after CNOT (final state)\n\n# Run the circuit\njob = execute(qc, backend=backend)\nresult = job.result()\n\n# Retrieve all saved statevectors using their labels\nsnapshots = result.data()['snapshots']['statevector']\n# Convert the snapshots dict (label -> [statevector]) into a more convenient form\nstatevectors = {label: sv_list[0] for label, sv_list in snapshots.items()}\n\nprint(statevectors)\n```\nfix_description: Added distinct labels to each `save_statevector` call to avoid the duplicate‑key error, switched to the Aer statevector simulator, and retrieved the saved snapshots via `result.data()['snapshots']['statevector']` instead of `get_statevector()`. This enables saving and accessing multiple statevectors from a single circuit."
+        }
+      ]
+    }
+  ]
+}

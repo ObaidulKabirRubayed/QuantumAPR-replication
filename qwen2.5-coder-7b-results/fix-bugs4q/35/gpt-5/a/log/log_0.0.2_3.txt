@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import *\nqreg = qk.QuantumRegister(7)\nlayout = {qreg[0]: 12, \n          qreg[1]: 11,\n          qreg[2]: 13, \n          qreg[3]: 17, \n          qreg[4]: 14, \n          qreg[5]: 12, \n          qreg[6]: 6}\n\n    ########## error mitigation ##########\n\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') \nprint(meas_calibs[0])\n\n    # This line below is causing error if I add \"initial_layout\" in both qk.compiler.transpile and qk.execute\nqc = qk.QuantumCircuit(qreg)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\ntranspiled_qc = qk.compiler.transpile(qc, initial_layout=layout)\nqk.execute(transpiled_qc, backend=qk.Aer.get_backend('qasm_simulator'))\n```\nfix_description: The error was due to passing the calibration circuits directly to `transpile` instead of a quantum circuit. The fixed code creates a quantum circuit `qc` with the desired qubits and then transpiles and executes it.\n---"
+        }
+      ]
+    }
+  ]
+}

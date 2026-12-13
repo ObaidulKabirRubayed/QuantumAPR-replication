@@ -1,0 +1,13 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+# cx supports label and ctrl_state, keep them if needed
+qc.cx(0, 1, label='Label', ctrl_state=0)
+
+# ccx (Toffoli) does NOT accept label or ctrl_state in the current Qiskit API,
+# so we call it with only the required qubit indices.
+qc.ccx(0, 1, 2)
+
+----- fix_description -----
+Removed the unsupported `label` and `ctrl_state` arguments from the `ccx` (Toffoli) gate call, which caused a `TypeError` because those parameters are not part of the method's signature in the current Qiskit version. The `cx` gate retains its optional arguments as they are supported. This resolves the runtime error and allows the circuit to be built successfully.

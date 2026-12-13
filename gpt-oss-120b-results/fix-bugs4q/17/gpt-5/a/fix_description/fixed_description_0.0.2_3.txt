@@ -1,0 +1,1 @@
+Replaced integer index lists in `qc.measure` with explicit `QuantumRegister` and `ClassicalRegister` objects (`q[1], q[0], q[2]` and `c[1], c[0], c[2]`). This ensures the measurement permutation is correctly applied, yielding the expected result (`{'010': 1}`) instead of a default ordering that ignored the permutation. Also limited wildcard imports for clarity.

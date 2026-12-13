@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[2, 1, 0]` (instead of `[0, 1, 2]`) so that the classical bits are ordered to match the qubit ordering. This eliminates the reversed bit-string output (`'011'`) and yields the expected `'110'` result.

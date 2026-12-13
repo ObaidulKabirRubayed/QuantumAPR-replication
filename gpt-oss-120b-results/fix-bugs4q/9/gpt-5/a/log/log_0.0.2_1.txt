@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\n\n# Define a symbolic phase parameter.\nphase = Parameter('phase')\n\n# Create a parametric ShiftPhase instruction directly.\n# This does **not** attempt to build a schedule (which would require a concrete value),\n# so the instruction can retain the Parameter object.\nshift_instr = pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The resulting object is a ShiftPhase instruction whose ``phase`` attribute is the\n# Parameter defined above.\nshift_instr\n```\nfix_description: Removed the `pulse.build` context (which tries to schedule the instruction and therefore requires a concrete phase value) and instantiated `ShiftPhase` directly. This allows the instruction to retain the symbolic `Parameter('phase')`, returning a `ShiftPhase` object with a parameterized phase as intended. ---\n"
+        }
+      ]
+    }
+  ]
+}

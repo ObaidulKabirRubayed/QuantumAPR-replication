@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize(0,0)` calls (which caused an invalid qobj) with a proper initialization using `reset` followed by an `x` gate to set the second qubit to |1⟩. Also switched to `execute` with the `unitary_simulator` backend to obtain the unitary matrix, eliminating the “multiple circuits” error. This correctly prepares the |0⟩⊗|1⟩ state and runs the circuit.

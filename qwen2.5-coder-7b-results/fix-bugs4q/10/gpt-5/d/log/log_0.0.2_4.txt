@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.u1(0.24, 0)\nprint(qc.decompose())\n```\nfix_description: No changes needed. The code is already decomposing the U1 gate as expected.\n---"
+        }
+      ]
+    }
+  ]
+}

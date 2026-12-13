@@ -1,0 +1,1 @@
+The measurement order was incorrect. The qubits in the `measure` function call were reordered to match the expected measurement order ('110').

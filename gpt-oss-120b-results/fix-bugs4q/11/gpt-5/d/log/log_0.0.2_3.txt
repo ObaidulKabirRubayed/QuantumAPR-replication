@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit.circuit.library import EfficientSU2\n\n# Create a 1‑qubit EfficientSU2 ansatz\ncircuit = EfficientSU2(1)\n\n# Define a symbolic parameter\nx = Parameter(\"x\")\n\n# Set the global phase to the symbolic parameter (do NOT bind it yet)\ncircuit.global_phase = x\n\n# The circuit now contains the parameter x in its parameter view\nprint(circuit.parameters)      # Expected: ParameterView([Parameter(x), ParameterVectorElement(θ[0]), ...])\nprint(circuit.global_phase)   # Expected: x\n```\nfix_description: Removed the call that bound the parameter (`assign_parameters`) so the symbolic Parameter `x` remains part of the circuit's parameter view and stays as the global phase, matching the expected behavior."
+        }
+      ]
+    }
+  ]
+}

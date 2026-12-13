@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import (\n    QuantumCircuit,\n    execute,\n    Aer,\n)\nfrom qiskit.visualization import plot_histogram\n\n# Use Aer's qasm_simulator\nsimulator = Aer.get_backend('qasm_simulator')\n\n# Create a Quantum Circuit acting on 3 qubits and 3 classical bits\ncircuit = QuantumCircuit(3, 3)\n\n# Add a X gate on qubit 0\ncircuit.x(0)\n\n# Add a CX (CNOT) gate with control qubit 0 and target qubit 1\ncircuit.cx(0, 1)\n\ncircuit.barrier()\n\n# Map the quantum measurement to the classical bits.\n# Qiskit reports measurement results in little‑endian order (the first\n# classical bit is the least‑significant bit). To obtain the expected\n# bitstring '110' we need to reverse the mapping: qubit 0 → c2,\n# qubit 1 → c1, qubit 2 → c0.\ncircuit.measure([0, 1, 2], [2, 1, 0])\n\n# Execute the circuit on the qasm simulator\njob = execute(circuit, simulator, shots=1000)\n\n# Grab results from the job\nresult = job.result()\n\n# Returns counts\ncounts = result.get_counts(circuit)\nprint(\"\\nTotal count:\", counts)\n\n# Draw the circuit (optional)\ncircuit.draw()\n```\nfix_description: Adjusted the measurement mapping to account for Qiskit's little‑endian bitstring ordering. By measuring qubits `[0, 1, 2]` into classical bits `[2, 1, 0]` the resulting counts now use the expected ordering, producing the bitstring `'110'` instead of the reversed `'011'`. This resolves the test failure."
+        }
+      ]
+    }
+  ]
+}

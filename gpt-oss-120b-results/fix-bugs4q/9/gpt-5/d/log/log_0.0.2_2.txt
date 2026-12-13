@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\n# Build a schedule that includes a parametrized ShiftPhase instruction.\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# Convert the instructions iterator to a list so the ShiftPhase instruction\n# (including the Parameter) is visible when printed.\nlist(phase_test_sched.instructions)\n```\nfix_description: Changed the final line to convert the schedule's instructions iterator into a list (`list(phase_test_sched.instructions)`). This makes the contained `ShiftPhase` instruction—including its `phase` Parameter—visible when the code is executed, matching the expected behavior."
+        }
+      ]
+    }
+  ]
+}

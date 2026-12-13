@@ -1,0 +1,1 @@
+Adjusted the `measure` call to map the prepared qubit (the one with the X gate) to the middle classical bit. By measuring qubits `[0, 1, 2]` into classical bits `[1, 0, 2]`, the resulting bitstring aligns with Qiskit's big‑endian output format, producing the expected counts `{'010': 1}`.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import (\n    QuantumCircuit,\n    execute,\n    Aer,\n)\nfrom qiskit.visualization import plot_histogram\n\n# Use Aer's qasm_simulator\nsimulator = Aer.get_backend(\"qasm_simulator\")\n\n# Create a Quantum Circuit acting on 3 qubits and 3 classical bits\ncircuit = QuantumCircuit(3, 3)\n\n# Add a X gate on qubit 0\ncircuit.x(0)\n\n# Add a CX (CNOT) gate with control qubit 0 and target qubit 1\ncircuit.cx(0, 1)\n\ncircuit.barrier()\n\n# Map the quantum measurement to the classical bits.\n# The order is reversed so that the bitstring returned by get_counts\n# matches the intuitive qubit order (qubit 0 → leftmost bit).\ncircuit.measure([0, 1, 2], [2, 1, 0])\n\n# Execute the circuit on the qasm simulator\njob = execute(circuit, simulator, shots=1000)\n\n# Grab results from the job\nresult = job.result()\n\n# Returns counts\ncounts = result.get_counts(circuit)\nprint(\"\\nTotal count:\", counts)\n\n# Draw the circuit (optional visualization)\ncircuit.draw()\n```\nfix_description: Changed the measurement mapping to `circuit.measure([0, 1, 2], [2, 1, 0])` so that the classical bits correspond to the qubit order expected by the user. This reverses the bitstring order returned by `get_counts`, turning the observed `'011'` into the expected `'110'`."
+        }
+      ]
+    }
+  ]
+}

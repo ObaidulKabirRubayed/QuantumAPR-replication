@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[2, 1, 0]` (qubit 0 → classical 2, qubit 1 → classical 1, qubit 2 → classical 0) so that the bit‑string returned by Qiskit matches the expected order `'110'`. This resolves the reversed output issue observed in the test.

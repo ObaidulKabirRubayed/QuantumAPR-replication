@@ -1,0 +1,1 @@
+Fixed the layout dictionary by giving each virtual qubit a unique physical qubit (changed the duplicate mapping of `qreg[5]` from 12 to 15). This resolves the “not a DAG” error that occurred when transpiling with an invalid layout. Added a comment and used `qk.transpile` (the current API) for clarity.

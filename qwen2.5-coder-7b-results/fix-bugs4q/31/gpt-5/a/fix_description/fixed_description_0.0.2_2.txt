@@ -1,0 +1,1 @@
+Reversed the order of measurement bits in `circuit.measure` to match the expected result.

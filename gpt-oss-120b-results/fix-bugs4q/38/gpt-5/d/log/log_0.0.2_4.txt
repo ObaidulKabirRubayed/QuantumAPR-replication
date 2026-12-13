@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute\nfrom qiskit_aer import AerSimulator\n\n# Create a 2‑qubit circuit\nq1 = QuantumCircuit(2)\n\n# Save the statevector at several points (optional labels for clarity)\nq1.save_statevector(label=\"initial\")\nq1.h(0)\nq1.save_statevector(label=\"after_h\")\nq1.cx(0, 1)\nq1.save_statevector(label=\"final\")   # final state\n\n# Use the Aer statevector simulator (no shots needed for statevector snapshots)\nbackend = AerSimulator(method=\"statevector\")\njob = execute(q1, backend=backend)\nresult = job.result()\n\n# Retrieve the final statevector (or any snapshot via result.data())\nfinal_statevector = result.get_statevector()\nprint(final_statevector)\n```\nfix_description: Replaced the generic Aer backend with an `AerSimulator` configured for the statevector method and removed the `shots` argument (statevector snapshots are incompatible with shot‑based execution). Added proper imports and optional snapshot labels, allowing the circuit to execute without errors and correctly retrieve the saved statevectors."
+        }
+      ]
+    }
+  ]
+}

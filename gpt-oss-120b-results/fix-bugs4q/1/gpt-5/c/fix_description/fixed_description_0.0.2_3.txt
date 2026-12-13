@@ -1,0 +1,1 @@
+Added a subclass `MyQuantumCircuit` that overrides `ccx` to accept and ignore `label` and `ctrl_state` keyword arguments, then instantiated this subclass instead of the base `QuantumCircuit`. This prevents the TypeError caused by passing unsupported parameters to `ccx`.

@@ -1,0 +1,1 @@
+Replaced the nonexistent `Result.get_data` call with the correct `Result.get_counts` method. The code now obtains the measurement counts dictionary via `result.get_counts(qc)`, safely accesses the required bit‑string frequencies using `dict.get`, and updates the counters accordingly. This resolves the `AttributeError` and aligns the code with the current Qiskit API.

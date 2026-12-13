@@ -1,0 +1,15 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+circuit.assign_parameters({x: 0.001}, inplace=True)
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: Removed the conversion of `circuit.global_phase` to a string in the `print` statement to correctly display the `Parameter` object.
+---

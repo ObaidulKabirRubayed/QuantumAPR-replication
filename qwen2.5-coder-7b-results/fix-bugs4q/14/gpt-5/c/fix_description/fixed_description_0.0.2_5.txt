@@ -1,0 +1,1 @@
+Changed the order of the operators in the expectation value calculation to ensure consistency between the eval and QASM outputs.

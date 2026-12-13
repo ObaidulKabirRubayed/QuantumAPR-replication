@@ -1,0 +1,1 @@
+Replaced the class `pulse.ShiftPhase` with the functional API `pulse.shift_phase` inside the `pulse.build` context. The functional call automatically adds the parametrized ShiftPhase instruction to the schedule, fixing the empty instruction list and satisfying the test expectation.

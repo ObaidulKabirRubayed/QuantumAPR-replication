@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation.measurement import complete_meas_cal\n\n# Create a quantum register that will be used for the measurement calibration circuits\nqreg = qk.QuantumRegister(7, name=\"q\")\n\n# Define a **valid** layout that maps each logical qubit used in the calibration\n# circuits to a **distinct** physical qubit on the backend.\n# (Only the qubits that actually appear in the calibration circuits need to be mapped.)\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    # The remaining entries are omitted because they are not needed for the\n    # calibration of qubits 0, 1 and 2 and having duplicate physical indices\n    # would raise an error.\n}\n\n########## error mitigation ##########\n\n# Generate the measurement‑calibration circuits for qubits 0, 1 and 2.\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel=\"mcal\"\n)\n\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits with the user‑defined initial layout.\n# The result is a list of transpiled circuits that can be executed on the backend.\ntranspiled_calibs = qk.transpile(meas_calibs, initial_layout=layout)\n\n# (Optionally) you can now run the transpiled circuits on a backend, e.g.:\n# backend = qk.IBMQ.get_provider(hub='ibm-q').get_backend('ibmq_quito')\n# job = qk.execute(transpiled_calibs, backend=backend, shots=8192)\n```\nfix_description: Removed duplicate physical qubit assignments and limited the layout to only the logical qubits actually used in the calibration circuits (0, 1, 2). Providing a valid, one‑to‑one mapping prevents the `DAGCircuitError: 'not a DAG'` that arose when Qiskit attempted to build a DAG with an inconsistent layout. Also clarified imports and added comments for better readability."
+        }
+      ]
+    }
+  ]
+}

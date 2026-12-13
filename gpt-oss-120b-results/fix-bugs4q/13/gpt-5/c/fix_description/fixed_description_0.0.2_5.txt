@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate with `to_gate()` before appending it to `outer_level`. This ensures the outer circuit contains only gate instructions, allowing `outer_level.control()` to succeed without raising a QiskitError.

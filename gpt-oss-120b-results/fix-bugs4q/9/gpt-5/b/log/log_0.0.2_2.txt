@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\n# Use the pulse builder helper function `shift_phase` (lower‑case) instead of the\n# instruction class `ShiftPhase`.  The builder records calls to the helper\n# functions, while a direct class instantiation is ignored, resulting in an\n# empty schedule.\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.shift_phase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions  # ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Replaced the direct `pulse.ShiftPhase` class call with the builder‑compatible `pulse.shift_phase` function, ensuring the ShiftPhase instruction (with the `phase` Parameter) is correctly added to the schedule. This resolves the empty‑instruction result and satisfies the expected behavior."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+# Create the base circuit that will be nested
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+
+# Create the outer circuit and append the inner circuit as a gate
+outer_level = QuantumCircuit(2, name='outer')
+outer_level.append(inner_level.to_gate(), [0, 1])
+
+# Convert the outer circuit to a gate, make its controlled version,
+# and append it to the top‑level circuit
+qc = QuantumCircuit(3)
+qc.append(outer_level.to_gate().control(), [0, 1, 2])
+
+----- fix_description -----
+Converted the nested `inner_level` circuit to a gate before appending it to `outer_level`, and then converted `outer_level` itself to a gate before calling `.control()`. This ensures all sub‑circuits are gate instructions, allowing the creation of a controlled unitary without needing to decompose the circuit first.

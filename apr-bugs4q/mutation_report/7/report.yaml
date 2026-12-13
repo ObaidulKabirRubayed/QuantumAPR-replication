@@ -53,36 +53,6 @@
 - mutations:
   - line_number: 9
   - mutation_operator: QGR
-  exception_traceback: ''
-  status: survived
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: survived
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: 'Traceback (most recent call last):\n  File "/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py",
-    line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:
-    ''NoneType'' object has no attribute ''global_phase''\n\nThe above exception was
-    the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File
-    "/src/bugs4q/7/test_b7.py", line 40, in test_b7\n    ret1, ret2, ret3 = main()\n  File
-    "buggy_7", line 13, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py",
-    line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n  File
-    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py", line 59,
-    in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,
-    label=label, ctrl_state=ctrl_state)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py",
-    line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n  File
-    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py", line 268,
-    in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File "/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py",
-    line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: "Error
-    decomposing node of instruction ''id'': ''NoneType'' object has no attribute ''global_phase''.
-    Unable to define instruction ''id'' in the given basis."\n'
-  status: killed
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
   exception_traceback: 'Traceback (most recent call last):\n  File "/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py",
     line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:
     ''NoneType'' object has no attribute ''global_phase''\n\nThe above exception was
@@ -117,6 +87,46 @@
   status: survived
 - mutations:
   - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py",
+    line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:
+    ''NoneType'' object has no attribute ''global_phase''\n\nThe above exception was
+    the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File
+    "/src/bugs4q/7/test_b7.py", line 40, in test_b7\n    ret1, ret2, ret3 = main()\n  File
+    "buggy_7", line 13, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py",
+    line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py", line 59,
+    in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,
+    label=label, ctrl_state=ctrl_state)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py",
+    line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py", line 268,
+    in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File "/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py",
+    line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: "Error
+    decomposing node of instruction ''id'': ''NoneType'' object has no attribute ''global_phase''.
+    Unable to define instruction ''id'' in the given basis."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
   - mutation_operator: QGR
   exception_traceback: ''
   status: survived
@@ -176,12 +186,12 @@
   exception_traceback: ''
   status: survived
 - mutations:
-  - line_number: 10
+  - line_number: 11
   - mutation_operator: QGR
   exception_traceback: ''
   status: survived
 - mutations:
-  - line_number: 10
+  - line_number: 11
   - mutation_operator: QGR
   exception_traceback: ''
   status: survived
@@ -210,16 +220,6 @@
   - mutation_operator: QGR
   exception_traceback: ''
   status: timeout
-- mutations:
-  - line_number: 11
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: survived
-- mutations:
-  - line_number: 11
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: survived
 - mutations:
   - line_number: 11
   - mutation_operator: QGR

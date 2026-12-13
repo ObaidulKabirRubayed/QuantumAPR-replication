@@ -1,0 +1,1 @@
+Replaced the direct `pulse.ShiftPhase` call with the builder's `shift_phase` method, which correctly registers the parametrized ShiftPhase instruction in the schedule. This resolves the empty instruction list and satisfies the expected behavior.

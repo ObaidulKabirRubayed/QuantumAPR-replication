@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.p(0.24,0)
+print(qc.decompose())
+
+----- fix_description -----
+Replaced `qc.u1(0.24,0)` with `qc.p(0.24,0)` to use the recommended method according to the deprecation warning.

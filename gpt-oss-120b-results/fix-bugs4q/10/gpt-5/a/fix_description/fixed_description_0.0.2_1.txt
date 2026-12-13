@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with the native `p` (phase) gate and removed the unnecessary `decompose()` call. The `p` gate remains as a single gate in the circuit representation, preventing it from being automatically broken down into a U3 gate. This aligns the output with the intended behavior.

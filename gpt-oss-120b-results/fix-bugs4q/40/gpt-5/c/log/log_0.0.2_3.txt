@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit, assemble\nfrom qiskit.visualization import array_to_latex\n\n# Create a quantum circuit with two qubits\nqc = QuantumCircuit(2)\n\n# Initialise the qubits:\n#   - qubit 0 in the |0⟩ state (the default, but we set it explicitly for clarity)\n#   - qubit 1 in the |1⟩ state\nqc.initialize([1, 0], 0)   # |0⟩ on qubit 0\nqc.initialize([0, 1], 1)   # |1⟩ on qubit 1\n\n# Apply Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n# Apply CNOT (control = qubit 0, target = qubit 1)\nqc.cx(0, 1)\n\n# Apply Hadamard to both qubits again\nqc.h(0)\nqc.h(1)\n\n# Run the circuit on the unitary simulator and display the resulting unitary matrix\nbackend = Aer.get_backend('unitary_simulator')\nqobj = assemble(qc, backend=backend)\nresult = backend.run(qobj).result()\nunitary = result.get_unitary()\narray_to_latex(unitary, pretext=\"\\\\text{Circuit = }\\n\")\n```\nfix_description: Replaced the incorrect `qc.initialize(0,0)` calls with proper state‑vector initialisations (`[1,0]` for |0⟩ and `[0,1]` for |1⟩) and specified the backend when assembling the circuit. This resolves the “Invalid qobj ‘initialize’ instruction” error and correctly prepares the desired |0⟩⊗|1⟩ state before simulation."
+        }
+      ]
+    }
+  ]
+}

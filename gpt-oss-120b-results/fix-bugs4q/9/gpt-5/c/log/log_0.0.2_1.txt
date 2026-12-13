@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import FakeAlmaden\n\n# Define a symbolic parameter for the phase shift.\nphase = Parameter(\"phase\")\n\n# Instantiate the mock backend (used only for channel information).\nbackend = FakeAlmaden()\n\n# Create an empty schedule and explicitly add the ShiftPhase instruction.\n# Adding it this way bypasses the current limitation that `pulse.build`\n# does not accept a parameterized frame change.\nphase_test_sched = pulse.Schedule(name=\"phase_test_sched\")\nphase_test_sched += pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains the expected instruction.\nphase_test_sched.instructions  # ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Replaced the `pulse.build` context (which dropped the parameterized `ShiftPhase` due to unsupported frame‑change parametrization) with an explicit `pulse.Schedule` construction and manual insertion of the `ShiftPhase` instruction. This ensures the schedule contains the `ShiftPhase(phase, DriveChannel(0))` instruction at time 0, matching the expected test output.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The error was due to passing the calibration circuits directly to `transpile` instead of a quantum circuit. The fixed code creates a quantum circuit `qc` with the desired qubits and then transpiles and executes it.

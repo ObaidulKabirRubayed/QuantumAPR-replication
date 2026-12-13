@@ -1,0 +1,1 @@
+Decomposed the inner QuantumCircuit to its lowest level before appending it to the outer circuit to avoid the error.

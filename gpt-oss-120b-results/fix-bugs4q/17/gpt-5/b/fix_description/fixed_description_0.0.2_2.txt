@@ -1,0 +1,1 @@
+Replaced the single `measure` call with three explicit measurements to correctly map each qubit to its intended classical bit, fixing the permutation issue and producing the expected count `{'010': 1}`.

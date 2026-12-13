@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize` calls (which caused a qobj loading error) with a proper state‑preparation sequence: reset both qubits to |0⟩ and apply an X gate to the second qubit to obtain the desired |0⟩⊗|1⟩ state. Added explicit imports for clarity. The circuit now runs on the unitary simulator without errors.

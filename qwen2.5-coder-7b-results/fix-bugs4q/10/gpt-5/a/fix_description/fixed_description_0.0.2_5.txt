@@ -1,0 +1,1 @@
+No fix needed. The code is already correct. The U1 gate is decomposed into U3 as expected.

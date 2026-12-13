@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\n# ----------------------------------------------------------------------\n# Build the circuit and store the statevector after each step using\n# labelled snapshots.  The AerSimulator must be configured to use the\n# statevector method so that the snapshots are recorded correctly.\n# ----------------------------------------------------------------------\nqc = QuantumCircuit(2)\n\n# Save the initial (|00⟩) state\nqc.save_statevector(label=\"sv_initial\")\n\n# Apply a Hadamard on qubit‑0 and save the resulting state\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")\n\n# Apply a CNOT (0 → 1) and save the final state\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")\n\n# ----------------------------------------------------------------------\n# Run the circuit on the Aer state‑vector simulator.\n# ----------------------------------------------------------------------\nbackend = Aer.get_backend(\"aer_simulator\")\nbackend.set_options(method=\"statevector\")   # enable state‑vector snapshots\njob = execute(qc, backend=backend, shots=1)\n\n# ----------------------------------------------------------------------\n# Extract the saved statevectors from the result object.\n# They are stored under the `snapshots` dictionary keyed by the label\n# supplied to `save_statevector`.\n# ----------------------------------------------------------------------\nresult = job.result()\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevectors = {\n    \"initial\": snapshots[\"sv_initial\"][0],\n    \"after_h\": snapshots[\"sv_after_h\"][0],\n    \"final\":   snapshots[\"sv_final\"][0],\n}\n```\nfix_description: Added the missing import of `Aer`, configured the backend to use the `statevector` method, gave each `save_statevector` call a unique label, and retrieved the saved statevectors from the result’s snapshot data. This resolves the runtime error at the `execute` step and correctly captures multiple statevectors during simulation."
+        }
+      ]
+    }
+  ]
+}

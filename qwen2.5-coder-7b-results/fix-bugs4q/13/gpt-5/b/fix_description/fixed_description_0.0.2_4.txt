@@ -1,0 +1,1 @@
+The inner circuit was not converted to a gate before being appended to the outer circuit, causing the QiskitError. The issue is resolved by using the `to_gate()` method on the inner circuit before appending it to the outer circuit.

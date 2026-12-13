@@ -1,0 +1,1 @@
+The error is caused by passing `meas_calibs` directly to `qk.compiler.transpile` instead of a quantum circuit. The fix involves creating a quantum circuit with the qubit register and then transpiling it with the specified layout.

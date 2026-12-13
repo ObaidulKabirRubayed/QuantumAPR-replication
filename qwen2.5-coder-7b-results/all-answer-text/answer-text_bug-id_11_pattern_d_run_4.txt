@@ -1,0 +1,16 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+circuit.assign_parameters({x: 0.001}, inplace=True)
+circuit.append(Parameter(x), [])
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: Added `circuit.append(Parameter(x), [])` to ensure the parameter `x` is included in the circuit's parameters.
+---

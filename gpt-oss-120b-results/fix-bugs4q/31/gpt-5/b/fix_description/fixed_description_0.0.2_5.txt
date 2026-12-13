@@ -1,0 +1,1 @@
+Adjusted the measurement mapping so that qubit 0 is stored in classical bit 2, qubit 1 in bit 1, and qubit 2 in bit 0. This compensates for Qiskit’s big‑endian output format, producing the expected bit‑string `'110'` instead of `'011'`.

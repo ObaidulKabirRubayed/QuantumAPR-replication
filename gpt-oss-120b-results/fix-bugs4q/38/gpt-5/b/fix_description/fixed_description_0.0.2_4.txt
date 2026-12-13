@@ -1,0 +1,1 @@
+The original code saved multiple statevectors without unique labels, causing a "Duplicate key \"statevector\"" error. Each `save_statevector` call now includes a distinct `label`, and the result is accessed via those labels (using `result.data(0)[label]`). This resolves the duplicate‑key issue and correctly returns all three saved statevectors.

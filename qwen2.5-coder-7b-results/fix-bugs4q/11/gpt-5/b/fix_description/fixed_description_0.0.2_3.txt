@@ -1,0 +1,1 @@
+Added `circuit.append(Parameter(x), circuit.qubits)` to include `Parameter(x)` in the circuit's parameters.

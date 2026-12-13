@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with the modern `p` (Phase) gate and created an explicit `QuantumRegister` named `"q"` so that the ASCII diagram labels the qubit as `q_0`. This prevents automatic conversion of `U1` to `U3` during decomposition and matches the expected circuit representation.

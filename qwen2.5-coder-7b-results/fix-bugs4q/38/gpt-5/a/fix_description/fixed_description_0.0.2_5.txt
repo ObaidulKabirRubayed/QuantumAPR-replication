@@ -1,0 +1,1 @@
+Added the circuit object `q1` as an argument to `get_statevector()` to correctly retrieve the state vector of the circuit.

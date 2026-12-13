@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait` instruction with a `circuit.barrier`, which serves as a non‑operational placeholder and avoids the `NotImplementedError` raised by simulators. Updated imports to use only the necessary Qiskit components. This allows the circuit to execute correctly on the statevector simulator.

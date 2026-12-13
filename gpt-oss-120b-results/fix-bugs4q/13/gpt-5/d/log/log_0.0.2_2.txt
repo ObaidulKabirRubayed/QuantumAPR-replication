@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# create a top‑level circuit with three qubits\nqc = QuantumCircuit(3)\n\n# build the inner circuit (the unitary we want to nest)\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\n\n# convert the inner circuit to a gate so it can be treated as an instruction\ninner_gate = inner_level.to_gate()\n\n# build the outer circuit that contains the inner gate\nouter_level = QuantumCircuit(2, name='outer')\nouter_level.append(inner_gate, [0, 1])\n\n# convert the outer circuit to a gate and then create its controlled version\nouter_gate = outer_level.to_gate()\ncontrolled_outer = outer_gate.control()\n\n# finally append the controlled outer gate to the main circuit\nqc.append(controlled_outer, [0, 1, 2])\n```\nfix_description: Converted the nested `QuantumCircuit` objects to gates using `.to_gate()` before appending them. The inner circuit is turned into a gate so it can be inserted into the outer circuit, and the outer circuit is also converted to a gate before calling `.control()`. This resolves the QiskitError that arose from trying to control a circuit containing another circuit."
+        }
+      ]
+    }
+  ]
+}

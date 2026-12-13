@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that bound the Parameter `x` to a concrete numeric value (0.001). This keeps `x` as a symbolic parameter, ensuring it appears in `circuit.parameters` and that `circuit.global_phase` remains the Parameter `x` as expected by the test.

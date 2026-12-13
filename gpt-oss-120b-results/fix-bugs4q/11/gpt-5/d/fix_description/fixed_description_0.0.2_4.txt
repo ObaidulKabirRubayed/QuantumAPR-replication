@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that bound `x` to a numeric value. By keeping `x` unassigned, it stays in the circuit’s parameter view and `global_phase` remains the symbolic `Parameter(x)`, matching the expected behavior.

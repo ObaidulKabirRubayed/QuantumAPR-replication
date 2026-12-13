@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.visualization import *\n\n# Create a quantum circuit with two qubits\nqc = QuantumCircuit(2)\n\n# Prepare |0⟩ on qubit 0 and |1⟩ on qubit 1\n# (initialize expects a statevector, not an integer)\nqc.reset(0)\nqc.reset(1)\nqc.x(1)                     # flips qubit 1 to |1⟩\n\n# Apply Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n# Apply CNOT (control=0, target=1)\nqc.cx(0, 1)\n\n# Apply Hadamard again to both qubits\nqc.h(0)\nqc.h(1)\n\n# Run the circuit on the unitary simulator and display the matrix\nusim = Aer.get_backend('unitary_simulator')\nqobj = assemble(qc)\nunitary = usim.run(qobj).result().get_unitary()\narray_to_latex(unitary, pretext=\"\\\\text{Circuit = }\\n\")\n```\nfix_description: Replaced the incorrect `qc.initialize(0,0)` calls (which passed an integer instead of a statevector) with proper state‑preparation using `reset` and an `x` gate on the second qubit. This correctly creates the |0⟩⊗|1⟩ input state and eliminates the “Invalid qobj \\\"initialize\\\" instruction” error."
+        }
+      ]
+    }
+  ]
+}

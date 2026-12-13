@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to reverse the classical bit order (`circuit.measure([0,1,2], [2,1,0])`). This aligns the output bitstring with Qiskit's big‑endian representation, changing the result from `'011'` to the expected `'110'`.

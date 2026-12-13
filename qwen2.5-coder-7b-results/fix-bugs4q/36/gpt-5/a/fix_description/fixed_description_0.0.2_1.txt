@@ -1,0 +1,1 @@
+Replaced the `wait` gate with a `barrier` gate, as the `wait` gate is not supported by the simulator.

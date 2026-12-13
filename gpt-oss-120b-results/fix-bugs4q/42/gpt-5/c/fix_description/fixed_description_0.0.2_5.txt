@@ -1,0 +1,1 @@
+Replaced the deprecated and non‑existent `Result.get_data` call with the correct `Result.get_counts` method. Extracted measurement counts using `counts.get('bitstring', 0)` to safely accumulate `n0` and `n1`. Added a guard against division by zero when computing the ratio `p`. This resolves the AttributeError and aligns the code with the current Qiskit API.

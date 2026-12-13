@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\n\nouter_level = QuantumCircuit(2, name='outer')\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\nouter_level.append(inner_level, [0, 1])\n\n# Convert the outer circuit (which contains the inner circuit) to a gate\n# before applying the control operation. This avoids the error that arises\n# when trying to control a circuit that still contains sub‑circuits.\nouter_gate = outer_level.to_gate()\nqc.append(outer_gate.control(), [0, 1, 2])\n```\nfix_description: Converted the nested `outer_level` circuit to a gate using `to_gate()` before calling `.control()`. Controlling a circuit that still contains sub‑circuits raises a `QiskitError`, so converting it to a gate first resolves the issue and allows the controlled unitary to be appended correctly.\n---"
+        }
+      ]
+    }
+  ]
+}

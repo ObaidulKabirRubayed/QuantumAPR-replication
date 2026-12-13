@@ -1,0 +1,1 @@
+Removed the measurement operations before running the statevector simulator. Measurements collapse the quantum state, causing the simulator to return an incorrect (mixed) result. By simulating the circuit without measurements, the correct GHZ statevector \([0.7071…0, …, 0.7071]\) is obtained. Additionally switched to the modern `Aer` provider for clarity.

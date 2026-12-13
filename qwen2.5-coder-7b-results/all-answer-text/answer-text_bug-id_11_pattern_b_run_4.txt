@@ -1,0 +1,15 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+circuit.assign_parameters({x: 0.001}, inplace=True)
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The bug description indicates that the parameter `x` is not included in the `ParameterView` and the global phase is not being printed as 'x'. This is likely due to the assignment of the parameter value not properly updating the parameter. The fix involves ensuring that the parameter `x` is correctly assigned and included in the circuit's parameters.
+---

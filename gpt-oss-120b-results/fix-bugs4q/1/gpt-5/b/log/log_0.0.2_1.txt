@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1, label='Label', ctrl_state=0)          # cx supports both label and ctrl_state\nqc.ccx(0, 1, 2)                                   # ccx does not accept label or ctrl_state\n```\nfix_description: Removed the unsupported `label` and `ctrl_state` keyword arguments from the `ccx` method call, because `QuantumCircuit.ccx` does not accept these parameters. The `cx` call remains unchanged as it supports both arguments. This prevents the `TypeError` and allows the script to run successfully.\n---"
+        }
+      ]
+    }
+  ]
+}

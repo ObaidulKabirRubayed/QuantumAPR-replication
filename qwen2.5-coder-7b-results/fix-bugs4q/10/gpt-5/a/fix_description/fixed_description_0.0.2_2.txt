@@ -1,0 +1,1 @@
+Replaced `u1` with `u3` to correctly decompose the gate.

@@ -1,0 +1,1 @@
+The issue was caused by the use of the `~` operator on a `StateFn` object, which is not supported. I replaced it with a direct multiplication to compute the expectation value.

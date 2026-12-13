@@ -1,0 +1,1 @@
+Removed the import statement for the wait function from qiskit.extensions.simulator to use it directly in the code.

@@ -1,0 +1,1 @@
+The measurement mapping was reversed, causing the output bitstring to be mirrored (e.g., `'011'` instead of the expected `'110'`). Changed the classical bit indices from `[0, 1, 2]` to `[2, 1, 0]` in the `circuit.measure` call, aligning the result ordering with Qiskit's big‑endian representation and fixing the failing test.

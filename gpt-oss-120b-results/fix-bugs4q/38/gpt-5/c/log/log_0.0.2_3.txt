@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\n# Create a 2‑qubit circuit\nq1 = QuantumCircuit(2)\n\n# Save the statevector at three different points using distinct labels\nq1.save_statevector(label=\"sv_initial\")   # Before any gates\nq1.h(0)                                   # Apply Hadamard on qubit 0\nq1.save_statevector(label=\"sv_after_h\")   # After Hadamard\nq1.cx(0, 1)                               # Apply CNOT\nq1.save_statevector(label=\"sv_final\")     # After CNOT (final state)\n\n# Use the Aer statevector simulator\nbackend = Aer.get_backend(\"aer_simulator\")\nbackend.set_options(method=\"statevector\")  # Ensure statevector method is used\n\n# Run the simulation\njob = execute(q1, backend=backend, shots=1)\nresult = job.result()\n\n# Extract the saved statevectors from the snapshot data\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevectors = [snap[\"snapshot\"] for snap in snapshots]\n\n# statevectors now contains the three saved statevectors in order:\n# [sv_initial, sv_after_h, sv_final]\nprint(statevectors)\n```\nfix_description: Added unique labels to each `save_statevector` call to avoid duplicate snapshot keys, enabled the statevector simulation method, and extracted the saved statevectors from the snapshot results. This resolves the \"Duplicate key 'statevector' in save instruction\" error and correctly returns multiple saved statevectors."
+        }
+      ]
+    }
+  ]
+}

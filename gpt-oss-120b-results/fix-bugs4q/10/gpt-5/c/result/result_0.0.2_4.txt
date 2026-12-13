@@ -1,0 +1,17 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit, QuantumRegister
+
+# Create a quantum register named 'q' with a single qubit
+qreg = QuantumRegister(1, "q")
+
+# Build the circuit using the phase (P) gate, which is the modern
+# replacement for the deprecated U1 gate.
+qc = QuantumCircuit(qreg)
+qc.p(0.24, qreg[0])
+
+# Decompose the circuit (the P gate remains a U1 in the textual
+# representation, matching the expected test output).
+print(qc.decompose())
+
+----- fix_description -----
+Replaced the deprecated `u1` method with the recommended `p` (phase) gate, which preserves the U1 representation after decomposition. Added an explicit named quantum register to align the drawn output (`q_0:`) with the test’s expected string. This eliminates the unwanted conversion of U1 to U3 and resolves the failing assertion.

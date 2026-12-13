@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import FakeAlmaden
+
+# Parametric frame changes (e.g., ShiftPhase with a Parameter) are not supported.
+# Use a concrete numeric value for the phase instead.
+phase_value = 0.0  # radians
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.ShiftPhase(phase_value, pulse.drive_channel(0))
+
+# The schedule now contains a ShiftPhase instruction.
+phase_test_sched.instructions
+
+----- fix_description -----
+Replaced the unsupported `Parameter` usage in `pulse.ShiftPhase` with a concrete numeric phase value, added explanatory comments, and removed unused imports. This avoids the "Frame change parametrization is not supported" error and correctly creates a `ShiftPhase` instruction in the schedule.

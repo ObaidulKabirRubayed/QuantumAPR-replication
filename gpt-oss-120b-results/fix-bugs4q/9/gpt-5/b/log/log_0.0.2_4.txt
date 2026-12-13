@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import FakeAlmaden\n\n# Parameter for the phase shift\nphase = Parameter('phase')\n\n# ``pulse.build`` does not allow a parameterised ``ShiftPhase`` (frame change).\n# Instead we construct a ``Schedule`` directly and insert the\n# ``ShiftPhase`` instruction at time zero.  This keeps the instruction\n# parametrised and satisfies the expected test output.\nphase_test_sched = pulse.Schedule(name=\"phase_test_sched\")\nphase_test_sched = phase_test_sched.insert(\n    0, pulse.ShiftPhase(phase, pulse.drive_channel(0))\n)\n\n# The schedule now contains the desired parametrised instruction.\nphase_test_sched.instructions\n```\nfix_description: Replaced the use of `pulse.build`, which rejects parametrised frame changes, with an explicit `pulse.Schedule` construction and `insert` of the `ShiftPhase` instruction at time 0. This preserves the `Parameter` object in the instruction, yielding the expected instruction tuple."
+        }
+      ]
+    }
+  ]
+}

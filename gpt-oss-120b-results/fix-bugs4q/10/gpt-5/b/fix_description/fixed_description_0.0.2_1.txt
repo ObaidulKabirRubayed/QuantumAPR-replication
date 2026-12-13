@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` gate with the modern `p` (phase) gate, which keeps the `U1` representation when the circuit is decomposed. Added a named `QuantumRegister` (`q_0`) so that the printed circuit matches the expected label format. This prevents the automatic conversion of `U1` to `U3` and aligns the output with the test expectations.

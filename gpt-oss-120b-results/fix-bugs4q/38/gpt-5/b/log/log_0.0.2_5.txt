@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, transpile, execute\n\n# Create a quantum circuit with two qubits\nqc = QuantumCircuit(2)\n\n# Save the statevector after each important step using unique labels\nqc.save_statevector(label=\"sv_initial\")   # Initial state\nqc.h(0)                                   # Apply Hadamard on qubit 0\nqc.save_statevector(label=\"sv_after_h\")   # After Hadamard\nqc.cx(0, 1)                               # Apply CNOT\nqc.save_statevector(label=\"sv_final\")     # After CNOT (final state)\n\n# Use the AerSimulator backend\nbackend = Aer.get_backend(\"aer_simulator\")\n# Transpile the circuit for the simulator (optional but recommended)\ntranspiled_qc = transpile(qc, backend)\n\n# Execute the circuit\njob = backend.run(transpiled_qc, shots=1024)\n\n# Retrieve the result and extract the saved statevectors\nresult = job.result()\nstatevectors = {\n    \"initial\": result.data(0)[\"sv_initial\"],\n    \"after_h\": result.data(0)[\"sv_after_h\"],\n    \"final\": result.data(0)[\"sv_final\"],\n}\n\n# Example: print the statevectors\nfor name, sv in statevectors.items():\n    print(f\"{name} statevector: {sv}\")\n```\nfix_description: Added unique labels to each `save_statevector` call (e.g., `\"sv_initial\"`, `\"sv_after_h\"`, `\"sv_final\"`). The Aer simulator requires distinct keys for saved statevectors; using the same default key caused a \"Duplicate key\" error. The code now transpiles the circuit, runs it on the `aer_simulator`, and extracts each labeled statevector from the result. This resolves the execution error and correctly returns the three saved statevectors."
+        }
+      ]
+    }
+  ]
+}

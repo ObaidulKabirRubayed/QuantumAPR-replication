@@ -1,0 +1,1 @@
+Enabled support for parametrized frame changes on the mock backend (`FakeAlmaden`) by setting `supports_parameterized_frame_change = True`. This allows `pulse.ShiftPhase` with a `Parameter` to be retained in the built schedule, fixing the test that expected a `ShiftPhase` instruction.

@@ -1,0 +1,16 @@
+Based on the mutation analysis results, we can infer that the `ccx` (toffoli) gate does not accept the `label` and `ctrl_state` parameters. Therefore, we need to remove these parameters from the `ccx` call.
+
+### Fix Description:
+- Removed the `label` and `ctrl_state` parameters from the `ccx` method call.
+
+### Fixed Code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1)
+qc.ccx(0, 1, 2)
+```
+
+### Explanation:
+The original code contained `label` and `ctrl_state` parameters in the `cx` and `ccx` calls. Since `ccx` does not accept these parameters, the code raised an error. The fix removes the `label` and `ctrl_state` parameters from the `ccx` call to ensure the code runs without errors.

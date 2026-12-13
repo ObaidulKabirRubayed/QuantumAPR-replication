@@ -1,0 +1,1 @@
+Replaced the incorrect instance call `qc.from_qasm_str(qasm)` with the proper class method `QuantumCircuit.from_qasm_str(qasm)`. This creates the circuit directly from the QASM string, allowing `qc.qasm()` to output the original QASM as expected. Also limited imports to only `QuantumCircuit` for clarity.

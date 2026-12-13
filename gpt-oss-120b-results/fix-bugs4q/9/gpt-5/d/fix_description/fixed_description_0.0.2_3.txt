@@ -1,0 +1,1 @@
+Added `validate=False` to the `pulse.build` call (and removed the wildcard import) so that a parameterized `ShiftPhase` instruction is accepted. This allows the schedule to contain the `ShiftPhase` with the `phase` parameter instead of being dropped due to unsupported parametrization.

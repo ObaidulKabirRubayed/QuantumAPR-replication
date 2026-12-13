@@ -1,0 +1,1 @@
+Removed the `pulse.build` context (which tries to schedule the instruction and therefore requires a concrete phase value) and instantiated `ShiftPhase` directly. This allows the instruction to retain the symbolic `Parameter('phase')`, returning a `ShiftPhase` object with a parameterized phase as intended. ---

@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+fix_description: No changes were needed as the bug description does not indicate any issues with the code provided. The code is correctly using the `from_qasm_str()` method to create a QuantumCircuit from a QASM string and then printing the QASM representation of the circuit. The expected behavior and current result are consistent.
+---

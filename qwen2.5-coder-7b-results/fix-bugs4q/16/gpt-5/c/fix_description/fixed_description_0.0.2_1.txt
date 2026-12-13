@@ -1,0 +1,1 @@
+Removed the extra argument `0` in `get_statevector(0)` method, as it is not required.

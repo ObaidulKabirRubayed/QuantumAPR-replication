@@ -1,0 +1,1 @@
+Converted the nested `inner` circuit to a gate with `to_gate()` before appending it to `outer`. This ensures that all instructions inside `outer` are gate objects, allowing `outer.control()` to generate a controlled unitary without raising the “inner is not a gate instruction” error.

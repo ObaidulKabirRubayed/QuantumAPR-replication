@@ -1,0 +1,1 @@
+Replaced the deprecated/non‑existent `circuit.wait` call with the modern `circuit.delay` instruction, specifying the delay duration in seconds. This resolves the AttributeError and the NotImplementedError related to the missing decomposition rules for a "wait" gate. All other functionality remains unchanged.

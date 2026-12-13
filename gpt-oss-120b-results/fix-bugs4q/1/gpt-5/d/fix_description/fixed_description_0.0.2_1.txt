@@ -1,0 +1,1 @@
+Removed the `label` and `ctrl_state` arguments from the `ccx` call because the current Qiskit version does not support these parameters for the `ccx` (and similar) gate methods, preventing a TypeError at runtime. This allows the circuit to be constructed without errors.

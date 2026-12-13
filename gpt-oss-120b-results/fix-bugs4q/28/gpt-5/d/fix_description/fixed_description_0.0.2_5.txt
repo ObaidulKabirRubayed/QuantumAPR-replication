@@ -1,0 +1,1 @@
+Replaced the non‑existent `iden` method with the correct Qiskit identity gate method `id`. The `iden` attribute was removed/renamed in newer Qiskit versions, and `id(qubit)` applies the identity gate to the specified qubit. This resolves the AttributeError raised by the original code.

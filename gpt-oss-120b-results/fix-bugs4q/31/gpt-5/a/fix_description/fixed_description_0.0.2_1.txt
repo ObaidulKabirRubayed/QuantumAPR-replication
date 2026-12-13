@@ -1,0 +1,1 @@
+Changed the measurement mapping to `circuit.measure([0, 1, 2], [2, 1, 0])` so that the classical bits correspond to the qubit order expected by the user. This reverses the bitstring order returned by `get_counts`, turning the observed `'011'` into the expected `'110'`.

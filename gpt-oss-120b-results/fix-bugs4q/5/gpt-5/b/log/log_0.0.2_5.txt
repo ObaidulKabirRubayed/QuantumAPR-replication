@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\n\n# Create the circuit directly from the QASM string using the class method.\nqc = QuantumCircuit.from_qasm_str(qasm)\n\nprint(qc.qasm())\n```\nfix_description: Replaced the incorrect usage of `QuantumCircuit().from_qasm_str(qasm)` (which returns a new circuit without modifying the existing one) with the proper class‑method call `QuantumCircuit.from_qasm_str(qasm)`. This ensures the circuit is correctly built from the QASM string, so `qc.qasm()` now reproduces the original QASM definition."
+        }
+      ]
+    }
+  ]
+}

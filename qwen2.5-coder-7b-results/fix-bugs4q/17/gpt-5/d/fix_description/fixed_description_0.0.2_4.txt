@@ -1,0 +1,1 @@
+Fixed the order of qubits in the measure instruction to match the order in the QuantumRegister and ClassicalRegister.

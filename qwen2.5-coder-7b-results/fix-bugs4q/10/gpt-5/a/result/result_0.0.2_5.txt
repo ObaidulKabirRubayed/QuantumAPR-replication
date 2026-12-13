@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+print(qc.decompose())
+
+----- fix_description -----
+No fix needed. The code is already correct. The U1 gate is decomposed into U3 as expected.

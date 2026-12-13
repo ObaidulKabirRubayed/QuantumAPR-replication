@@ -1,0 +1,33 @@
+The bug is caused by the incorrect use of Qubits in the quantum gates. The mutation analysis results show that replacing Qubits with appropriate angles for the RX, RY, RZ, U1, and U3 gates would cause the test to pass.
+
+Therefore, the fixed code should be:
+
+---
+fixed_code:
+```python
+from qiskit import *
+
+qr = QuantumRegister(5,'qr')
+cr = ClassicalRegister(5, 'cr')
+ghz = QuantumCircuit(qr, cr)
+
+ghz.h(qr[0])
+ghz.cx(qr[0],qr[1])
+ghz.cx(qr[1],qr[2])
+ghz.cx(qr[2],qr[3])
+ghz.cx(qr[3],qr[4])
+ghz.barrier(qr)
+ghz.rz(pi/2,qr[0])
+ghz.ry(pi/2,qr[1])
+ghz.rz(pi/2,qr[2])
+ghz.ry(pi/2,qr[3])
+ghz.rz(pi/2,qr[4])
+ghz.measure(qr,cr)
+ghz.draw()
+
+sim_backend = BasicAer.get_backend('statevector_simulator')
+sim_result = execute(ghz, sim_backend).result()
+print(sim_result.get_statevector(0))
+```
+fix_description: Corrected the quantum gates to use appropriate angles.
+---

@@ -1,0 +1,1 @@
+Changed `print(qc.decompose())` to `print(qc.decompose().draw('text'))` to ensure the decomposed circuit is printed in a readable text format, avoiding the deprecation warning and matching the expected output.

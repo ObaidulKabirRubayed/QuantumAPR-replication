@@ -1,0 +1,10 @@
+---
+fixed_code:
+```python
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose())
+```
+fix_description: The bug is due to the deprecation of the `u1` method in Qiskit, which is decomposed into `U3`. The fix involves using the `p` method instead of `u1` to avoid the decomposition.
+---

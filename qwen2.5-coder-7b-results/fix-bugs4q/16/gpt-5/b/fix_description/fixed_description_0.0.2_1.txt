@@ -1,0 +1,1 @@
+The issue was that the statevector was being accessed with an index of 0, but the statevector is a single complex number, not a list of complex numbers. Therefore, the index should be removed when accessing the statevector.

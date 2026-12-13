@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create quantum and classical registers\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build the GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\nghz.barrier(qr)\n\n# ----- Statevector simulation (no measurements) -----\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nstatevector = sim_result.get_statevector()\nprint(statevector)\n\n# Optional: add measurement for later runs (does NOT affect the statevector above)\nghz.measure(qr, cr)\n```\nfix_description: Removed the measurement operations before running the statevector simulator. Measurements collapse the quantum state, causing the simulator to return an incorrect (mixed) result. By simulating the circuit without measurements, the correct GHZ statevector \\([0.7071…0, …, 0.7071]\\) is obtained. Additionally switched to the modern `Aer` provider for clarity."
+        }
+      ]
+    }
+  ]
+}

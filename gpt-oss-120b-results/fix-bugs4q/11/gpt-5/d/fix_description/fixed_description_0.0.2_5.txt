@@ -1,0 +1,1 @@
+Removed the in‑place `assign_parameters` call that bound the global‑phase parameter to a numeric value. By keeping the parameter unbound, it stays in `circuit.parameters` and `circuit.global_phase` remains the symbolic `Parameter(x)`, matching the expected behavior.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Create a quantum circuit with three qubits\nqc = QuantumCircuit(3)\n\n# Add a CNOT (CX) gate between qubit 0 (control) and qubit 1 (target).\n# The `label` and `ctrl_state` arguments are not supported by `cx`,\n# so they are omitted.\nqc.cx(0, 1)\n\n# Add a Toffoli (CCX) gate with qubits 0 and 1 as controls and qubit 2 as target.\n# The `label` and `ctrl_state` arguments are not supported by `ccx`,\n# so they are omitted as well.\nqc.ccx(0, 1, 2)\n```\nfix_description: Removed the unsupported `label` and `ctrl_state` keyword arguments from the `cx` and `ccx` gate calls, because these methods in Qiskit's `QuantumCircuit` do not accept those parameters. This prevents the `TypeError` and allows the circuit to be constructed correctly."
+        }
+      ]
+    }
+  ]
+}

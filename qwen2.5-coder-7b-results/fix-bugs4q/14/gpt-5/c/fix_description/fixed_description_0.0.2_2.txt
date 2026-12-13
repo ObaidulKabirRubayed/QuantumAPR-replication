@@ -1,0 +1,1 @@
+Changed the QASM simulator backend from 'qasm_simulator' to 'aer_simulator_statevector' to ensure consistent computation with the statevector method.

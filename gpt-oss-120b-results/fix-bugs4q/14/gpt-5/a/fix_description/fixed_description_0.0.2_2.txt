@@ -1,0 +1,1 @@
+The original code attempted to sample a non‑Hermitian observable directly, causing the QASM result to be zero. The fix splits the observable into its two Hermitian components (Z⊗I and Y⊗I), evaluates each component separately with `CircuitSampler`, and then combines the results classically. This yields QASM‑based expectation values that match the exact statevector evaluation.

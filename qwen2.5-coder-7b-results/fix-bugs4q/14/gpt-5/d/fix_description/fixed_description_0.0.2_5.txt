@@ -1,0 +1,1 @@
+Ensured compatibility with CircuitSampler by converting StateFn to CircuitOp.

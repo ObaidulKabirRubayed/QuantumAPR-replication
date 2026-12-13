@@ -1,0 +1,1 @@
+Replaced the deprecated `circuit.wait` call (which caused an AttributeError) with the current `circuit.delay` instruction, providing the same waiting functionality. Updated imports to only include needed Qiskit components. This resolves the "No decomposition rules defined for 'wait'" / missing attribute error and allows the circuit to execute correctly.

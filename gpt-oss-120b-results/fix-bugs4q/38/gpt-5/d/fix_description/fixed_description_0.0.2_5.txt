@@ -1,0 +1,1 @@
+Replaced the generic Aer backend with an `AerSimulator` configured for the *statevector* method, removed the unnecessary `shots` argument, and added explicit labels to each `save_statevector` call. This allows multiple statevector snapshots to be stored and retrieved without runtime errors. The snapshots are accessed via `result.data()` using the provided labels.

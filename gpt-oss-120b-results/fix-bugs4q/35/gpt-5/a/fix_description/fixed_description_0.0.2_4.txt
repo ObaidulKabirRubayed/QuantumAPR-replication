@@ -1,0 +1,1 @@
+Removed duplicate physical qubit assignments and limited the layout to only the logical qubits actually used in the calibration circuits (0, 1, 2). Providing a valid, one‑to‑one mapping prevents the `DAGCircuitError: 'not a DAG'` that arose when Qiskit attempted to build a DAG with an inconsistent layout. Also clarified imports and added comments for better readability.

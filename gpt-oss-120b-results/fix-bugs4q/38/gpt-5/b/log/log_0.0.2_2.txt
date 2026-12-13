@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\n# Create a 2-qubit quantum circuit\nq1 = QuantumCircuit(2)\n\n# Save the initial statevector with a unique label\nq1.save_statevector(label=\"statevector_initial\")\n\n# Apply a Hadamard gate on qubit 0 and save the new statevector\nq1.h(0)\nq1.save_statevector(label=\"statevector_after_h\")\n\n# Apply a CNOT gate and save the final statevector\nq1.cx(0, 1)\nq1.save_statevector(label=\"statevector_final\")\n\n# Run the circuit on the Aer simulator\nbackend = Aer.get_backend(\"aer_simulator\")\njob = execute(q1, backend=backend, shots=1024)\n\n# Retrieve the saved statevectors using their labels\nresult = job.result()\ninitial_state = result.get_statevector(\"statevector_initial\")\nstate_after_h = result.get_statevector(\"statevector_after_h\")\nfinal_state = result.get_statevector(\"statevector_final\")\n\n# Example: print the final statevector\nprint(\"Final statevector:\", final_state)\n```\nfix_description: Added unique labels to each `save_statevector` instruction to avoid duplicate keys, imported `Aer` and `execute` directly, and retrieved the saved statevectors using their labels from the result. This resolves the runtime error caused by duplicate snapshot keys."
+        }
+      ]
+    }
+  ]
+}

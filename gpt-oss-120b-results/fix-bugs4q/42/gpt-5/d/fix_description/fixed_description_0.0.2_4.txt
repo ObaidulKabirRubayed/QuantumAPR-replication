@@ -1,0 +1,1 @@
+Replaced the non‑existent `Result.get_data` method with the correct `Result.get_counts` API. The code now extracts measurement counts via `result.get_counts(qc)`, updates the accumulators using safe dictionary look‑ups, and passes the counts directly to `plot_histogram`. This resolves the AttributeError and aligns the code with the current Qiskit result handling interface.

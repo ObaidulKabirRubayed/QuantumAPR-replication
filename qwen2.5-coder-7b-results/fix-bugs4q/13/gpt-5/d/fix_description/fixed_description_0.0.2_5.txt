@@ -1,0 +1,1 @@
+The bug was caused by the `inner_level` not being converted to a gate before being appended to `outer_level`. This was fixed by using the `to_gate()` method to convert `inner_level` to a gate.

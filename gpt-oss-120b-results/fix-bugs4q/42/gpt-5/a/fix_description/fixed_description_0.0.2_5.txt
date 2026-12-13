@@ -1,0 +1,1 @@
+Replaced the deprecated `Result.get_data` call with the current `Result.get_counts` API. The new code safely extracts counts using `counts.get('binary_string', 0)` to avoid KeyError, updates the accumulation variables `n0` and `n1`, and passes the actual counts dictionary to `plot_histogram`. This resolves the `AttributeError: 'Result' object has no attribute 'get_data'`.

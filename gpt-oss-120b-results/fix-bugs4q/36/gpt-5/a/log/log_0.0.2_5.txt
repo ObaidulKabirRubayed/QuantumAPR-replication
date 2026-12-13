@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit, Aer, execute\n\n# Create a quantum register with one qubit\nqubit = QuantumRegister(1, \"qubit\")\ncircuit = QuantumCircuit(qubit)\n\n# Apply an X gate\ncircuit.x(qubit)\n\n# Use the supported `delay` instruction instead of the deprecated `wait`.\n# The `delay` instruction is ignored by the statevector simulator (acts like an\n# identity) but is a valid gate for all back‑ends.\ncircuit.delay(1, qubit)  # duration = 1 dt (the unit defaults to 'dt')\n\n# Apply an RX rotation\ncircuit.rx(3.1416, qubit)\n\n# Run the circuit on the statevector simulator\nbackend = Aer.get_backend(\"statevector_simulator\")\njob = execute(circuit, backend)\nresult = job.result()\n\n# Retrieve and print the statevector\noutputstate = result.get_statevector(circuit, decimals=3)\nprint(outputstate)\n```\nfix_description: Replaced the unsupported `circuit.wait` gate (which raises a NotImplementedError) with the supported `circuit.delay` instruction. `delay` is a valid gate for all back‑ends and is ignored by the statevector simulator, preserving the intended behavior without causing errors. Also cleaned up imports to only include necessary Qiskit symbols."
+        }
+      ]
+    }
+  ]
+}

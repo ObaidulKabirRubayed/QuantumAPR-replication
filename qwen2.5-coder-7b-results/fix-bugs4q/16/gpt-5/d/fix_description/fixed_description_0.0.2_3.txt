@@ -1,0 +1,1 @@
+The issue was caused by the quantum registers being passed as qubits directly to the gates instead of their indices. The corrected code passes the indices of the qubits to the gates, which is the expected behavior.

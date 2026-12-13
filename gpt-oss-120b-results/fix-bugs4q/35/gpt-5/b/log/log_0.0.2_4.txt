@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# ----------------------------------------------------------------------\n# Define a quantum register.  The name of the register is optional but\n# makes the circuit drawings clearer.\n# ----------------------------------------------------------------------\nqreg = qk.QuantumRegister(7, \"q\")\n\n# ----------------------------------------------------------------------\n# A *valid* initial layout is required when the circuits are transpiled.\n# Each virtual qubit must be mapped to a **unique** physical qubit.\n# Only the qubits that appear in the calibration circuits (0, 1, 2)\n# need to be included in the layout.\n# ----------------------------------------------------------------------\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n}\n\n# ----------------------------------------------------------------------\n# Generate the measurement‑calibration circuits for the three qubits.\n# ----------------------------------------------------------------------\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel=\"mcal\"\n)\n\nprint(meas_calibs[0])\n\n# ----------------------------------------------------------------------\n# Transpile the calibration circuits using the (now correct) layout.\n# ----------------------------------------------------------------------\ntranspiled_calibs = qk.compiler.transpile(meas_calibs, initial_layout=layout)\n\nprint(transpiled_calibs[0])\n```\nfix_description: Fixed the `initial_layout` dictionary by removing duplicate physical‑qubit assignments and limiting the layout to the qubits actually used in the calibration circuits (0, 1, 2). This provides a one‑to‑one mapping required by Qiskit’s transpiler, eliminating the “not a DAG” error."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Converted the nested `QuantumCircuit` objects to gates using `.to_gate()` before appending them. The inner circuit is turned into a gate so it can be inserted into the outer circuit, and the outer circuit is also converted to a gate before calling `.control()`. This resolves the QiskitError that arose from trying to control a circuit containing another circuit.

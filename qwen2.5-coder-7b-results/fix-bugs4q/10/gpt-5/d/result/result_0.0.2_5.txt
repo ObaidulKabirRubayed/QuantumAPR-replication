@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+qc.decompose()
+print(qc.decompose())
+
+----- fix_description -----
+The expected behavior is not specified, but based on the mutation analysis result, it seems that the U1 gate is not being decomposed as intended. Adding an explicit decomposition step might help.

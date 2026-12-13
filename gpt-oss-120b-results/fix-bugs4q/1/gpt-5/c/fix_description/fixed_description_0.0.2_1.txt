@@ -1,0 +1,1 @@
+Removed the unsupported `label` and `ctrl_state` keyword arguments from the `cx` and `ccx` gate calls, because these methods in Qiskit's `QuantumCircuit` do not accept those parameters. This prevents the `TypeError` and allows the circuit to be constructed correctly.

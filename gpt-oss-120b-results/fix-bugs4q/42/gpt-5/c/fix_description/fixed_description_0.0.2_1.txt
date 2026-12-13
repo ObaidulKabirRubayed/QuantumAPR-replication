@@ -1,0 +1,1 @@
+Replaced the deprecated and nonexistent `Result.get_data` call with the correct `Result.get_counts` method. Extracted the measurement counts safely using `dict.get` to avoid KeyError, and updated the aggregation of `n0` and `n1` accordingly. This resolves the AttributeError and aligns the code with the current Qiskit API.

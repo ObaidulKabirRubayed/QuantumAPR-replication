@@ -1,0 +1,1 @@
+Replaced the list‑based `measure` call with explicit per‑qubit measurements (`qc.measure(qubit, classical)`) to ensure the intended permutation of qubits to classical bits is respected. Also clarified imports and backend selection for the Aer simulator. This yields the correct count `{'010': 1}` instead of an order‑independent result.

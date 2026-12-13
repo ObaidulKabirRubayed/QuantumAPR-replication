@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock import FakeAlmaden\n\n# Define a symbolic phase parameter.\nphase = Parameter('phase')\n\n# Directly create a ScheduleBlock and add the parametric ShiftPhase instruction.\n# Using ``pulse.build`` with a mock backend discards the instruction because\n# frame‑change parametrization is not supported for that backend.\nphase_test_sched = pulse.ScheduleBlock(name=\"phase_test_sched\")\nphase_test_sched += pulse.ShiftPhase(phase, pulse.DriveChannel(0))\n\n# The instructions now contain the expected ShiftPhase instruction.\n# (In a test environment the tuple can be accessed directly:\n#   phase_test_sched.instructions)\n```\nfix_description: Replaced the ``pulse.build`` context (which drops parametric ShiftPhase on the mock backend) with an explicit ``ScheduleBlock`` and manually added the ``ShiftPhase`` instruction. This ensures the schedule retains the symbolic instruction, satisfying the expected test output."
+        }
+      ]
+    }
+  ]
+}

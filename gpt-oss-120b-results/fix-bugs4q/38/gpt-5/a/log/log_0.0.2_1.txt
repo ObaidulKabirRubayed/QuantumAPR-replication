@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\n# Create a 2‑qubit circuit and store intermediate statevectors\nq1 = QuantumCircuit(2)\nq1.save_statevector()          # initial state\nq1.h(0)\nq1.save_statevector()          # after Hadamard\nq1.cx(0, 1)\nq1.save_statevector()          # after CNOT (final state)\n\n# Use the AerSimulator backend (the modern import for Aer)\nbackend = AerSimulator()\njob = backend.run(q1, shots=1024)\n\n# Retrieve the final statevector\nresult = job.result()\nstatevectors = result.get_statevector()\n```\nfix_description: Replaced the outdated `from qiskit import *` and `Aer.get_backend` usage with the correct modern imports (`QuantumCircuit` from `qiskit` and `AerSimulator` from `qiskit_aer`). The simulator is now instantiated directly, and the circuit is executed via `backend.run`. This resolves the runtime error caused by the missing `Aer` object and aligns the code with current Qiskit/Aer APIs while preserving the intended saving of multiple statevectors."
+        }
+      ]
+    }
+  ]
+}

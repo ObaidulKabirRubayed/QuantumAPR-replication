@@ -1,0 +1,1 @@
+Removed the call to `.decompose()`, which automatically expanded the U1 gate into a U3 gate. Now the circuit is printed in its original form, preserving the U1 gate as intended.

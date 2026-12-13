@@ -1,0 +1,1 @@
+Removed the measurement operations before running the statevector simulator. Measuring collapses the quantum state, so the simulator returned an incorrect (collapsed) statevector. By omitting the measurement (or measuring only after the statevector is obtained), the circuit now correctly yields the GHZ superposition with amplitudes ≈ 0.70710678 on |00000⟩ and |11111⟩. ---

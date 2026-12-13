@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(1)\nqc.p(0.24, 0)  # Phase gate equivalent to the former U1 gate\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` method with the modern `p` (phase) gate, which is the correct way to express a U1 rotation in recent Qiskit versions. This resolves the attribute error and ensures the gate is properly decomposed (into U3) when `decompose()` is called.\n---"
+        }
+      ]
+    }
+  ]
+}

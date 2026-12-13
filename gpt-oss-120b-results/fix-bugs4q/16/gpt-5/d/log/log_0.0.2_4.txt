@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit, BasicAer, execute\n\n# Create quantum and classical registers\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build a 5‑qubit GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\nghz.barrier(qr)\n\n# ----- Statevector simulation (measurements must be omitted) -----\nsim_backend = BasicAer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nstatevector = sim_result.get_statevector()\nprint(statevector)\n\n# Add measurements only after the statevector has been obtained (optional)\nghz.measure(qr, cr)\nghz.draw()\n```\nfix_description: Removed the measurement operations before running the statevector simulator. Measurements collapse the quantum state, causing the simulator to return an incorrect (post‑measurement) state. By executing the circuit without measurements, the simulator correctly returns the GHZ superposition \\(|00000⟩ + |11111⟩\\). Measurements are added only after the statevector has been retrieved, preserving the intended behavior."
+        }
+      ]
+    }
+  ]
+}

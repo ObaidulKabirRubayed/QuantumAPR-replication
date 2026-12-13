@@ -1,0 +1,1 @@
+Adjusted the subcircuit `circ` so that the control qubit is the first qubit (index 0) and the two target qubits are indices 1 and 2. This aligns the operator’s qubit ordering with the mapping used when appending it to the larger 4‑qubit circuit, fixing the mismatch that produced an incorrect unitary matrix.

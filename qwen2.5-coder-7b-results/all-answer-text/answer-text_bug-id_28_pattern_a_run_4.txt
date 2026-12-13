@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+circuit = QuantumCircuit(1)
+circuit.i(0)
+print(circuit)
+```
+fix_description: Replaced `iden` with `i` as the `iden` attribute has been renamed in the Qiskit library.
+---

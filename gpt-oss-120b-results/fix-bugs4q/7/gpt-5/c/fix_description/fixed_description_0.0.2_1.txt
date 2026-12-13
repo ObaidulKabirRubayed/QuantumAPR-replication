@@ -1,0 +1,1 @@
+Fixed the wire‑shuffling bug by correctly ordering the target qubits when constructing the uncontrolled DAG. The target qubits are now sorted by register name and index before being added to the DAG, ensuring the substituted circuit preserves the original GHZ qubit ordering. Also removed the duplicate DAG creation and guaranteed `unctl_dag` is always defined before use.

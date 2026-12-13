@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\n# Define a parameter that we want to use for the phase shift.\nphase = Parameter('phase')\n\n# `ShiftPhase` (a frame‑change instruction) does not support parametrization.\n# Use `SetPhase`, which *does* accept a ParameterExpression, to achieve the\n# same effect while keeping the schedule printable.\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.SetPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains a single `SetPhase` instruction parameterized by `phase`.\nphase_test_sched.instructions  # (SetPhase(...),)\n```\nfix_description: Replaced the unsupported `ShiftPhase` instruction (which cannot take a Parameter) with `SetPhase`, which accepts a `ParameterExpression`. This enables the schedule to contain a phase‑setting instruction parameterized by `phase` without raising the “Frame change parametrization is not supported.” error.\n---"
+        }
+      ]
+    }
+  ]
+}

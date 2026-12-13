@@ -1,0 +1,1 @@
+Removed the measurement operation before executing the circuit on the statevector simulator. Measuring collapses the GHZ superposition, causing the simulator to return a basis state instead of the correct |00000⟩ + |11111⟩ superposition. By omitting the measurement (and using Aer’s statevector backend), the circuit now yields the expected GHZ statevector.

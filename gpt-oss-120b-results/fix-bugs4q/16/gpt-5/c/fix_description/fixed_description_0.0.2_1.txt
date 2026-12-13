@@ -1,0 +1,1 @@
+Removed the premature measurement of the qubits, which collapsed the GHZ superposition to a single basis state. By omitting `ghz.measure(qr, cr)` before simulation, the statevector simulator now returns the correct GHZ state `[0.70710678+0.j, ..., 0.70710678+0.j]` as expected.

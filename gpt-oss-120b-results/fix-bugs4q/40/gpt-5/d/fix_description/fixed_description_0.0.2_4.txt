@@ -1,0 +1,1 @@
+Replaced incorrect `qc.initialize(0,0)` calls with proper state preparation. The circuit now resets both qubits to |0⟩ and applies an X gate to the second qubit to obtain the |0⟩⊗|1⟩ state. This resolves the “Invalid qobj 'initialize' instruction” error and correctly sets the intended initial quantum state.

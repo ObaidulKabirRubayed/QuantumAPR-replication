@@ -1,0 +1,1 @@
+Changed the measurement mapping to `[0, 1, 2] -> [1, 0, 2]` so that the flipped qubit (0) is recorded in classical bit 1. This produces the expected count `{'010': 1}` instead of `{'001': 1}`.

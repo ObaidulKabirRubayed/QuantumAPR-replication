@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` call (e.g., "sv_initial", "sv_after_h", "sv_final") to avoid the duplicate‑key error, imported only the needed Qiskit symbols, and retrieved the saved statevectors from the snapshot data in the simulation result. This allows saving and accessing multiple statevectors from a single circuit.

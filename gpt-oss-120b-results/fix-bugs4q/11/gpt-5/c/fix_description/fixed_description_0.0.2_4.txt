@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that replaced the symbolic parameter `x` with a numeric value, ensuring that `x` remains in the circuit's `ParameterView` and that `circuit.global_phase` stays as the Parameter `x` rather than the float `0.001`. This aligns the output with the expected behavior.

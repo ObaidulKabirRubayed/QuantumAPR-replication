@@ -1,0 +1,1 @@
+Changed the order of operators in the observable to ensure it is Hermitian.

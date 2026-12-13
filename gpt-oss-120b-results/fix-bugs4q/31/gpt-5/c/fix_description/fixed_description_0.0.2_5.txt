@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[2, 1, 0]` for the classical bits, correcting the reversed bit‑string order so the result now appears as `'110'` instead of `'011'`. This aligns the output with the expected behavior.

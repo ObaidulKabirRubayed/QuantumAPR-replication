@@ -1,0 +1,1 @@
+Removed the measurement operations from the circuit before running the statevector simulator (measurements collapse the quantum state and are not supported by the statevector backend). Also switched to the modern `Aer` provider instead of the deprecated `BasicAer`. This yields the correct GHZ statevector with amplitudes only on |00000⟩ and |11111⟩.

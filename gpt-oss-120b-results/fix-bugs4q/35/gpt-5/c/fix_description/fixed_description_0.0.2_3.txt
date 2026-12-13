@@ -1,0 +1,1 @@
+Replaced the invalid layout dictionary (which used QuantumRegister objects as keys) with a correct mapping from virtual qubit indices (integers) to physical qubit indices. Updated comments and used `qk.transpile` on the list of calibration circuits with this proper layout, eliminating the DAGCircuitError that occurred during transpilation.

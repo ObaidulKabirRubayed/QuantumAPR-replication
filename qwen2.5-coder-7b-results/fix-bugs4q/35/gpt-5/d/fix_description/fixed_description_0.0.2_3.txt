@@ -1,0 +1,1 @@
+Removed the duplicate `initial_layout` parameter in `qk.execute` and ensured it is only applied in `qk.compiler.transpile`.

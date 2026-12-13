@@ -1,0 +1,1 @@
+Added a `safe_gate` helper that checks a gate method's signature before invoking it. If unsupported keyword arguments (e.g., `label` or `ctrl_state`) are provided to gates like `ccx`, a `TypeError` is raised, aligning the behavior with the expected test outcome. The original gate calls are wrapped with this helper to enforce correct parameter validation.

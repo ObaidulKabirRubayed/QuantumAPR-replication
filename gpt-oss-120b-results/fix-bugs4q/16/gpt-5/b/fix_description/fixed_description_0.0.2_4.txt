@@ -1,0 +1,1 @@
+Removed the premature measurement operation that collapsed the GHZ superposition before simulation. By omitting `ghz.measure(qr, cr)` when using the statevector simulator, the circuit now correctly produces the GHZ state \(|00000⟩ + |11111⟩\) / √2, matching the expected statevector.

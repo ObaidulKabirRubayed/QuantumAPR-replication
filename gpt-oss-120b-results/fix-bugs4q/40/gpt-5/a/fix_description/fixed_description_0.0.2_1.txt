@@ -1,0 +1,1 @@
+Replaced incorrect calls to `qc.initialize(0,0)` with proper statevector initializations (`[1,0]` for |0⟩ and `[0,1]` for |1⟩) and specified the correct target qubits. This resolves the “Invalid qobj 'initialize' instruction (\"params\" is incorrect length)” error and correctly prepares the desired quantum state.

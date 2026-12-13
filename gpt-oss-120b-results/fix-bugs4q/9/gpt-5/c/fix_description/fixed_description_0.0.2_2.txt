@@ -1,0 +1,1 @@
+Replaced the direct `phase` argument with `pulse.ParametricValue(phase)` in the `ShiftPhase` instruction so that the scheduler accepts a symbolic parameter, fixing the “Frame change parametrization is not supported” error and making the test pass.

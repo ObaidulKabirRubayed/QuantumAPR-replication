@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that bound the symbolic parameter `x` to a numeric value. Binding removes `x` from `circuit.parameters` and converts `circuit.global_phase` to a float, which caused the missing `Parameter(x)` in the output. By keeping `x` unbound, the parameter view correctly includes `Parameter(x)` and the global phase remains the symbolic parameter.

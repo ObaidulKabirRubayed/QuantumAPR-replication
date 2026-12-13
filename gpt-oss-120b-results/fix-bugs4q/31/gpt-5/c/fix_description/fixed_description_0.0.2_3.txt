@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to account for Qiskit's little‑endian bitstring ordering. By measuring qubits `[0, 1, 2]` into classical bits `[2, 1, 0]` the resulting counts now use the expected ordering, producing the bitstring `'110'` instead of the reversed `'011'`. This resolves the test failure.

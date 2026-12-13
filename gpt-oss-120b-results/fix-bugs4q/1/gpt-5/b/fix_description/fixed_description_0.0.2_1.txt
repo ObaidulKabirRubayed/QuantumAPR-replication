@@ -1,0 +1,1 @@
+Removed the unsupported `label` and `ctrl_state` keyword arguments from the `ccx` method call, because `QuantumCircuit.ccx` does not accept these parameters. The `cx` call remains unchanged as it supports both arguments. This prevents the `TypeError` and allows the script to run successfully.

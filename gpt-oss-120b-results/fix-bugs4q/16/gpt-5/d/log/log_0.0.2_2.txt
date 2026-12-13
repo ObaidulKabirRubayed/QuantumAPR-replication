@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create a 5‑qubit GHZ circuit\nqr = QuantumRegister(5, \"qr\")\ncr = ClassicalRegister(5, \"cr\")\nghz = QuantumCircuit(qr, cr)\n\n# Prepare the GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\n\n# No measurement here – measuring would collapse the superposition,\n# and the statevector obtained afterwards would be the post‑measurement state.\n# The measurement can be added later if a classical result is needed.\n\n# Simulate with the statevector simulator\nsim_backend = Aer.get_backend(\"statevector_simulator\")\nsim_result = execute(ghz, sim_backend).result()\nprint(sim_result.get_statevector())\n```\nfix_description: Removed the measurement operation before running the statevector simulator. Measuring the circuit collapses the quantum state, so the simulator returned a post‑measurement state instead of the intended GHZ superposition. By omitting the measurement (or placing it after the simulation), the statevector returned matches the expected GHZ state. Additionally, switched to the modern `Aer` backend import for clarity."
+        }
+      ]
+    }
+  ]
+}

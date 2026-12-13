@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit, Aer, execute\n\n# Create a single-qubit quantum register and circuit\nqubit = QuantumRegister(1, 'qubit')\ncircuit = QuantumCircuit(qubit)\n\n# Apply an X gate\ncircuit.x(qubit)\n\n# Insert a delay (the modern replacement for the deprecated 'wait' gate)\n# Here the delay is 1 microsecond (1e-6 seconds)\ncircuit.delay(1e-6, qubits=qubit, unit='s')\n\n# Apply an Rx rotation of π radians\ncircuit.rx(3.1416, qubit)\n\n# Run the circuit on the statevector simulator\nbackend = Aer.get_backend('statevector_simulator')\njob = execute(circuit, backend)\nresult = job.result()\noutputstate = result.get_statevector(circuit, decimals=3)\nprint(outputstate)\n```\nfix_description: Replaced the deprecated and unsupported `circuit.wait` call with the modern `circuit.delay` instruction (which accepts a duration and unit). Updated imports to only required Qiskit components, removing the erroneous simulator extensions import that caused the AttributeError. This resolves the \"No attribute 'wait'\" and \"No decomposition rules defined for 'wait'\" errors."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[0,1,2] -> [2,1,0]` so that the output bit‑string follows the expected order ('110' instead of the reversed '011') caused by Qiskit's big‑endian representation. This resolves the test failure.

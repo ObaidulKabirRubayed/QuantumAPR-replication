@@ -1,0 +1,1 @@
+Ensured the observable is Hermitian by taking the conjugate transpose.

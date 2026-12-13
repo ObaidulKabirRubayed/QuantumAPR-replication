@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` method with the modern `p` (phase) gate and removed the unnecessary `decompose()` call. This prevents the automatic conversion of U1 into a U3 gate and aligns the code with current Qiskit best practices.

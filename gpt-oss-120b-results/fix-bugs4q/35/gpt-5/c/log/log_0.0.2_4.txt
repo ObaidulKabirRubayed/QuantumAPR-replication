@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Create a quantum register with 7 qubits\nqreg = qk.QuantumRegister(7, \"q\")\n\n# Map each *virtual* qubit to a distinct *physical* qubit.\n# The original code mapped qreg[0] and qreg[5] to the same physical qubit (12),\n# which creates an invalid layout and leads to the \"not a DAG\" error.\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    qreg[3]: 17,\n    qreg[4]: 14,\n    qreg[5]: 15,  # <-- changed to a free physical qubit\n    qreg[6]: 6,\n}\n\n# Generate measurement‑calibration circuits for qubits 0, 1, and 2.\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel=\"mcal\"\n)\n\n# Transpile the calibration circuits using the explicit, valid layout.\n# Using a layout with unique physical qubits prevents the DAG cycle error.\ntranspiled_calibs = qk.transpile(meas_calibs, initial_layout=layout)\n\nprint(transpiled_calibs[0])\n```\nfix_description: Fixed the “not a DAG” error by providing a valid initial_layout. The original layout assigned two virtual qubits (qreg[0] and qreg[5]) to the same physical qubit, creating an illegal mapping that caused the transpiler to generate a cyclic DAG. The layout now maps each virtual qubit to a unique physical qubit, and the code uses `qk.transpile` with this corrected layout. This resolves the DAGCircuitError."
+        }
+      ]
+    }
+  ]
+}

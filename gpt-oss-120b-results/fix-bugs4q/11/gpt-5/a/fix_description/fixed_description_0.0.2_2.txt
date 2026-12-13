@@ -1,0 +1,1 @@
+Removed the call that bound the global‑phase parameter (`assign_parameters`) because it replaced the `Parameter` with a concrete float, causing the parameter to disappear from `circuit.parameters` and `global_phase` to show a numeric value. By keeping the parameter unbound, the circuit correctly reports `Parameter(x)` in its parameter view and `x` as the global phase.

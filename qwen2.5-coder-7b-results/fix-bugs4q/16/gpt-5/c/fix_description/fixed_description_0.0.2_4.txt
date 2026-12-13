@@ -1,0 +1,1 @@
+The `Statevector` class from `qiskit.quantum_info` was used to correctly format the statevector output.

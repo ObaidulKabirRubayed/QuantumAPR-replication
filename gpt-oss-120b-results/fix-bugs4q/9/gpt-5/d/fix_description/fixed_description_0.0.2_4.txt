@@ -1,0 +1,1 @@
+Replaced the unsupported `pulse.ShiftPhase` (frame change) with `pulse.SetPhase`, which allows the phase instruction to be parameterized. Added comments explaining the limitation and the change, ensuring the schedule returns an instruction that carries the `phase` Parameter.

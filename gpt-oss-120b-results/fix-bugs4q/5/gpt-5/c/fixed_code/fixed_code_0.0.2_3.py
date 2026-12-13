@@ -1,0 +1,12 @@
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+# Use the class method to construct the circuit directly from the QASM string
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print(qc.qasm())
+

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Define a quantum register for the *actual* experiment (not used directly in the calibration circuits)\nqreg = qk.QuantumRegister(7)\n\n# ----------------------------------------------------------------------\n# Define the physical qubits that will host each logical qubit when the\n# calibration circuits are transpiled.  The circuits returned by\n# `complete_meas_cal` contain **their own** quantum registers whose qubits\n# are indexed by integers (0, 1, 2 …).  Therefore the layout must map those\n# integer indices to the desired physical qubits, *not* the Qiskit Qubit\n# objects from `qreg`.\n# ----------------------------------------------------------------------\nlayout = {0: 12,   # logical qubit 0 → physical qubit 12\n          1: 11,   # logical qubit 1 → physical qubit 11\n          2: 13}   # logical qubit 2 → physical qubit 13\n\n########## error mitigation ##########\n# Generate measurement calibration circuits for the three logical qubits.\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal')\n\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits using the correctly‑specified layout.\n# The layout now references the integer‑indexed qubits that actually appear in\n# each calibration circuit, eliminating the “not a DAG” error.\ntranspiled_calibs = qk.compiler.transpile(meas_calibs, initial_layout=layout)\n\n# (Optional) you can now execute the transpiled circuits on a backend, e.g.:\n# backend = qk.Aer.get_backend('qasm_simulator')\n# job = qk.execute(transpiled_calibs, backend=backend, shots=1024)\n```\nfix_description: Replaced the original layout that incorrectly used `QuantumRegister` qubit objects (which do not belong to the calibration circuits) with a layout that maps the integer‑indexed logical qubits of the calibration circuits to the desired physical qubits. This correct mapping prevents the DAG construction error (`'not a DAG'`) when transpiling the measurement calibration circuits. Additionally, clarified comments and removed the unused import wildcard."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute, Aer\nfrom qiskit.visualization import plot_histogram\n\n# Use Aer's qasm_simulator\nsimulator = Aer.get_backend('qasm_simulator')\n\n# Create a Quantum Circuit acting on the q register\ncircuit = QuantumCircuit(3, 3)\n\n# Add a X gate on qubit 0\ncircuit.x(0)\n\n# Add a CX (CNOT) gate on control qubit 0 and target qubit 1\ncircuit.cx(0, 1)\n\ncircuit.barrier()\n# Map the quantum measurement to the classical bits\ncircuit.measure([0, 1, 2], [2, 1, 0])\n\n# Execute the circuit on the qasm simulator\njob = execute(circuit, simulator, shots=1000)\n\n# Grab results from the job\nresult = job.result()\n\n# Returns counts\ncounts = result.get_counts(circuit)\nprint(\"\\nTotal count:\", counts)\n\n# Draw the circuit\ncircuit.draw()\n```\nfix_description: Reversed the measurement order to match the expected result.\n---"
+        }
+      ]
+    }
+  ]
+}

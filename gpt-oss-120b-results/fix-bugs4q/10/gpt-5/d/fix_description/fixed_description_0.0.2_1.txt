@@ -1,0 +1,1 @@
+Removed the call to `decompose()`, which automatically expands a `U1` gate into its `U3` definition. By printing the circuit directly, the original `U1` gate is retained, matching the intended behavior. Also switched to an explicit import of `QuantumCircuit` for clarity.

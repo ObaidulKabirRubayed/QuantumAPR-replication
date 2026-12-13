@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` method with the modern `p` (phase) gate, which is the correct way to express a U1 rotation in recent Qiskit versions. This resolves the attribute error and ensures the gate is properly decomposed (into U3) when `decompose()` is called.

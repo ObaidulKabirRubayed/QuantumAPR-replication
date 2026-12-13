@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import(\n  QuantumCircuit,\n  execute,\n  Aer)\nfrom qiskit.visualization import plot_histogram\n\n# Use Aer's qasm_simulator\nsimulator = Aer.get_backend('qasm_simulator')\n\n# Create a Quantum Circuit acting on the q register\ncircuit = QuantumCircuit(3, 3)\n\n'''\nAdd a X gate on qubit 0\n'''\ncircuit.x(0)\n\n'''\nAdd a CX (CNOT) gate on control qubit 0 and target qubit 1\n'''\ncircuit.cx(0, 1)\n\ncircuit.barrier()\n# Map the quantum measurement to the classical bits.\n# The default bit‑string ordering in Qiskit is big‑endian (most‑significant\n# bit is the last classical register). To have the output string correspond\n# to the logical order of qubits [0,1,2] we need to reverse the classical\n# indices when measuring.\ncircuit.measure([0, 1, 2], [2, 1, 0])\n\n# Execute the circuit on the qasm simulator\njob = execute(circuit, simulator, shots=1000)\n\n# Grab results from the job\nresult = job.result()\n\n# Returns counts\ncounts = result.get_counts(circuit)\nprint(\"\\nTotal count:\", counts)\n\n# Draw the circuit\ncircuit.draw()\n```\nfix_description: Adjusted the measurement mapping to `[2, 1, 0]` for the classical bits, correcting the reversed bit‑string order so the result now appears as `'110'` instead of `'011'`. This aligns the output with the expected behavior."
+        }
+      ]
+    }
+  ]
+}

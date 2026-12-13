@@ -1,0 +1,1 @@
+Replaced `QasmSimulator()` with `Aer.get_backend('qasm_simulator')` to ensure compatibility with the current Qiskit versions.

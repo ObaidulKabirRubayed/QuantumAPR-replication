@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\n# Create a 5‑qubit register and a corresponding classical register\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build the GHZ state: put qubit 0 into superposition and entangle the rest with CNOTs\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\n\n# Optional barrier for readability (does not affect the state)\nghz.barrier(qr)\n\n# -------------------------------------------------------------------------\n# NOTE: Measuring the qubits *before* obtaining the statevector collapses the\n# superposition and yields a deterministic basis state (|11111⟩ in this case).\n# To obtain the correct GHZ statevector we must **not** include the measurement\n# operation in the circuit that is executed on the statevector simulator.\n# -------------------------------------------------------------------------\n\n# ghz.measure(qr, cr)   # <-- removed to preserve the GHZ superposition\n\n# Visualise the circuit (optional)\nghz.draw()\n\n# Run the circuit on the statevector simulator\nsim_backend = BasicAer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\n\n# Print the resulting statevector\nprint(sim_result.get_statevector())\n```\nfix_description: Removed the premature measurement of the qubits, which collapsed the GHZ superposition to a single basis state. By omitting `ghz.measure(qr, cr)` before simulation, the statevector simulator now returns the correct GHZ state `[0.70710678+0.j, ..., 0.70710678+0.j]` as expected."
+        }
+      ]
+    }
+  ]
+}

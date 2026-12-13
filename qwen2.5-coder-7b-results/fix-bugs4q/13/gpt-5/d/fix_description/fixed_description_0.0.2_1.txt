@@ -1,0 +1,1 @@
+Changed `inner_level` to a gate by using `inner_level.to_gate()` before appending it to `outer_level`.

@@ -1,0 +1,1 @@
+Replaced the deprecated `u1` method with an explicit `U1Gate` appended to the circuit. This prevents automatic decomposition into a `U3` gate, ensuring the circuit retains a `U1` gate representation as required by the test.---

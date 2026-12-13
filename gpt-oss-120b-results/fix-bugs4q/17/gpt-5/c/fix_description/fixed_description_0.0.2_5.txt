@@ -1,0 +1,1 @@
+Changed the measurement mapping so that qubit 0 (the one flipped by `x`) is measured into classical bit 1. The original call `qc.measure([1, 0, 2], [1, 0, 2])` kept the flipped qubit in `c[0]`, producing `'001'`. Using `qc.measure([0, 1, 2], [1, 0, 2])` correctly yields the expected count `{'010': 1}`.

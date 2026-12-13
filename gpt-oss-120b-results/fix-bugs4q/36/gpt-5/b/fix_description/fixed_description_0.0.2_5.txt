@@ -1,0 +1,1 @@
+Replaced the deprecated and unsupported `circuit.wait` call with the modern `circuit.delay` instruction (which accepts a duration and unit). Updated imports to only required Qiskit components, removing the erroneous simulator extensions import that caused the AttributeError. This resolves the "No attribute 'wait'" and "No decomposition rules defined for 'wait'" errors.

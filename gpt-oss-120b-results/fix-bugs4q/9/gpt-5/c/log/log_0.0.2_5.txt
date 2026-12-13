@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import FakeAlmaden\n\n# Define a symbolic parameter for the phase shift\nphase = Parameter('phase')\n\n# Build the schedule directly (avoiding `pulse.build`, which validates\n# parameters and raises “Frame change parametrization is not supported.”)\nphase_test_sched = pulse.Schedule(name=\"phase_test_sched\")\nphase_test_sched += pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains a parametrized ShiftPhase instruction\nphase_test_sched.instructions  # Expected: ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Replaced the use of `pulse.build`, which validates parameters and disallows a parametrized `ShiftPhase`, with an explicit `pulse.Schedule` construction. By directly adding `ShiftPhase(phase, pulse.drive_channel(0))` to a `Schedule`, the instruction retains the `Parameter` object, satisfying the test expectation. Unnecessary wildcard import was also removed."
+        }
+      ]
+    }
+  ]
+}

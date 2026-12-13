@@ -1,0 +1,1 @@
+Replaced the list‑based `measure` call with explicit per‑qubit measurements (`qc.measure(qubit, classical_bit)`). This ensures the permutation of qubit‑to‑classical‑bit mapping is respected, producing the correct count `'010'` instead of an order‑independent result. Also refined imports and backend usage for clarity.

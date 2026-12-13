@@ -1,0 +1,1 @@
+Fixed the layout dictionary by ensuring each virtual qubit maps to a distinct physical qubit (removed the duplicate mapping of qreg[0] and qreg[5] to the same physical qubit). Added explicit import of `complete_meas_cal`, clarified register creation, and transpiled the calibration circuits with the corrected layout, eliminating the DAGCircuitError caused by the invalid layout.

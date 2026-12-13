@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate before appending it to `outer_level`, and then converted `outer_level` itself to a gate before calling `.control()`. This ensures all sub‑circuits are gate instructions, allowing the creation of a controlled unitary without needing to decompose the circuit first.

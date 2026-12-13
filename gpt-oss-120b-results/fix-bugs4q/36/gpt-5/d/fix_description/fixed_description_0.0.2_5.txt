@@ -1,0 +1,1 @@
+Replaced the deprecated and unsupported `wait` gate with the modern `delay` instruction, removed unnecessary imports, and kept the rest of the circuit unchanged. This resolves the `NotImplementedError: ('No decomposition rules defined for ', 'wait')` raised by the simulator.

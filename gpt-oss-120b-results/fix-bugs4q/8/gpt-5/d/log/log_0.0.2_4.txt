@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\n# Build the 3‑qubit unitary where the first qubit is the control\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 0, 1)   # control = qubit 0, target = qubit 1\ncirc.crz(pi/4, 0, 2)   # control = qubit 0, target = qubit 2\nU = Operator(circ)\n\n# Larger circuit (4 qubits) where the control is qae[0] and the targets are reg_b[0], reg_b[1]\nqae = QuantumRegister(2, 'qae')\nreg_b = QuantumRegister(2, 'b')\nqc = QuantumCircuit(qae, reg_b)\nqc.append(U, [qae[0], reg_b[0], reg_b[1]])\n\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\nqc.draw('mpl')\n```\nfix_description: Corrected the ordering of control and target qubits when constructing the 3‑qubit sub‑circuit. The original code applied `crz` with the control on the third qubit, which mismatched the intended mapping when the sub‑circuit was appended to the larger 4‑qubit circuit. By making the first qubit the control (`crz(..., 0, ...)`) the unitary now matches the desired behavior, yielding consistent results between the two implementation methods."
+        }
+      ]
+    }
+  ]
+}

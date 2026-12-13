@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister\nfrom qiskit.quantum_info import Operator\nfrom math import pi\nimport numpy as np\n\n# ------------------------------------------------------------\n# 1. Build the 3‑qubit unitary using the desired CRZ gates.\n#    In this circuit the qubit ordering is:\n#    [target0 (q0), target1 (q1), control (q2)].\n# ------------------------------------------------------------\ncirc = QuantumCircuit(3)\ncirc.crz(pi / 2, 2, 0)   # control = qubit 2, target = qubit 0\ncirc.crz(pi / 4, 2, 1)   # control = qubit 2, target = qubit 1\nU = Operator(circ)\n\n# ------------------------------------------------------------\n# 2. Create a larger 4‑qubit circuit (2 qubits for qae and 2 for b).\n# ------------------------------------------------------------\nqae = QuantumRegister(2, \"qae\")\nreg_b = QuantumRegister(2, \"b\")\nqc = QuantumCircuit(qae, reg_b)\n\n# ------------------------------------------------------------\n# 3. Append the 3‑qubit unitary to the appropriate qubits.\n#    The order of qubits supplied to ``append`` must match the\n#    order used when the Operator was created.\n#    Original order: [target0, target1, control]\n#    Desired mapping: target0 → reg_b[0],\n#                     target1 → reg_b[1],\n#                     control → qae[0]\n# ------------------------------------------------------------\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\n\n# ------------------------------------------------------------\n# 4. Get the full 4‑qubit unitary and print it.\n# ------------------------------------------------------------\nfull_U = Operator(qc)\nprint(np.round(full_U.data, 1))\n\n# Optional: visualise the circuit\nqc.draw(\"mpl\")\n```\nfix_description: The unitary `U` was appended to the 4‑qubit circuit with an incorrect qubit ordering, causing a mismatch between the intended and actual operation. The fix reorders the qubits when calling `qc.append` to match the original order used to build `U` (target0, target1, control), i.e., `[reg_b[0], reg_b[1], qae[0]]`. This aligns the unitary’s control and target qubits correctly, making the two implementation methods produce the same result."
+        }
+      ]
+    }
+  ]
+}

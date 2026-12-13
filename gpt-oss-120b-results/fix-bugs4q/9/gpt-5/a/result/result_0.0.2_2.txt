@@ -1,0 +1,18 @@
+----- fixed_code -----
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import FakeAlmaden
+
+# Define a symbolic parameter for the phase shift
+phase = Parameter('phase')
+
+# Build the schedule on the fake backend using a parametric instruction
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    # ParametricShiftPhase supports a Parameter object, while ShiftPhase does not
+    pulse.ParametricShiftPhase(phase, pulse.drive_channel(0))
+
+# The schedule now contains a ShiftPhase instruction with a symbolic parameter
+phase_test_sched.instructions
+
+----- fix_description -----
+Replaced `pulse.ShiftPhase`, which cannot be parameterised, with `pulse.ParametricShiftPhase` that accepts a `Parameter` object. This resolves the “Frame change parametrization is not supported” error and correctly returns a ShiftPhase instruction containing the symbolic `phase` parameter. The unnecessary wildcard import was also cleaned up.

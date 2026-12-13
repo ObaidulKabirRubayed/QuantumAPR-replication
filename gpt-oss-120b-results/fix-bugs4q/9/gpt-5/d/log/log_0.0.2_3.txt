@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import FakeAlmaden\n\nphase = Parameter('phase')\n\n# Disable schedule validation so that a parametrized frame change (ShiftPhase) is allowed.\nwith pulse.build(FakeAlmaden(), validate=False) as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\n# The schedule now contains a ShiftPhase instruction that carries the `phase` parameter.\nphase_test_sched.instructions\n```\nfix_description: Added `validate=False` to the `pulse.build` call (and removed the wildcard import) so that a parameterized `ShiftPhase` instruction is accepted. This allows the schedule to contain the `ShiftPhase` with the `phase` parameter instead of being dropped due to unsupported parametrization."
+        }
+      ]
+    }
+  ]
+}

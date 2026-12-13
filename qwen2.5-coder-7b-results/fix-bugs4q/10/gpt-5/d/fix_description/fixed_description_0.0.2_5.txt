@@ -1,0 +1,1 @@
+The expected behavior is not specified, but based on the mutation analysis result, it seems that the U1 gate is not being decomposed as intended. Adding an explicit decomposition step might help.

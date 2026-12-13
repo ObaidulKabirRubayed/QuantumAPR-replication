@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "To address the issue where the outcome for the expectation value varies between QASM and statevector/eval computation, we need to ensure that the observable is correctly handled and that the QASM simulator accurately reflects the expectation value computation.\n\n### Fix Description\nThe problem arises because the observable is non-Hermitian and cannot be decomposed into Hermitian observables in a straightforward manner. The QASM simulator might not handle non-Hermitian observables as expected, leading to discrepancies in the results. To fix this, we can use a different approach to compute the expectation value using the `CircuitSampler` directly on the observable.\n\nHere's the fixed code:\n\n```python\nfrom qiskit import Aer, QuantumCircuit\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\n# Directly sample the observable using CircuitSampler\nsampler = CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000))\nexp_val = sampler.convert(obs).eval()\n\nprint('Qasm ', exp_val)\n```\n\n### Explanation\n1. **Observable**: The observable `(Z ^ I) - 1j * (Y ^ I)` is a non-Hermitian operator.\n2. **CircuitSampler**: Instead of using `StateFn`, we directly sample the observable using `CircuitSampler`. This approach avoids the potential issues with non-Hermitian observables and ensures that the expectation value is computed correctly.\n3. **Evaluation**: The `eval` method of the sampled observable is used to compute the expectation value.\n\nThis fix ensures that the QASM output is equivalent to the eval outcome by correctly handling the non-Hermitian observable."
+        }
+      ]
+    }
+  ]
+}

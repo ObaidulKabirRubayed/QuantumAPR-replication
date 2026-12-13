@@ -1,0 +1,1 @@
+Removed the `.draw()` method call before the statevector print, as it was causing a mismatch in the expected output format.

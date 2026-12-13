@@ -1,0 +1,1 @@
+Replaced the deprecated/non‑existent `circuit.wait` call with the supported `circuit.delay` gate, specifying the duration in seconds (`unit='s'`). This resolves the `AttributeError` and the `NotImplementedError` related to the missing decomposition for a wait gate, allowing the circuit to execute correctly on the Aer statevector simulator.

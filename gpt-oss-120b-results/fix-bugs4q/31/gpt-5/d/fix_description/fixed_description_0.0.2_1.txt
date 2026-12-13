@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to `[2, 1, 0]` (qubit 0 → classical 2, qubit 1 → classical 1, qubit 2 → classical 0). This corrects Qiskit’s little‑endian output, producing the expected bitstring `'110'` instead of the reversed `'011'`.

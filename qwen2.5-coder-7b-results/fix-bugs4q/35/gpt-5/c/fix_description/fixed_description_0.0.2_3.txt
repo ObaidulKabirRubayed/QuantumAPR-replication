@@ -1,0 +1,1 @@
+Removed the `initial_layout` parameter from the `qk.compiler.transpile` function call to avoid the DAG cycle error.

@@ -1,0 +1,1 @@
+Fixed the wire‑shuffling bug by constructing the replacement DAG only once, preserving the original register order, and explicitly applying the base (uncontrolled) gate to the *target* qubits while leaving the control qubits idle. This ensures that `substitute_node_with_dag` keeps the original wire ordering, yielding the expected circuit layout.

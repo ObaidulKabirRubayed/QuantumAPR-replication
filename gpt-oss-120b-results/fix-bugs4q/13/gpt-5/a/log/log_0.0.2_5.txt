@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Base circuit with 3 qubits\nqc = QuantumCircuit(3)\n\n# Define the inner circuit (to be used as a gate)\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\n\n# Convert the inner circuit to a gate so it can be appended\ninner_gate = inner_level.to_gate()\n\n# Define the outer circuit and embed the inner gate\nouter_level = QuantumCircuit(2, name='outer')\nouter_level.append(inner_gate, [0, 1])\n\n# Make the outer circuit controllable and add it to the base circuit\nqc.append(outer_level.control(), [0, 1, 2])\n```\nfix_description: Converted the nested `inner_level` circuit into a gate using `to_gate()` before appending it to `outer_level`. This ensures that all sub‑circuits are gate instructions, allowing `outer_level.control()` to succeed without requiring manual decomposition."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\n\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\n\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # The first `num_ctrl_qubits` qargs are the control qubits.\n        # The remaining qargs are the target qubits, which we want to keep\n        # in the *original* order of the base gate.\n        target_qargs = node.qargs[node.op.num_ctrl_qubits:]\n\n        # Build a new DAG that has the same registers (and therefore the same\n        # wire ordering) as the original DAG, but only applies the *base*\n        # gate to the target qubits.  The control qubits are left idle, which\n        # preserves their position in the circuit and prevents wire shuffling.\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        # Apply the base gate on the target qubits in the correct order.\n        unctl_dag.apply_operation_back(\n            node.op.base_gate,\n            target_qargs,\n            node.op.params,\n        )\n\n        # Show the temporary (uncontrolled) sub‑circuit – useful for debugging.\n        print(dag_to_circuit(unctl_dag))\n\n        # Replace the controlled node with the newly built uncontrolled DAG.\n        dag.substitute_node_with_dag(node, unctl_dag)\n\nprint(dag_to_circuit(dag))\n```\nfix_description: Fixed the wire‑shuffling bug by constructing the replacement DAG only once, preserving the original register order, and explicitly applying the base (uncontrolled) gate to the *target* qubits while leaving the control qubits idle. This ensures that `substitute_node_with_dag` keeps the original wire ordering, yielding the expected circuit layout."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Base circuit with 3 qubits (the full system)\nqc = QuantumCircuit(3)\n\n# Define the inner circuit (2 qubits) and turn it into a gate\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\ninner_gate = inner_level.to_gate(label='inner')   # Convert to a Gate\n\n# Define the outer circuit (2 qubits) and append the inner gate\nouter_level = QuantumCircuit(2, name='outer')\nouter_level.append(inner_gate, [0, 1])\n\n# Convert the outer circuit to a gate (implicitly done by .control())\n# and append the controlled version to the top‑level circuit\nqc.append(outer_level.control(), [0, 1, 2])\n```\nfix_description: Converted the nested `inner_level` circuit into a `Gate` using `.to_gate()` before appending it to `outer_level`. This allows the outer circuit to be transformed into a controlled gate without raising the “inner is not a gate instruction” error. The rest of the logic remains unchanged."
+        }
+      ]
+    }
+  ]
+}

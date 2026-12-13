@@ -1,0 +1,1 @@
+Replaced the ambiguous list‑based `measure([1, 0, 2], [1, 0, 2])` with explicit `measure(qubit, classical_bit)` calls for each pair. This guarantees the intended permutation of qubit‑to‑classical‑bit mapping, producing the correct count `{'010': 1}` when executed on the statevector simulator.

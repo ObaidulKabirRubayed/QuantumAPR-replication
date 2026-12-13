@@ -1,0 +1,1 @@
+Removed the measurement operation before running the statevector simulator because measurement collapses the GHZ superposition, causing the simulator to return a basis state instead of the correct |00000⟩ + |11111⟩ statevector. The circuit now generates the proper GHZ statevector.

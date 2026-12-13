@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Define a quantum register with 7 qubits\nqreg = qk.QuantumRegister(7)\n\n# Define a **valid** layout: each virtual qubit must map to a *unique* physical qubit.\n# The original layout mapped qreg[0] and qreg[5] to the same physical qubit (12),\n# which caused the “not a DAG” error. We assign a distinct physical qubit to qreg[5].\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    qreg[3]: 17,\n    qreg[4]: 14,\n    qreg[5]: 15,   # changed from 12 to a free physical qubit\n    qreg[6]: 6,\n}\n\n########## error mitigation ##########\n\n# Generate measurement calibration circuits for qubits 0, 1, and 2\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2],\n    qr=qreg,\n    circlabel='mcal'\n)\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits using the (now valid) initial_layout\nmeas_calibs = qk.transpile(meas_calibs, initial_layout=layout)\n\n# The transpiled circuits can now be executed on a backend, e.g.:\n# backend = qk.Aer.get_backend('qasm_simulator')\n# job = qk.execute(meas_calibs, backend=backend, shots=8192)\n```\nfix_description: Fixed the layout dictionary by giving each virtual qubit a unique physical qubit (changed the duplicate mapping of `qreg[5]` from 12 to 15). This resolves the “not a DAG” error that occurred when transpiling with an invalid layout. Added a comment and used `qk.transpile` (the current API) for clarity."
+        }
+      ]
+    }
+  ]
+}

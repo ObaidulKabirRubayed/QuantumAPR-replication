@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\n# Build a 3‑qubit circuit that implements the two controlled‑RZ gates.\n# The control qubit is the third qubit (index 2) and the targets are the first\n# and second qubits (indices 0 and 1).\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 2, 0)\ncirc.crz(pi/4, 2, 1)\n\n# Convert the 3‑qubit circuit to an Operator.\nU = Operator(circ)\n\n# Register layout for the 4‑qubit circuit: one ancilla/control qubit (qae)\n# and a two‑qubit register (reg_b) that will receive the controlled rotations.\nqae = QuantumRegister(2, 'qae')\nreg_b = QuantumRegister(2, 'b')\nqc = QuantumCircuit(qae, reg_b)\n\n# Append the 3‑qubit operator to the 4‑qubit circuit.\n# The operator expects qubits in the order (target0, target1, control).\n# Therefore we map the operator's qubits to [reg_b[0], reg_b[1], qae[0]].\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\n\n# The resulting unitary for the full 4‑qubit system.\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\nqc.draw('mpl')\n```\nfix_description: Corrected the qubit ordering when appending the 3‑qubit Operator to the 4‑qubit circuit. The operator’s control qubit (third in its definition) must be mapped to the intended control register `qae[0]`, so the `append` call now uses `[reg_b[0], reg_b[1], qae[0]]` instead of `[qae[0], reg_b[0], reg_b[1]]`. This aligns the unitary matrices from both construction methods."
+        }
+      ]
+    }
+  ]
+}

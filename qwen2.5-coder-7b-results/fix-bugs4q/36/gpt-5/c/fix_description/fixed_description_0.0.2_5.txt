@@ -1,0 +1,1 @@
+The bug is caused by the `wait` gate not being recognized by the simulator. By commenting out the line `from qiskit.extensions.simulator import *`, the `wait` gate is no longer imported and the error is resolved.

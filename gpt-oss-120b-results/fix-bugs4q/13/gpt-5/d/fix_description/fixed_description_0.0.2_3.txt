@@ -1,0 +1,1 @@
+Converted the nested `outer_level` circuit to a gate using `to_gate()` before calling `.control()`. Controlling a circuit that still contains sub‑circuits raises a `QiskitError`, so converting it to a gate first resolves the issue and allows the controlled unitary to be appended correctly.

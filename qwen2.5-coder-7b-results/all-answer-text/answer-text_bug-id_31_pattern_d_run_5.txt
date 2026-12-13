@@ -1,0 +1,61 @@
+It seems that the bug is caused by the measurement order in the circuit. The circuit is currently measuring qubits [0,1,2], but the expected outcome is '110'. This suggests that the measurement order should be reversed to [2,1,0] to get the expected result.
+
+The mutation analysis result shows that replacing the conditional operator (COI) and replacing the relational operator (ROR) at line number 41 did not have any effect on the outcome. This suggests that the issue is not related to these mutation operators.
+
+To fix the bug, we can modify the measurement order by changing the following line:
+
+```python
+circuit.measure([0,1,2], [0,1,2])
+```
+
+to
+
+```python
+circuit.measure([2,1,0], [2,1,0])
+```
+
+This should ensure that the measurement order is correct and the expected outcome is obtained.
+
+---
+fixed_code:
+```python
+from qiskit import(
+  QuantumCircuit,
+  execute,
+  Aer)
+from qiskit.visualization import plot_histogram
+
+#Use Aer's qasm_simulator
+simulator = Aer.get_backend('qasm_simulator')
+
+#Create a Quantum Circuit acting on the q register
+circuit = QuantumCircuit(3, 3)
+
+'''
+Add a X gate on qubit 0
+'''
+circuit.x(0)
+
+'''
+Add a CX (CNOT) gate on control qubit 0 and target qubit 1
+'''
+circuit.cx(0, 1)
+
+circuit.barrier()
+#Map the quantum measurement to the classical bits
+circuit.measure([2,1,0], [2,1,0])
+
+#Execute the circuit on the qasm simulator
+job = execute(circuit, simulator, shots=1000)
+
+#Grab results from the job
+result = job.result()
+
+#Returns counts
+counts = result.get_counts(circuit)
+print("\nTotal count:",counts)
+
+#Draw the circuit
+circuit.draw()
+```
+fix_description: Reversed the measurement order to [2,1,0] to get the expected outcome.

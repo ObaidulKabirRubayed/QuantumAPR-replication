@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\n\n# Define the symbolic global phase parameter first\nx = Parameter(\"x\")\n\n# Start with an empty circuit, set its global phase to the symbolic parameter\ncircuit = QuantumCircuit(1)\ncircuit.global_phase = x\n\n# Add the EfficientSU2 ansatz; its parameters are appended after the existing ones,\n# so the order becomes [x, θ[0], θ[1], …]\ncircuit.compose(EfficientSU2(1), inplace=True)\n\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: Removed the premature assignment of a concrete value to the symbolic global‑phase parameter and rebuilt the circuit so that the symbolic `Parameter(x)` is added **before** the `EfficientSU2` parameters. This restores `x` in `circuit.parameters` and keeps `circuit.global_phase` symbolic, matching the expected behavior."
+        }
+      ]
+    }
+  ]
+}

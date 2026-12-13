@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # Extract the target qubits (those that belong to the base gate)\n        target_qubits = node.qargs[node.op.num_ctrl_qubits:]\n\n        # Sort the target qubits to match the natural order of the registers.\n        # This prevents wire shuffling when the control is removed.\n        target_qubits = sorted(\n            target_qubits,\n            key=lambda qb: (qb.register.name, qb.index)\n        )\n\n        # Build a DAG that contains only the base gate on the target qubits.\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        unctl_dag.apply_operation_back(\n            node.op.base_gate,\n            target_qubits,\n            node.op.params,\n        )\n        # Replace the controlled node with the new DAG (the control becomes an idle wire).\n        dag.substitute_node_with_dag(node, unctl_dag)\n\nprint(dag_to_circuit(dag))\n```\nfix_description: Fixed the `UnboundLocalError` and wire‑shuffling bug by removing duplicate DAG creation, correctly extracting and sorting target qubits, and constructing a single replacement DAG that preserves the original register ordering. This ensures the control qubit becomes idle and the remaining GHZ gate acts on the intended wires."
+        }
+      ]
+    }
+  ]
+}

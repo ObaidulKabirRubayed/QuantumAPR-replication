@@ -1,0 +1,1 @@
+Removed the measurement and classical register. Measuring the qubits collapses the quantum state, causing the statevector simulator to return a collapsed basis state instead of the GHZ superposition. By simulating the unmeasured circuit, the statevector correctly shows 1/sqrt(2) amplitudes on |00000> and |11111>.

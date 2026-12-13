@@ -1,0 +1,1 @@
+Replaced the use of `pulse.build`, which validates parameters and disallows a parametrized `ShiftPhase`, with an explicit `pulse.Schedule` construction. By directly adding `ShiftPhase(phase, pulse.drive_channel(0))` to a `Schedule`, the instruction retains the `Parameter` object, satisfying the test expectation. Unnecessary wildcard import was also removed.

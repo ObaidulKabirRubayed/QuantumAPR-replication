@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute, Aer\nfrom qiskit.quantum_info import Statevector\n\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\nghz.barrier(qr)\nghz.measure(qr, cr)\nghz.draw()\n\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nprint(Statevector(sim_result.get_statevector()))\n```\nfix_description: The `Statevector` class from `qiskit.quantum_info` was used to correctly format the statevector output.\n---\n\nThis solution uses the `Statevector` class from `qiskit.quantum_info` to correctly format the output of the statevector from the quantum circuit simulation. This ensures that the output matches the expected behavior specified in the bug description."
+        }
+      ]
+    }
+  ]
+}

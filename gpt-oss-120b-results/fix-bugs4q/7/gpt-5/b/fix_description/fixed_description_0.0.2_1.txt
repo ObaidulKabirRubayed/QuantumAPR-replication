@@ -1,0 +1,1 @@
+Added explicit `wires=node.qargs` argument to `substitute_node_with_dag` so the replacement DAG respects the original qubit ordering, preventing wire shuffling. Removed the duplicated creation of `unctl_dag` and cleaned up the construction of the uncontrolled DAG. This restores the expected circuit layout after removing the control gate.

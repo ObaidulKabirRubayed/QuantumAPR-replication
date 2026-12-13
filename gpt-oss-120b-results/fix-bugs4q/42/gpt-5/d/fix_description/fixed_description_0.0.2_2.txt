@@ -1,0 +1,1 @@
+Replaced the deprecated/incorrect `Result.get_data` calls with the proper `Result.get_counts` method to obtain measurement results. Updated the accumulation of counts using `counts.get(key, 0)` and added a safeguard for division by zero when computing the ratio. This resolves the `AttributeError` and aligns the code with the current Qiskit API.

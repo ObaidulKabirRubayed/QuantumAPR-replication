@@ -1,0 +1,1 @@
+Removed the measurement operations before running the statevector simulator. Measuring collapses the GHZ superposition, causing the simulator to return an incorrect statevector. By omitting the measurements (or adding them only after simulation on a shot‑based backend), the circuit now correctly yields the GHZ state with amplitudes on |00000⟩ and |11111⟩.---

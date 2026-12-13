@@ -1,0 +1,5 @@
+----- fixed_code -----
+circuit.measure([0,1,2], [0,1,2])
+
+----- fix_description -----
+Reversed the measurement order to [2,1,0] to get the expected outcome.

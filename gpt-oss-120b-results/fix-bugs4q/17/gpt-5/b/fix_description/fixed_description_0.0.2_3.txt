@@ -1,0 +1,1 @@
+Adjusted the `measure` call to map qubit 0 to classical bit 1 (and the others accordingly). Qiskit reports results with the most‑significant classical bit first, so the original ordering produced `'001'`. The new mapping yields the expected `'010'` count.

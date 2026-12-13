@@ -1,0 +1,1 @@
+Corrected the construction of the 3‑qubit unitary by using the proper control‑target ordering (crz(control, target)) and aligned the qubit mapping when appending the operator to the 4‑qubit circuit. This ensures that the two implementation methods now produce identical unitary matrices.

@@ -1,0 +1,1 @@
+Added the `basis_gates` parameter to the `qk.compiler.transpile` function call to specify the basis gates for the transpiled circuit.

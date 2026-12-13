@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer\n\n# Number of qubits / classical bits\nn = 3\n\n# Quantum and classical registers\nq = QuantumRegister(n, name=\"q\")\nc = ClassicalRegister(n, name=\"c\")\n\n# Create the circuit\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Flip the first qubit to |1>\nqc.x(0)\n\n# Explicitly map each qubit to the desired classical bit.\n# This avoids the ambiguous behaviour of `measure([q], [c])` with a permutation.\nqc.measure(q[0], c[1])  # qubit 0 → classical bit 1\nqc.measure(q[1], c[0])  # qubit 1 → classical bit 0\nqc.measure(q[2], c[2])  # qubit 2 → classical bit 2\n\n# Use the AerSimulator with the statevector method (as in the original code)\nsim = Aer.get_backend(\"aer_simulator\")\nsim.set_options(method=\"statevector\")\n\n# Run the circuit\nresult = sim.run(qc, shots=1).result()\nprint(\"counts = \" + str(result.get_counts()))\n```\nfix_description: Replaced the ambiguous list‑based `measure([1, 0, 2], [1, 0, 2])` with explicit `measure(qubit, classical_bit)` calls for each pair. This guarantees the intended permutation of qubit‑to‑classical‑bit mapping, producing the correct count `{'010': 1}` when executed on the statevector simulator."
+        }
+      ]
+    }
+  ]
+}

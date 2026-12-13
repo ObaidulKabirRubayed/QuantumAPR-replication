@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit, I
+
+circuit = QuantumCircuit(1)
+circuit.append(I, [0])
+print(circuit)
+
+----- fix_description -----
+Replaced `iden` with `I` to apply an identity gate.

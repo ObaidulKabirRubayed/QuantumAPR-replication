@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation.measurement import complete_meas_cal\n\n# ----------------------------------------------------------------------\n# Define a logical‑to‑physical qubit mapping that will be used for the\n# calibration circuits.  The mapping is expressed in terms of the *index*\n# of the logical qubit (0, 1, 2) because each calibration circuit contains a\n# fresh QuantumRegister.\n# ----------------------------------------------------------------------\nphysical_mapping = {0: 12, 1: 11, 2: 13}\n\n# ----------------------------------------------------------------------\n# Build the measurement‑error‑mitigation calibration circuits.\n# ----------------------------------------------------------------------\n# Use a fresh QuantumRegister that has exactly the qubits we calibrate.\n# (Using the same register object for all circuits would create new\n# Qubit objects each time, which would make a layout that refers to the\n# original register invalid and raise the “not a DAG” error.)\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2],\n    qr=qk.QuantumRegister(3),\n    circlabel='mcal',\n)\n\nprint(meas_calibs[0])\n\n# ----------------------------------------------------------------------\n# Transpile each calibration circuit with the correct layout.\n# ----------------------------------------------------------------------\ntranspiled_calibs = []\nfor circ in meas_calibs:\n    # Build a layout that maps the *actual* qubits of this circuit to the\n    # desired physical qubits.\n    layout = {circ.qubits[i]: physical_mapping[i] for i in range(3)}\n    transpiled_circ = qk.transpile(circ, initial_layout=layout)\n    transpiled_calibs.append(transpiled_circ)\n\n# `transpiled_calibs` is now ready to be executed on the backend.\n```\n\nfix_description: The original code created a layout that referenced Qubit objects from a separate `QuantumRegister`. When those layout mappings were supplied to `transpile` for the calibration circuits, the Qubit objects did not match, causing the “not a DAG” error. The fix creates a fresh register for the calibration circuits, defines a logical‑to‑physical mapping based on qubit indices, and builds a per‑circuit layout that uses the circuit’s own `Qubit` objects before transpiling. This eliminates the mismatched layout and resolves the error."
+        }
+      ]
+    }
+  ]
+}

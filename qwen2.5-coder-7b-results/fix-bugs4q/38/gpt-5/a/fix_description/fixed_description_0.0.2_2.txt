@@ -1,0 +1,1 @@
+Added the missing variable `result` to capture the execution result and then retrieved the statevector from the result.

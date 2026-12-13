@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize(0,0)` calls (which passed an integer instead of a statevector) with proper state‑preparation using `reset` and an `x` gate on the second qubit. This correctly creates the |0⟩⊗|1⟩ input state and eliminates the “Invalid qobj \"initialize\" instruction” error.

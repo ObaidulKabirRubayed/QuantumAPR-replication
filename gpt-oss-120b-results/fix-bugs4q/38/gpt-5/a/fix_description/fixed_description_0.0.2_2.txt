@@ -1,0 +1,1 @@
+Replaced the generic `execute` call with an `AerSimulator` configured for statevector simulation, added labelled `save_statevector` snapshots, removed the incompatible `shots` argument, and retrieved each saved statevector from the result’s snapshot data. This resolves the runtime error and correctly captures multiple statevectors within a single circuit.

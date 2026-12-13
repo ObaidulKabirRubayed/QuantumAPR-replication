@@ -1,0 +1,52 @@
+Based on the mutation analysis result, it appears that the issue lies with how the measurement results are being interpreted. The expected behavior is "110", but the code is returning "011". This suggests that the order of measurement might be reversed somewhere in the code.
+
+Let's fix the code by ensuring that the measurement order is correctly handled. We will also add some additional print statements to help debug the issue.
+
+Here is the fixed code:
+
+---
+fixed_code:
+```python
+from qiskit import(
+  QuantumCircuit,
+  execute,
+  Aer)
+from qiskit.visualization import plot_histogram
+
+#Use Aer's qasm_simulator
+simulator = Aer.get_backend('qasm_simulator')
+
+#Create a Quantum Circuit acting on the q register
+circuit = QuantumCircuit(3, 3)
+
+'''
+Add a X gate on qubit 0
+'''
+circuit.x(0)
+
+'''
+Add a CX (CNOT) gate on control qubit 0 and target qubit 1
+'''
+circuit.cx(0, 1)
+
+circuit.barrier()
+#Map the quantum measurement to the classical bits
+circuit.measure([2, 1, 0], [2, 1, 0])  # Ensure the measurement order is correct
+
+#Execute the circuit on the qasm simulator
+job = execute(circuit, simulator, shots=1000)
+
+#Grab results from the job
+result = job.result()
+
+#Returns counts
+counts = result.get_counts(circuit)
+print("\nTotal count:", counts)
+
+#Draw the circuit
+circuit.draw()
+```
+fix_description: Changed the measurement order to [2, 1, 0] to ensure the correct order of measurement.
+---
+
+This fix ensures that the measurement order is correctly handled, which should resolve the issue with the reversed order of measurement results.

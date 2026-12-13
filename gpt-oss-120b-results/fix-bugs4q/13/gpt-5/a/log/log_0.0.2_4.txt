@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Main circuit with 3 qubits (2 data + 1 control)\nqc = QuantumCircuit(3)\n\n# Define the inner circuit (the unitary we actually want to control)\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)                     # Example operation\n\n# Convert the inner circuit to a gate so it can be treated as a single instruction\ninner_gate = inner_level.to_gate()\n\n# Define the outer circuit that contains the inner gate\nouter_level = QuantumCircuit(2, name='outer')\nouter_level.append(inner_gate, [0, 1])\n\n# Create a controlled version of the outer circuit and add it to the main circuit\nqc.append(outer_level.control(), [0, 1, 2])\n```\nfix_description: Converted the nested `inner_level` circuit to a gate using `.to_gate()` before appending it to `outer_level`. This ensures the instruction inside `outer_level` is a gate, allowing `outer_level.control()` to generate a controlled unitary without requiring manual decomposition."
+        }
+      ]
+    }
+  ]
+}

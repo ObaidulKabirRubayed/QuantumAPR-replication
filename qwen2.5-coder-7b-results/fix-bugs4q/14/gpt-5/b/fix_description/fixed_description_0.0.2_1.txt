@@ -1,0 +1,1 @@
+The bug is caused by using the `~` operator with `StateFn`, which is not equivalent to `StateFn(obs) @ StateFn(state)`. The fixed code removes the use of `~` to ensure both calculations are performed correctly.

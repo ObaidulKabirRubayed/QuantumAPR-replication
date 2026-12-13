@@ -1,0 +1,10 @@
+---
+fixed_code:
+```python
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+print(qc.decompose())
+```
+fix_description: The code is correct as is. The U1 gate is decomposed into U3 by default in Qiskit.
+---

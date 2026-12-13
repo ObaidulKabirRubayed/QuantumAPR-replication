@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    # Use a ParametricValue to allow a Parameter to be used in ShiftPhase.\n    pulse.ShiftPhase(pulse.ParametricValue(phase), pulse.drive_channel(0))\n\nphase_test_sched.instructions  # ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Replaced the direct `phase` argument with `pulse.ParametricValue(phase)` in the `ShiftPhase` instruction so that the scheduler accepts a symbolic parameter, fixing the “Frame change parametrization is not supported” error and making the test pass."
+        }
+      ]
+    }
+  ]
+}

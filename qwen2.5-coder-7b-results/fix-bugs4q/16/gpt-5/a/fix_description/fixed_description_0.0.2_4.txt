@@ -1,0 +1,1 @@
+Changed `print(sim_result.get_statevector(0))` to `print(sim_result.get_statevector(ghz))` to correctly print the statevector of the circuit `ghz`.

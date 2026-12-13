@@ -1,0 +1,1 @@
+Converted the nested `QuantumCircuit` objects to `Gate` objects with `to_gate()` before appending them. This ensures that all sub‑circuits are recognized as gate instructions, allowing the outer circuit to be turned into a controlled unitary without needing to decompose it first.

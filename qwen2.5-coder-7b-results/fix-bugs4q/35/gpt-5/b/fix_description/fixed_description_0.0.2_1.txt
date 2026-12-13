@@ -1,0 +1,1 @@
+The error was caused by passing the calibration circuits directly to the `transpile` function, which led to a DAGCircuitError due to a cycle in the graph. By transpiling the calibration circuits separately and storing the result in a new variable, the issue is resolved.

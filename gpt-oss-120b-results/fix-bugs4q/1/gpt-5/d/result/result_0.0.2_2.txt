@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+# `cx` supports a `label` argument but not `ctrl_state`; remove the unsupported argument.
+qc.cx(0, 1, label='Label')
+# `ccx` (Toffoli) supports `label` but not `ctrl_state`; omit the unsupported argument.
+qc.ccx(0, 1, 2, label='Label')
+
+----- fix_description -----
+Removed the unsupported `ctrl_state` keyword from `cx` and `ccx` calls because these gate methods do not accept a `ctrl_state` parameter. This prevents a `TypeError` and aligns the code with Qiskit’s method signatures.

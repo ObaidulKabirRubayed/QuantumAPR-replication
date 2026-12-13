@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` call to avoid duplicate snapshot keys, enabled the statevector simulation method, and extracted the saved statevectors from the snapshot results. This resolves the "Duplicate key 'statevector' in save instruction" error and correctly returns multiple saved statevectors.

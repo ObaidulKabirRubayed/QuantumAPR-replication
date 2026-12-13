@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1)\nqc.ccx(0, 1, 2)\n```\nfix_description: Removed unsupported `label` and `ctrl_state` arguments from `cx` and `ccx` calls, since these controlled-gate methods in `QuantumCircuit` do not accept those parameters, fixing the runtime error."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Replaced the use of `Operator` on the three‑qubit circuit with `to_gate()` and appended that gate to the larger circuit. This ensures the subcircuit is embedded correctly on the specified qubits, producing the expected unitary matrix for the four‑qubit system.

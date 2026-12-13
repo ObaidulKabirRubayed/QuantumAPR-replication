@@ -1,0 +1,1 @@
+Removed the duplicate creation of `unctl_dag`, ensured the DAG is built only once, copied the original quantum registers to preserve wire ordering, and correctly applied the base (un‑controlled) gate only to the target qubits before substituting the node. This prevents the wires from being shuffled and yields the expected circuit where the control qubit becomes an idle wire.

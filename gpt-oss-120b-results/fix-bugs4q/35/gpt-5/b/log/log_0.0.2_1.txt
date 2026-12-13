@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Create a quantum register with 7 qubits\nqreg = qk.QuantumRegister(7)\n\n# Define a **valid** initial layout.\n# Each logical qubit must map to a *unique* physical qubit.\n# Only the qubits that appear in the calibration circuits (0, 1, 2) need to be mapped.\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    # The remaining logical qubits can be omitted or mapped to other free physical qubits\n}\n\n# Generate measurement‑calibration circuits for qubits 0, 1, and 2\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal')\nprint(meas_calibs[0])\n\n# Transpile the calibration circuits using the layout.\n# `qk.transpile` (alias of `qk.compiler.transpile`) works with a list of circuits.\ntranspiled_calibs = qk.transpile(meas_calibs, initial_layout=layout)\n```\nfix_description: Replaced the illegal layout (which contained duplicate physical‑qubit assignments) with a layout that assigns each logical qubit to a unique physical qubit and only includes the qubits actually used in the calibration circuits. This resolves the DAG‑cycle error thrown by the transpiler when an invalid layout is supplied."
+        }
+      ]
+    }
+  ]
+}

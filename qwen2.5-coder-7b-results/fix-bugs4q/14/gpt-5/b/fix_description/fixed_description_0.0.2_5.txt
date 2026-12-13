@@ -1,0 +1,1 @@
+Replaced `~StateFn(obs) @ StateFn(state)` with `StateFn(obs).compose(StateFn(state)).eval()` to ensure consistent evaluation.

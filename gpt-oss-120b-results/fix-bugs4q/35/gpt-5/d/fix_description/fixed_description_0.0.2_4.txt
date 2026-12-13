@@ -1,0 +1,1 @@
+Replaced the incorrect layout mapping (which used qubits from the original register) with a layout that maps the actual qubits present in the calibration circuits. This prevents the “not a DAG” error when calling `transpile` with `initial_layout`. Also cleaned up imports and added explanatory comments.

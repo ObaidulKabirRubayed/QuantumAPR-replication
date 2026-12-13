@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\n# ---------------------------------------------------------------------------\n# Build the 2‑qubit state\n# ---------------------------------------------------------------------------\nstate = QuantumCircuit(2)\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\n\n# ---------------------------------------------------------------------------\n# Observable: (Z ⊗ I) – i·(Y ⊗ I)\n# Since the observable is non‑Hermitian we treat the two Hermitian parts\n# separately (Z⊗I and Y⊗I) and later combine their expectation values.\n# ---------------------------------------------------------------------------\nobs_z = Z ^ I          # Hermitian part 1\nobs_y = Y ^ I          # Hermitian part 2\n\n# State function for the prepared circuit\npsi = StateFn(state)\n\n# ---------------------------------------------------------------------------\n# Exact (statevector) expectation values\n# ---------------------------------------------------------------------------\nexp_z = (~StateFn(obs_z) @ psi).eval()\nexp_y = (~StateFn(obs_y) @ psi).eval()\nexp_val = exp_z - 1j * exp_y\nprint('Eval ', exp_val)               # should be 0+1j\n\n# ---------------------------------------------------------------------------\n# QASM‑based estimation (only works for Hermitian operators)\n# ---------------------------------------------------------------------------\nquantum_instance = QuantumInstance(\n    backend=Aer.get_backend('qasm_simulator'),\n    shots=100_000\n)\nsampler = CircuitSampler(quantum_instance)\n\nexp_z_qasm = sampler.convert(~StateFn(obs_z) @ psi).eval()\nexp_y_qasm = sampler.convert(~StateFn(obs_y) @ psi).eval()\nexp_qasm = exp_z_qasm - 1j * exp_y_qasm\nprint('Qasm ', exp_qasm)               # should match the exact value up to sampling noise\n```\nfix_description: The original code tried to evaluate a non‑Hermitian observable directly with `CircuitSampler`, which only supports Hermitian operators, causing the QASM result to be zero. The fix separates the observable into its Hermitian components (`Z⊗I` and `Y⊗I`), computes their expectation values individually (both exactly and via QASM sampling), and then recombines them into the complex expectation value. This ensures that the QASM output matches the statevector evaluation (within statistical noise)."
+        }
+      ]
+    }
+  ]
+}

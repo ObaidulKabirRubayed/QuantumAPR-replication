@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\n# Build the 3‑qubit circuit that implements the desired controlled‑Rz gates.\n# In this circuit, qubit 2 is the control and qubits 0, 1 are the targets.\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 2, 0)   # CRZ(π/2) with control qubit 2, target qubit 0\ncirc.crz(pi/4, 2, 1)   # CRZ(π/4) with control qubit 2, target qubit 1\nU = Operator(circ)     # 8 × 8 unitary matrix for the 3‑qubit operation\n\n# Create a 4‑qubit circuit: qae (2 qubits) and reg_b (2 qubits).\n# We want the unitary U to act on qae[0] (as the control) and on reg_b[0], reg_b[1] (as the targets).\nqae = QuantumRegister(2, 'qae')\nreg_b = QuantumRegister(2, 'b')\nqc = QuantumCircuit(qae, reg_b)\n\n# The ordering of qubits supplied to `append` must match the ordering that\n# the operator `U` expects (qubit 0 → target0, qubit 1 → target1, qubit 2 → control).\n# Therefore we map:\n#   circ.qubit 0 → reg_b[0]\n#   circ.qubit 1 → reg_b[1]\n#   circ.qubit 2 → qae[0]\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\n\n# Convert the full 4‑qubit circuit to an Operator and display its matrix.\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\n\n# Optional: draw the circuit.\nqc.draw('mpl')\n```\nfix_description: Corrected the qubit ordering when appending the 3‑qubit operator `U` to the 4‑qubit circuit. The original code mapped the control qubit incorrectly, resulting in a different unitary. By supplying `[reg_b[0], reg_b[1], qae[0]]` the operator’s control (original qubit 2) now corresponds to `qae[0]`, and the targets correspond to `reg_b[0]` and `reg_b[1]`, matching the intended implementation. This yields the expected unitary matrix."
+        }
+      ]
+    }
+  ]
+}

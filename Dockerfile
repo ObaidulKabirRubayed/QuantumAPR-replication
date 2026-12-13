@@ -1,4 +1,4 @@
-FROM --platform=linux/arm64 python:3.9
+FROM --platform=linux/amd64 python:3.9
 WORKDIR /src
 ADD bash_setting /root/.bashrc
 ADD clone_repos.sh /src

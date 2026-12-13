@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that bound `x` to a concrete value (0.001). Binding the parameter removed it from `circuit.parameters` and turned `global_phase` into a number, which prevented the expected symbolic output. By keeping `x` unassigned, it remains in the `ParameterView` and `global_phase` correctly displays the symbolic parameter.

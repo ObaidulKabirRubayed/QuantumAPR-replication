@@ -1,0 +1,1 @@
+Replaced the illegal layout (which contained duplicate physical‑qubit assignments) with a layout that assigns each logical qubit to a unique physical qubit and only includes the qubits actually used in the calibration circuits. This resolves the DAG‑cycle error thrown by the transpiler when an invalid layout is supplied.

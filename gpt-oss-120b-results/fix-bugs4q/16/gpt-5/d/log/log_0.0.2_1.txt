@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create quantum and classical registers\nqr = QuantumRegister(5, name='qr')\ncr = ClassicalRegister(5, name='cr')\n\n# Build GHZ state circuit\nghz = QuantumCircuit(qr, cr)\n\n# Apply Hadamard to the first qubit and chain CNOTs to create the GHZ superposition\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\n\n# OPTIONAL: measurement can be added after obtaining the statevector if needed\n# ghz.barrier()\n# ghz.measure(qr, cr)\n\n# Run the circuit on the statevector simulator (no measurement before simulation)\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nstatevector = sim_result.get_statevector()\nprint(statevector)\n```\nfix_description: Removed the measurement operations before running the statevector simulator. Measuring collapses the quantum state, so the simulator returned an incorrect (collapsed) statevector. By omitting the measurement (or measuring only after the statevector is obtained), the circuit now correctly yields the GHZ superposition with amplitudes ≈ 0.70710678 on |00000⟩ and |11111⟩. ---\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Replaced the ``pulse.build`` context (which drops parametric ShiftPhase on the mock backend) with an explicit ``ScheduleBlock`` and manually added the ``ShiftPhase`` instruction. This ensures the schedule retains the symbolic instruction, satisfying the expected test output.

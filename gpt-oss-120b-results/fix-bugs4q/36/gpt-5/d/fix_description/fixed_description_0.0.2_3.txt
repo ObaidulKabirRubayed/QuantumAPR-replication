@@ -1,0 +1,1 @@
+Replaced the deprecated and unsupported `circuit.wait` gate with the modern `circuit.delay` instruction (using seconds as the time unit). This eliminates the `NotImplementedError` caused by the missing decomposition for the `wait` gate while preserving the intended idle period in the circuit. All unnecessary imports were cleaned up.

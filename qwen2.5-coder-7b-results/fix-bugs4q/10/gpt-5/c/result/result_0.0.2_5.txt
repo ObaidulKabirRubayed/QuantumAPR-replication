@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose().draw('text'))
+
+----- fix_description -----
+Changed `print(qc.decompose())` to `print(qc.decompose().draw('text'))` to ensure the decomposed circuit is printed in a readable text format, avoiding the deprecation warning and matching the expected output.

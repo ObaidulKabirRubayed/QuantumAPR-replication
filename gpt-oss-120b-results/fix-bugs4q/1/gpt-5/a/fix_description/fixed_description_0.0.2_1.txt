@@ -1,0 +1,1 @@
+Removed unsupported `label` and `ctrl_state` arguments from `cx` and `ccx` calls, since these controlled-gate methods in `QuantumCircuit` do not accept those parameters, fixing the runtime error.

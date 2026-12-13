@@ -1,0 +1,1 @@
+Replaced incorrect `qc.initialize` calls (which required a full statevector) with proper initialization using `reset` followed by an `X` gate on the second qubit to create the |0⟩⊗|1⟩ state. Adjusted imports and `assemble` call accordingly. This resolves the “Invalid qobj ‘initialize’ instruction” error and correctly sets the intended quantum state.

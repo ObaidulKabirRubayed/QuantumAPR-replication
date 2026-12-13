@@ -1,0 +1,1 @@
+Added `circuit.append(Parameter(x), [])` to ensure the parameter `x` is included in the circuit.

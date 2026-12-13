@@ -87,42 +87,42 @@
   - line_number: 9
   - mutation_operator: QGR
   exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
-  status: timeout
-- mutations:
-  - line_number: 9
-  - mutation_operator: QGR
-  exception_traceback: ''
   status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
 - mutations:
   - line_number: 9
   - mutation_operator: QGR

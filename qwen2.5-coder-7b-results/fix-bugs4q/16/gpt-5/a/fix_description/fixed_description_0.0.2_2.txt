@@ -1,0 +1,2 @@
+Removed the index '0' from the `get_statevector` method to correctly retrieve the statevector of the entire quantum circuit.
+```

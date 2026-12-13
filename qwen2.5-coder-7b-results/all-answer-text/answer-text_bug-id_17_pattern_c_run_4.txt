@@ -1,0 +1,20 @@
+The issue in the code is that the order of qubits and classical bits in the `measure` function call does not match the order in the `QuantumCircuit` initialization. This mismatch results in the measurement giving incorrect results. Specifically, the `measure` function is called with the order `[1, 0, 2]` for both qubits and classical bits, but the circuit is defined with qubits in the order `[0, 1, 2]`. Therefore, the measurement should be done with the order `[0, 1, 2]` for both qubits and classical bits.
+
+The fix is to correct the order of qubits and classical bits in the `measure` function call.
+
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure([0, 1, 2], [0, 1, 2])
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: Corrected the order of qubits and classical bits in the `measure` function call to match the order in the `QuantumCircuit` initialization.

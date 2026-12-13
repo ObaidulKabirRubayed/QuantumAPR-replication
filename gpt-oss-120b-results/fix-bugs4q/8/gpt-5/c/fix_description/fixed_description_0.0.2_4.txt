@@ -1,0 +1,1 @@
+Corrected the qubit ordering when appending the 3‑qubit operator to the larger 4‑qubit circuit. The `append` call now uses `[reg_b[0], reg_b[1], qae[0]]` to match the original circuit’s qubit order (targets first, control last), ensuring the resulting unitary matrix matches the expected behavior.

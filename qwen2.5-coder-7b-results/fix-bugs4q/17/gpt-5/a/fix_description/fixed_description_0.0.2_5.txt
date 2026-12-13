@@ -1,0 +1,1 @@
+Changed the order of qubits and classical bits in the measure instruction to match the order in the circuit.

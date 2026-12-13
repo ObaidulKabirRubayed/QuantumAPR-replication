@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# Create a quantum register with 7 qubits (the virtual qubits we will use)\nqreg = qk.QuantumRegister(7)\n\n# Desired mapping from virtual qubits to the physical qubits on the backend.\n# The list order corresponds to the order of the qubits in the circuit.\nphysical_qubits = [12, 11, 13, 17, 14, 12, 6]\n\n# ----------------------------------------------------------------------\n# ##############  error mitigation calibration circuits ##############\n# ----------------------------------------------------------------------\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2],  # only calibrate the first three logical qubits\n    qr=qreg,\n    circlabel='mcal'\n)\n\nprint(meas_calibs[0])\n\n# ----------------------------------------------------------------------\n# Build a layout dictionary that uses the *actual* qubit objects\n# appearing in the calibration circuits (meas_calibs[0].qubits).  The\n# original code tried to map the qubits from the original `qreg`,\n# which do not belong to the generated calibration circuits and caused\n# the “not a DAG” error.\n# ----------------------------------------------------------------------\nlayout = {meas_calibs[0].qubits[i]: physical_qubits[i] for i in range(len(meas_calibs[0].qubits))}\n\n# Transpile the calibration circuits using the correct initial layout\ntranspiled_calibs = qk.compiler.transpile(meas_calibs, initial_layout=layout)\n```\nfix_description: Replaced the incorrect layout mapping (which used qubits from the original register) with a layout that maps the actual qubits present in the calibration circuits. This prevents the “not a DAG” error when calling `transpile` with `initial_layout`. Also cleaned up imports and added explanatory comments."
+        }
+      ]
+    }
+  ]
+}

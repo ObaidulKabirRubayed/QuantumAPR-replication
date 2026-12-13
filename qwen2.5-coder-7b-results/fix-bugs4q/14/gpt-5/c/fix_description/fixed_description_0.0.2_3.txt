@@ -1,0 +1,1 @@
+Changed the way the observable and state are composed to ensure the same order is used for both.

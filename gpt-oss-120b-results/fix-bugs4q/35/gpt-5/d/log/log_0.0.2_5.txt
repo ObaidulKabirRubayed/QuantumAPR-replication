@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import complete_meas_cal\n\n# ------------------------------------------------------------------\n# Define a quantum register with 7 qubits (virtual qubits)\n# ------------------------------------------------------------------\nqreg = qk.QuantumRegister(7)\n\n# Map the virtual qubits to physical qubits on the backend.\n# NOTE: each virtual qubit must be mapped to a *unique* physical qubit.\n# The original code mapped qreg[0] and qreg[5] to the same physical qubit (12),\n# which is illegal and leads to errors during transpilation.\nlayout = {\n    qreg[0]: 12,\n    qreg[1]: 11,\n    qreg[2]: 13,\n    qreg[3]: 17,\n    qreg[4]: 14,\n    qreg[5]: 15,   # changed from 12 to a free physical qubit\n    qreg[6]: 6,\n}\n\n# ------------------------------------------------------------------\n# Create the measurement‑calibration circuits\n# ------------------------------------------------------------------\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2],   # the *virtual* qubits we want to calibrate\n    qr=qreg,\n    circlabel='mcal'\n)\n\nprint(meas_calibs[0])   # sanity‑check: display one of the calibration circuits\n\n# ------------------------------------------------------------------\n# Transpile the calibration circuits with the explicit layout.\n# Use the top‑level `transpile` function (the old\n# `qk.compiler.transpile` is deprecated and expects a single circuit,\n# not a list, which caused the “not a DAG” error).\n# ------------------------------------------------------------------\ntranspiled_calibs = qk.transpile(\n    meas_calibs,               # a list of QuantumCircuit objects\n    initial_layout=layout      # enforce the virtual‑to‑physical mapping\n)\n\n# If you need to execute the circuits later, you can use the transpiled list:\n# qk.execute(transpiled_calibs, backend=backend, shots=8192)\n```\nfix_description: \nThe original code used the deprecated `qk.compiler.transpile` on a list of circuits and supplied an invalid layout (duplicate physical qubit mapping). This raised “not a DAG”. The fix replaces the deprecated call with the modern `qk.transpile`, which correctly accepts a list of circuits, and corrects the layout by assigning a unique physical qubit to each virtual qubit. The rest of the script remains unchanged."
+        }
+      ]
+    }
+  ]
+}

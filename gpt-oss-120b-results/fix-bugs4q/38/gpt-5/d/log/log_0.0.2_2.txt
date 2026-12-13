@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer import AerSimulator\n\n# ----------------------------------------------------------------------\n# Build a circuit and store the statevector at three different points.\n# Each call to `save_statevector` receives a unique label so the snapshots\n# can be retrieved later.\n# ----------------------------------------------------------------------\nqc = QuantumCircuit(2)\nqc.save_statevector(label=\"initial\")   # state before any gate\nqc.h(0)\nqc.save_statevector(label=\"after_h\")   # state after the Hadamard\nqc.cx(0, 1)\nqc.save_statevector(label=\"final\")     # state after the CNOT\n\n# ----------------------------------------------------------------------\n# Use the Aer state‑vector simulator.  The simulator must be configured\n# to use the `statevector` method; otherwise a measurement‑based\n# simulation would raise an error when snapshots are present.\n# ----------------------------------------------------------------------\nsim = AerSimulator()\nsim.set_options(method=\"statevector\")   # ensure state‑vector simulation\n\n# Run the circuit\njob = sim.run(qc)\nresult = job.result()\n\n# ----------------------------------------------------------------------\n# Extract the saved statevectors from the snapshot data.\n# Each label maps to a list with a single NumPy array (the statevector).\n# ----------------------------------------------------------------------\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevectors = {label: snapshots[label][0] for label in snapshots}\n\n# Example: print the three saved statevectors\nfor name, vec in statevectors.items():\n    print(f\"{name}: {vec}\")\n```\nfix_description: Added proper imports and used `AerSimulator` with the `statevector` method. Provided unique labels to each `save_statevector` call, ran the circuit via `sim.run`, and extracted the saved statevectors from the snapshot data. This resolves the runtime error at the `execute` step and enables saving and accessing multiple statevectors in a single circuit."
+        }
+      ]
+    }
+  ]
+}

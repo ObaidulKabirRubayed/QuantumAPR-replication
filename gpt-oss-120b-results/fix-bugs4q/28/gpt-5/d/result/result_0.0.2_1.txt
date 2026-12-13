@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+circuit = QuantumCircuit(1)
+# The identity (do-nothing) gate was renamed from `iden` to `id` in newer Qiskit versions.
+circuit.id(0)
+
+print(circuit)
+
+----- fix_description -----
+Replaced the removed `iden` method with the current `id` method (the identity gate) and cleaned up the import to only bring in `QuantumCircuit`. This resolves the AttributeError caused by the outdated attribute name.

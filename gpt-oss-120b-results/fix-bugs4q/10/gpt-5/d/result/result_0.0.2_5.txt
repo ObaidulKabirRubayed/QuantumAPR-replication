@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+# Create a 1‑qubit quantum circuit
+qc = QuantumCircuit(1)
+
+# Use the Phase gate (P) instead of the deprecated U1 gate.
+# This avoids automatic decomposition into a U3 gate.
+qc.p(0.24, 0)
+
+# Print the circuit. No explicit decomposition is needed.
+print(qc)
+
+----- fix_description -----
+Replaced the deprecated `u1` gate with the modern `p` (phase) gate, which is not automatically decomposed into a `U3` gate. Also removed the wildcard import and the unnecessary `decompose()` call. This prevents the unwanted conversion of a U1 gate into a U3 gate.
