@@ -1,0 +1,1 @@
+The bug was caused by passing a list of circuits (`meas_calibs`) to `transpile()` instead of individual circuits. When specifying `initial_layout` with a circuit list, Qiskit's DAGCircuit expects each circuit to be processed separately. The fix iterates through each calibration circuit and transpiles them individually with the layout, which resolves the `'not a DAG'` error.

@@ -1,0 +1,1 @@
+Removed duplicated code block that was creating and populating `unctl_dag` twice with identical content. The duplicate lines 26-30 were causing qreg re-initialization during DAG substitution, leading to wire shuffling. Now the uncontrolled DAG is created once with proper register structure before applying the base gate operation.

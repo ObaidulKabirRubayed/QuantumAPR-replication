@@ -1,0 +1,1 @@
+Fixed measurement order by changing `circuit.measure([0,1,2], [0,1,2])` to `circuit.measure([2,1,0], [0,1,2])`. Qiskit uses little-endian ordering where qubit 0 maps to the rightmost bit in result strings. The reversed measurement order corrects the output from '011' to the expected '110'.

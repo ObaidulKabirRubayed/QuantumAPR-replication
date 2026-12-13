@@ -1,0 +1,1 @@
+Replaced U1 gate with equivalent U3 parameters to prevent automatic conversion during decomposition.

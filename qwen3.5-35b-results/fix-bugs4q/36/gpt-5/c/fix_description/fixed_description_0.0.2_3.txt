@@ -1,0 +1,1 @@
+Replaced the non-existent 'wait' method with the standard QuantumCircuit 'delay' method to resolve the AttributeError. The 'wait' gate was not available as a direct method on QuantumCircuit in the current Qiskit version, but 'delay(duration, qubits)' is the correct API for creating time delays in quantum circuits.

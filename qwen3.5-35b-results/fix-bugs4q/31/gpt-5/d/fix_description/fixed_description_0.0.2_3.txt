@@ -1,0 +1,1 @@
+Fixed measurement order by reversing qubit indices from [0,1,2] to [2,1,0] in circuit.measure() to match Qiskit's bit string ordering convention where results are displayed with classical bit 0 on the left.

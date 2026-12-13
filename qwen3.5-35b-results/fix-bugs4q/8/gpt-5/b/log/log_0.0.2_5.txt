@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 0, 1)\ncirc.crz(pi/4, 0, 2)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[qae[0],reg_b[0],reg_b[1]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: Corrected the control and target qubit indices in the initial circuit definition (`circ`) to align with the intended mapping applied via `qc.append`. The original code used indices (control=2, target=0/1) which mapped incorrectly when `U` was applied to `[qae[0], reg_b[0], reg_b[1]]`. The fix sets control=0 and targets=1/2 so that the control qubit (`qae[0]`) acts on the target qubits (`reg_b[0]`, `reg_b[1]`) as expected.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Changed `U` to `U.to_instruction()` when appending to `qc` to ensure the unitary operation is correctly applied.

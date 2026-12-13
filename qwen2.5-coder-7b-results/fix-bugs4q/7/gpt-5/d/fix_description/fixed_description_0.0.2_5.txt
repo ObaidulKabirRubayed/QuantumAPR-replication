@@ -1,0 +1,1 @@
+Fixed the issue with the wires being shuffled by correctly handling the application of the controlled gate in the substitute_node_with_dag method.

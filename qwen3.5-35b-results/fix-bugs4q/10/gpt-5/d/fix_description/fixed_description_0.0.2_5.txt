@@ -1,0 +1,1 @@
+Removed the call to `decompose()` which was converting U1 gates into U3 gates; printing the circuit directly preserves the original U1 gate structure as intended.

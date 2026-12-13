@@ -1,0 +1,1 @@
+Added .decompose() call before .control() to flatten nested QuantumCircuit instances into basic gates, preventing QiskitError when converting to controlled operations.

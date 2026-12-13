@@ -1,0 +1,1 @@
+Removed the measurement instructions from the circuit and corrected the `get_statevector()` method call to not include an index argument. Measurements can interfere with statevector simulation results or cause the simulator to return counts instead of the quantum state vector, and the index `(0)` is unnecessary for a single execution result where the full vector is desired.

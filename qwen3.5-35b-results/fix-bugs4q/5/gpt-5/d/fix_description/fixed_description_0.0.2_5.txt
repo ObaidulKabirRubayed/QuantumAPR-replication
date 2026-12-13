@@ -1,0 +1,1 @@
+Changed `qc = QuantumCircuit()` followed by `qc.from_qasm_str(qasm)` to directly create the circuit from QASM using `QuantumCircuit.from_qasm_str(qasm)`. The `from_qasm_str()` method should be called as a class method, not on an already instantiated empty circuit.

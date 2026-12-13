@@ -1,0 +1,1 @@
+Removed the initial_layout parameter from the transpile call for measurement calibration circuits. Measurement calibration circuits (from complete_meas_cal) should be transpiled with default layout settings to avoid DAG cycle errors that occur when custom layouts are applied during readout error mitigation circuit generation.

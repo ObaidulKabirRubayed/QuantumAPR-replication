@@ -1,0 +1,1 @@
+The issue is that the `substitute_node_with_dag` method does not handle the wires correctly when replacing a controlled gate. The fix involves adding a new wire for the controlled qubits and applying the controlled gate to the new wire.

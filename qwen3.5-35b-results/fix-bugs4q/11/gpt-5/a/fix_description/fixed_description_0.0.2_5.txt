@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that was resolving the parameter and removing it from the circuit's parameter view. The parameter `x` should remain unassigned to stay visible in ParameterView, which is the expected behavior for tracking parameters before final assignment.

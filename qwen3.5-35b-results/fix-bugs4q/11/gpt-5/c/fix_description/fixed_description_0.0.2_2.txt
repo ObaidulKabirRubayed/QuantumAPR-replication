@@ -1,0 +1,1 @@
+Removed the `circuit.assign_parameters` call which was resolving symbolic parameters to numeric values in-place, thereby removing `Parameter(x)` from the circuit's parameter view and replacing the global phase value with 0.001. Removing this line preserves the symbolic representation of `x`.

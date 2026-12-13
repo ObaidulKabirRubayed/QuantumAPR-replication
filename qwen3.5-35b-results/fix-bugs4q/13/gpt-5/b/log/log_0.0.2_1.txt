@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nqc = QuantumCircuit(3)\n\nouter_level = QuantumCircuit(2, name='outer')\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\nouter_level.append(inner_level, [0,1])\n\nqc.append(outer_level.decompose().control(), [0,1,2])\n```\nfix_description: Added `.decompose()` to `outer_level` before calling `.control()`. This ensures nested QuantumCircuit instructions are flattened into standard gate-level operations, allowing the control operation to succeed as described in the bug workaround.\n---"
+        }
+      ]
+    }
+  ]
+}

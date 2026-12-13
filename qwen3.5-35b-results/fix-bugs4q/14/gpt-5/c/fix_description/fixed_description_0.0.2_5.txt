@@ -1,0 +1,1 @@
+Fixed the expectation value calculation by using explicit matrix and statevector conversion methods for the non-Hermitian observable. The original code used adjoint operator composition (~StateFn(obs)) which may not properly handle non-Hermitian operators in QASM simulation, causing discrepancies between eval and sampled results.

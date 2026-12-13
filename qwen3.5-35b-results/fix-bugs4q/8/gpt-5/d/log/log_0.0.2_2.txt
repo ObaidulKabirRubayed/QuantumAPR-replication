@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[reg_b[0],reg_b[1],qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The qubit mapping in `qc.append` was incorrect relative to the control qubit index defined in `circ`. In `circ`, the control is at logical index 2 (via `crz(..., 2, ...)`). However, the append call `[qae[0], reg_b[0], reg_b[1]]` mapped U's index 2 to `reg_b[1]`. To match the expected behavior where `qae[0]` acts as the control for the CRZ gates, the qubit list was reordered to `[reg_b[0], reg_b[1], qae[0]]`, correctly mapping U's control qubit (index 2) to `qae[0]`.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\ncircuit.global_phase = x\nprint(circuit.parameters)\nprint(circuit.global_phase)\ncircuit.assign_parameters({x: 0.001}, inplace=True)\n```\nfix_description: Moved the print statements before the `assign_parameters` call to inspect the circuit's parameters and global phase in their symbolic state, preventing the substitution of `Parameter(x)` with `0.001` before printing.\n---"
+        }
+      ]
+    }
+  ]
+}

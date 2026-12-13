@@ -1,0 +1,16 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    phase_test_sched.shift_phase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions
+```
+fix_description: Changed `pulse.ShiftPhase` class instantiation to `phase_test_sched.shift_phase` method call within the build context to correctly register the parametrized frame change instruction in the schedule.
+---

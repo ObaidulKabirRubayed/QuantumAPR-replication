@@ -1,0 +1,1 @@
+The bug arises because `CircuitSampler` cannot directly sample non-Hermitian expectation values, dropping the imaginary component. The fix decomposes the observable into Hermitian parts (`Z^I` for real part, `-Y^I` for imaginary coefficient), samples them separately via QASM, and reconstructs the complex result to match the analytic `eval()` outcome.

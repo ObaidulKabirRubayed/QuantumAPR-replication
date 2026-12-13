@@ -1,0 +1,1 @@
+Fixed the `qc.initialize` calls by replacing integer arguments with valid state vectors (`[1, 0]` for |0⟩ and `[0, 1]` for |1⟩) and specifying correct qubit indices. The original code passed integers (0, 0), which caused a parameter length error during Qobj assembly in the simulator.

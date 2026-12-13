@@ -1,0 +1,1 @@
+Replaced `get_data` with `get_counts` and updated deprecated quantum circuit methods.

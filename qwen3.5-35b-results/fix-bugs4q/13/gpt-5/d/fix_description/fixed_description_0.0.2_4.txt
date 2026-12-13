@@ -1,0 +1,1 @@
+Added `.decompose()` before calling `.control()` to flatten nested sub-circuits into standard gates, resolving the error where non-gate instructions prevented control creation.

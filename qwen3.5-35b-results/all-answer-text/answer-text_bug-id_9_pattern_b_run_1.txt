@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    drive_ch = pulse.drive_channel(0)
+    pulse.ShiftPhase(phase, drive_ch)
+
+sched_instructions = list(phase_test_sched.instructions)
+```
+fix_description: The issue was that the ShiftPhase instruction with a Parameter wasn't being captured properly in the schedule. Fixed by explicitly capturing the instructions as a list rather than accessing them directly on the build context object, ensuring the parameterized instruction is retained in the final schedule output.
+---

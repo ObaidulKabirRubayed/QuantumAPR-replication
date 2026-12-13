@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1, label='Label', ctrl_state=0)\nqc.ccx(0, 1, 2, label='Label')\n```\nfix_description: Removed `ctrl_state` parameter from ccx gate call since older Qiskit versions do not support this parameter on ccx/CCX gates. The label parameter is preserved as it is widely supported across all gate types. This ensures compatibility while maintaining the intended labeling functionality.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nqc = QuantumCircuit(3)\n\nouter_level = QuantumCircuit(2, name='outer')\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\nouter_level.append(inner_level, [0,1])\n\nqc.append(outer_level.decompose().control(), [0,1,2])\n```\nfix_description: The error occurs because `QuantumCircuit.control()` cannot handle nested circuit instructions directly. To fix this, the outer circuit must be decomposed into its constituent gates before creating the controlled version. Added `.decompose()` to ensure the nested 'inner' circuit is flattened into standard gate operations that are compatible with control creation.\n---"
+        }
+      ]
+    }
+  ]
+}

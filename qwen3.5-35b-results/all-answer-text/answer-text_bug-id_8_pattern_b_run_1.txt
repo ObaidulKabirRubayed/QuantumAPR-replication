@@ -1,0 +1,22 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+qae = QuantumRegister(2,'qae')
+reg_b = QuantumRegister(2,'b')
+qc = QuantumCircuit(qae,reg_b)
+
+qc.crz(pi/2, qae[0], reg_b[0])
+qc.crz(pi/4, qae[0], reg_b[1])
+
+uni = Operator(qc)
+print(np.round(uni.data,1))
+qc.draw('mpl')
+```
+fix_description: Replaced the indirect method of constructing the unitary via an intermediate 3-qubit circuit and `Operator` append with direct application of `crz` gates on the target qubits (`qae[0]` as control, `reg_b[0]/reg_b[1]` as targets) to match the expected behavior. This resolves the index mapping mismatch where the control/target roles were scrambled in the Operator-based approach.
+---

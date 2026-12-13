@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+
+----- fix_description -----
+Removed the `assign_parameters` call that was resolving the parameter and removing it from the circuit's parameter view. The parameter `x` should remain unassigned to stay visible in ParameterView, which is the expected behavior for tracking parameters before final assignment.

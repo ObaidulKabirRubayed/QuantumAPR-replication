@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build() as phase_test_sched:\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions # ()\n```\nfix_description: Removed the `FakeAlmaden()` backend instance from the `pulse.build` context manager. The original code attempted to build a schedule with a mocked backend that enforces constraints preventing parameterized frame change instructions (like `ShiftPhase` with `Parameter`) from being added, resulting in an empty instruction list. Removing the specific backend constraint allows the parameterized instruction to be created and stored in the schedule as expected.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+
+    ########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+
+print(meas_calibs[0])
+
+# This line below is causing error if I add "initial_layout" in both qk.compiler.transpile and qk.execute
+transpiled_calib = qk.compiler.transpile(meas_calibs[0], initial_layout=layout)
+print(transpiled_calib)
+```
+fix_description: Captured the transpiled result in a variable. The original code called transpile() without assigning its output, which caused the 'not a DAG' error because the circuit wasn't properly processed before being used. Storing the transpiled circuit ensures it's valid and ready for execution.
+---

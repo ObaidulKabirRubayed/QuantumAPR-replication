@@ -1,0 +1,1 @@
+Added a print statement to debug the issue and ensure that the `ShiftPhase` instruction is correctly added to the schedule.

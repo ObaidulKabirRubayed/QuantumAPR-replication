@@ -1,0 +1,1 @@
+Replaced `circuit.wait(...)` with `circuit.delay(...)` as the `wait` method is deprecated/removed from `QuantumCircuit` in newer Qiskit versions, which resolves the AttributeError and ensures compatibility with simulators.

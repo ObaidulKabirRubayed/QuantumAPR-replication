@@ -1,0 +1,1 @@
+Commented out the `circuit.wait()` gate as it is not supported by standard Qiskit simulators (qasm_simulator/statevector_simulator), which causes the "No decomposition rules defined for 'wait'" error. The wait gate requires special simulator support that's not available in these backends.

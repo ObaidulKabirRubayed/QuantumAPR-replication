@@ -1,0 +1,1 @@
+The instruction `pulse.ShiftPhase(...)` was created but not registered with the schedule object inside the `pulse.build` context manager. The fix adds `phase_test_sched += ` to explicitly append the instruction to the schedule.

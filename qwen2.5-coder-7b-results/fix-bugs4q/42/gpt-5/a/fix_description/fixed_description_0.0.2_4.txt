@@ -1,0 +1,1 @@
+The `get_data` method was incorrectly used on the `Result` object. It should be replaced with `get_counts` to retrieve the measurement results.

@@ -1,0 +1,1 @@
+Changed the `circuit.wait` method call to `circuit.delay`. The 'wait' gate instruction lacks necessary decomposition rules for execution on simulators like `statevector_simulator`, causing a NotImplementedError. Using `delay` creates a timing instruction that is properly supported.

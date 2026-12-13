@@ -1,0 +1,73 @@
+bug_id,bug_type,prompt_type,fixed_at_least_once,fixed_all_five_times,try_1,try_2,try_3,try_4,try_5,num_successes
+1,Throw Exceptions,A,ok,fail,ok,ok,ok,fail,ok,4
+,,B,ok,ok,ok,ok,ok,ok,ok,5
+,,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,fail,ok,ok,fail,ok,ok,4
+5,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+7,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+9,Wrong Command,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+11,Output Wrong,A,ok,fail,ok,ok,fail,ok,ok,4
+,,B,ok,ok,ok,ok,ok,ok,ok,5
+,,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,ok,ok,ok,ok,ok,ok,5
+13,Throw Exceptions,A,ok,ok,ok,ok,ok,ok,ok,5
+,,B,ok,ok,ok,ok,ok,ok,ok,5
+,,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,fail,fail,ok,ok,ok,fail,3
+16,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+17,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+28,Throw Exceptions,A,ok,fail,fail,fail,fail,fail,ok,1
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+35,Throw Exceptions,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+36,Throw Exceptions,A,ok,fail,fail,ok,fail,ok,fail,2
+,,B,ok,fail,fail,fail,fail,fail,ok,1
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+38,Throw Exceptions,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+40,Throw Exceptions,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+42,Throw Exceptions,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,fail,fail,fail,ok,ok,ok,3
+10,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+14,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+8,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
+,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+31,Output Wrong,A,ok,fail,ok,fail,ok,ok,ok,4
+,,B,ok,fail,ok,ok,ok,fail,ok,4
+,,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,fail,ok,fail,fail,ok,ok,3

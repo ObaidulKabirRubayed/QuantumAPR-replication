@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.shift_phase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions # (FrameChange(...))\n```\nfix_description: Replaced the class constructor `pulse.ShiftPhase` with the functional API method `pulse.shift_phase`. In Qiskit Pulse's builder context, using the specific functional methods ensures that parameterized instructions are properly registered and handled, resolving the \"Frame change parametrization is not supported\" validation issue that prevented the instruction from being added to the schedule.\n---"
+        }
+      ]
+    }
+  ]
+}

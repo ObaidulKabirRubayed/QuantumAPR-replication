@@ -1,0 +1,1 @@
+Removed the `initial_layout` argument from the `transpile` call. Specifying a physical layout for measurement calibration circuits triggers a `DAGCircuitError` (graph cycle error) during analysis, so it must be omitted to allow successful transpilation and subsequent use for mitigation.

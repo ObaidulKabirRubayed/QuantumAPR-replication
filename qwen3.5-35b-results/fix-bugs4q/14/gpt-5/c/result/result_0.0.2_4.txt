@@ -1,0 +1,26 @@
+----- fixed_code -----
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+exp_val = StateFn(obs) @ StateFn(state)
+
+print(exp_val)
+
+print('Eval ', exp_val.eval())
+print('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),
+                               shots=100000)).convert(exp_val).eval())
+
+----- fix_description -----
+Removed the adjoint operator (~) from line 23 before StateFn(obs). The ~ operator was causing incorrect handling of non-Hermitian observables when used with CircuitSampler, resulting in loss of imaginary component. For non-Hermitian operators, the expectation value should be computed without the adjoint to preserve both real and imaginary parts correctly in QASM simulation.

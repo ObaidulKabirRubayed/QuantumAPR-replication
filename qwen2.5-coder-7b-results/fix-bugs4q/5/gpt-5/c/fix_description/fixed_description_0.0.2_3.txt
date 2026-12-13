@@ -1,0 +1,1 @@
+The issue was that the qasm string was not properly formatted. The measure statement was not correctly mapping qubit and classical register indices. The corrected code ensures that the measure statement correctly maps qubit `q[0]` to classical register `c[0]`.

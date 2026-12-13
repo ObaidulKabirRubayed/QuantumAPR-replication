@@ -1,0 +1,1 @@
+Added explicit schedule instruction addition using += to properly append the ShiftPhase instruction with the Parameter to the pulse schedule. The original code was missing the explicit assignment that registers the instruction in the build context.

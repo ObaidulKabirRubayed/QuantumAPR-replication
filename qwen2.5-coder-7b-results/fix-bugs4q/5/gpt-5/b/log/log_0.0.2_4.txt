@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n#backend = Aer.get_backend('qasm_simulator_py')\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = QuantumCircuit()\nqc.from_qasm_str(qasm)\n\nprint( qc.qasm() )\n```\nfix_description: The bug was caused by not properly creating a QuantumCircuit instance before using the from_qasm_str() method. This was fixed by creating a QuantumCircuit instance and assigning it to the qc variable.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Added unique labels ('initial', 'after_h', 'final') to the `save_statevector` calls. This resolves the "Duplicate key" error that occurred because multiple save instructions defaulted to the same identifier "statevector", allowing statevectors to be saved at multiple locations as required by the expected behavior.

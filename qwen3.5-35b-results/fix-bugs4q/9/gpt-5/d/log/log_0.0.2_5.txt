@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.drive_channel(0).shift_phase(phase)\n\nphase_test_sched.instructions # ()\n```\nfix_description: Changed `pulse.ShiftPhase` class instantiation to the channel method `.shift_phase()`. The frame change parametrization error occurs when using the instruction class directly with parameters in this context; the channel method handles parameterized frame changes correctly within a `pulse.build` context and ensures the instruction is added to the schedule.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from qiskit import execute, BasicAer, Aer
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+circuit.delay(1e-6, qubit)
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+```
+fix_description: Replaced `circuit.wait(1e-6, qubit)` with `circuit.delay(1e-6, qubit)` because the `wait()` method is not available on QuantumCircuit in this Qiskit version. The `delay()` method provides equivalent timing functionality and is supported across Qiskit versions for adding wait/delay operations to quantum circuits.
+---

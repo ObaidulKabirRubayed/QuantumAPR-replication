@@ -1,0 +1,1 @@
+Removed unsupported 'label' and 'ctrl_state' parameters from qc.ccx() method as this gate does not accept these keyword arguments in current Qiskit version.

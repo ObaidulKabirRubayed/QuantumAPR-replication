@@ -1,0 +1,1 @@
+Replaced the class constructor call `pulse.ShiftPhase` with the sequence method `phase_test_sched.shift_phase`, ensuring the parameterized instruction is correctly added to the build context.

@@ -1,0 +1,1 @@
+Changed `circuit.iden(0)` to `circuit.id(0)` as the identity gate method in Qiskit is called 'id', not 'iden'. This resolves the AttributeError where the QuantumCircuit object does not have an 'iden' attribute.

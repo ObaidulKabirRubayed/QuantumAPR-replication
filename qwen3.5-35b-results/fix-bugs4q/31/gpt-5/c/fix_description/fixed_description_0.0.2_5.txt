@@ -1,0 +1,1 @@
+Modified the classical bit mapping in `measure` to reverse the order (`[2,1,0]` instead of `[0,1,2]`). This ensures qubit 0 maps to the most significant bit in the count string, resulting in '110' as expected for the state $|011\rangle$ ($q_2=0, q_1=1, q_0=1$).

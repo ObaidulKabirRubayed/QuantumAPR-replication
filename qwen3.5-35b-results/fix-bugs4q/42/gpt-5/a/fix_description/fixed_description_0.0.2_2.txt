@@ -1,0 +1,1 @@
+Replaced deprecated `result.get_data()` method with the current `result.get_counts(qc)` method. The return value of `get_counts` is a dictionary containing bitstring counts directly, so the intermediate indexing of `['counts']` was removed.

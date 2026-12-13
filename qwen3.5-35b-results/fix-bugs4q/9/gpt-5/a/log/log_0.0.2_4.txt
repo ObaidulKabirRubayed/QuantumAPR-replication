@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = 0.0\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.shift_phase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions\n```\nfix_description: Replaced Parameter object with numeric value (0.0) and used pulse.shift_phase() function instead of ShiftPhase class constructor, as frame change parametrization is not supported in Qiskit Pulse. The parameter must be substituted with an actual value before building the schedule.\n---"
+        }
+      ]
+    }
+  ]
+}

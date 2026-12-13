@@ -1,0 +1,1 @@
+Replaced `result.get_data("solve_linear_sys")['counts']['1000']` and `result.get_data("solve_linear_sys")['counts']['1100']` with `result.get_counts(qc)['1000']` and `result.get_counts(qc)['1100']` respectively to correctly retrieve the counts of the measurement results.

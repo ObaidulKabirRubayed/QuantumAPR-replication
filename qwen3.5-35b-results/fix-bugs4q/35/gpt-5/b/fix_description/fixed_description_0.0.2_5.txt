@@ -1,0 +1,1 @@
+The bug was caused by passing the entire `meas_calibs` list to `transpile()` instead of a single circuit from it (`meas_calibs[0]`). Additionally, the layout was reduced to only include qubits [0, 1, 2] which are actually used in the calibration circuits, preventing DAG cycle errors during transpilation.

@@ -1,0 +1,1 @@
+Added `.decompose()` call to `outer_level` before `.control()` to expand nested circuit instructions into standard gates that can be controlled.

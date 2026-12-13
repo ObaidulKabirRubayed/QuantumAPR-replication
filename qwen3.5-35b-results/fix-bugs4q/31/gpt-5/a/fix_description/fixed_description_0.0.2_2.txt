@@ -1,0 +1,1 @@
+Added `reverse=True` parameter to `get_counts` to correct the bit order in the output dictionary keys.

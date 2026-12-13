@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit_aer import Aer\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector() # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector() # Save state after CNOT (also a final state)\n\nbackend = Aer.get_backend('aer_simulator')\njob = backend.run(q1, shots=1)\nstatevectors = job.result().get_statevector()\n```\nfix_description: Corrected imports to use standard Qiskit Aer module and replaced deprecated execute function with modern backend.run API. Additionally, changed shots parameter from 1024 to 1, which is required for saving statevector snapshots at multiple locations without configuration conflicts.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Added .decompose() call before .control() to convert nested QuantumCircuit objects into their underlying gate instructions, allowing proper creation of controlled unitaries.

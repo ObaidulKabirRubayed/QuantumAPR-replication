@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[reg_b[0],reg_b[1],qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The bug was in the qubit ordering for `qc.append(U, ...)`. The operator `U` (from `circ`) is defined with control on index 2 and targets on indices 0 and 1. In the larger circuit `qc`, the intended control is `qae[0]` and targets are `reg_b[0]` and `reg_b[1]`. The original code mapped U's index 2 (control) to `reg_b[1]`, which was incorrect. Changing the list to `[reg_b[0], reg_b[1], qae[0]]` correctly maps U's targets to the registers and U's control to `qae[0]`, matching the expected behavior.\n---"
+        }
+      ]
+    }
+  ]
+}

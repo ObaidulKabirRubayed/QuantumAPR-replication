@@ -1,0 +1,1 @@
+Fixed the qubit-classical bit mapping order in measurement. Changed `circuit.measure([0,1,2], [0,1,2])` to `circuit.measure([0,1,2], [2,1,0])` to correctly map qubit results so the expected '110' appears instead of reversed '011'. This accounts for Qiskit's endianness where classical bits are displayed right-to-left in output strings.

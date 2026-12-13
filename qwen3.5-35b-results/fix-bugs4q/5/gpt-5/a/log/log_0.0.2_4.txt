@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.qasm2 import loads\n\n#backend = Aer.get_backend('qasm_simulator_py')\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = loads(qasm)\n\nprint( qc.qasm() )\n```\nfix_description: The method `from_qasm_str()` was deprecated and removed in newer Qiskit versions. The fix replaces the instance method call with the supported `loads` function from `qiskit.qasm2`, which correctly parses the OpenQASM string into a QuantumCircuit object. Additionally, explicit imports are used instead of wildcard imports for clarity.\n---"
+        }
+      ]
+    }
+  ]
+}

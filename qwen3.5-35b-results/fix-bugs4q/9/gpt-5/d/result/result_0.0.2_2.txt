@@ -1,0 +1,14 @@
+----- fixed_code -----
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.frame_change(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions # ()
+
+----- fix_description -----
+Changed `pulse.ShiftPhase` to `pulse.frame_change` since frame change parametrization is the supported method for using Parameters with frame operations in Qiskit Pulse. ShiftPhase doesn't support parameterized frame changes directly.

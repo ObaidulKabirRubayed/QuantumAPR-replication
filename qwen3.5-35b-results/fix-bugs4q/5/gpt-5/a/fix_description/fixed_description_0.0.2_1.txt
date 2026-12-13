@@ -1,0 +1,1 @@
+The `from_qasm_str` method is a class method intended to initialize a new QuantumCircuit object from a string. In the buggy code, it was called on an existing empty instance without reassigning the result, leaving the circuit empty. Changed `qc = QuantumCircuit()` followed by `qc.from_qasm_str(qasm)` to `qc = QuantumCircuit.from_qasm_str(qasm)`.

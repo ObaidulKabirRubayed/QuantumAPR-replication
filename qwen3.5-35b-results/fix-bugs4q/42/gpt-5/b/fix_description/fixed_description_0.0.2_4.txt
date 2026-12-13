@@ -1,0 +1,1 @@
+Replaced `result.get_data("solve_linear_sys")['counts']` with `result.get_counts(qc).get(..., 0)` to fix the AttributeError. The `Result` object in modern Qiskit does not have a `get_data` method; counts are retrieved directly using `get_counts`. Additionally, used `.get(key, 0)` for robustness against missing bitstrings.

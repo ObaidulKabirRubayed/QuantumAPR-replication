@@ -1,0 +1,1 @@
+Removed the `ghz.measure(qr,cr)` instruction from the circuit. In Qiskit's statevector simulator, measurement operations collapse the quantum state, preventing the retrieval of the full superposition amplitudes. To correctly inspect the GHZ state vector (which is a superposition of $|00000\rangle$ and $|11111\rangle$), measurements should be omitted before simulation.

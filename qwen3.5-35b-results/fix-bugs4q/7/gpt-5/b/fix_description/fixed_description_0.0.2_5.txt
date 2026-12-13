@@ -1,0 +1,1 @@
+Removed the redundant duplicate initialization of `unctl_dag` and its associated register copying loop. The original code initialized and populated the DAG twice in succession, which was likely causing confusion in the Qiskit internal state or simply representing a copy-paste error that could interfere with wire mapping logic during substitution.

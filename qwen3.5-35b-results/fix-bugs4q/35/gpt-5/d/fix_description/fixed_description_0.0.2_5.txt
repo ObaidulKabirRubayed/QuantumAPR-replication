@@ -1,0 +1,1 @@
+Fixed the deprecated API call by replacing 'qk.compiler.transpile' with 'qk.transpile' (the current Qiskit API) and ensured we transpile individual circuit 'meas_calibs[0]' instead of the list 'meas_calibs'. The error 'DAGCircuitError: not a DAG' was caused by using outdated transpile function path.

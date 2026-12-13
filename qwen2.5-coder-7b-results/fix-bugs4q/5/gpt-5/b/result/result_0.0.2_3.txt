@@ -1,0 +1,18 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+# Correctly assigning the QuantumCircuit from qasm
+qc = qc.from_qasm_str(qasm)
+
+print(qc.qasm())
+
+----- fix_description -----
+The issue was that the QuantumCircuit object was not being updated after calling `from_qasm_str()`. The fix involves reassigning the `qc` variable to the result of `from_qasm_str()`.

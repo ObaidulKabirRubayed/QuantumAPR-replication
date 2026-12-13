@@ -1,0 +1,1 @@
+Removed unsupported parameters from gate methods. The `label` parameter is not supported by these methods in Qiskit's current API, and `ctrl_state` is only partially supported for cx gate. These parameters should be removed to ensure compatibility with the actual QuantumCircuit method signatures.

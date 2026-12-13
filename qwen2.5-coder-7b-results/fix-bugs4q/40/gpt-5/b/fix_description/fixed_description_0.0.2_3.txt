@@ -1,0 +1,1 @@
+Corrected the `initialize` method calls to pass the correct parameters. The `initialize` method expects a list of amplitudes and a list of qubits.

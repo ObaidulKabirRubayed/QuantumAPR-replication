@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure([0, 1, 2], [1, 0, 2])
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: The bug was caused by an incorrect mapping in the `measure` instruction. The original code mapped qubit 0 (which is set to '1' by `qc.x(0)`) to classical bit 0, resulting in the count string '001'. To produce the expected result '010', the measurement must map qubit 0 to classical bit 1. Changing the first argument of `measure` from `[1, 0, 2]` to `[0, 1, 2]` ensures that qubit 0 maps to classical bit 1 (via the second argument's permutation), yielding the correct count string.
+---

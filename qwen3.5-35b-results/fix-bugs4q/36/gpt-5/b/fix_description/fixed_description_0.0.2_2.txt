@@ -1,0 +1,1 @@
+Replaced 'circuit.wait()' with 'circuit.delay()' because the wait method is not available on QuantumCircuit objects in current Qiskit versions; delay() is the proper method for time delays.

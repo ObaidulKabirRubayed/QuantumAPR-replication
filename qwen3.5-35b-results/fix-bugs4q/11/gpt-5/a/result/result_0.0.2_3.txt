@@ -1,0 +1,12 @@
+----- fixed_code -----
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+circuit.assign_parameters({x: 0.001}, inplace=True)
+
+----- fix_description -----
+Moved the print statements before the `assign_parameters` call to inspect the circuit's parameters and global phase in their symbolic state, preventing the substitution of `Parameter(x)` with `0.001` before printing.

@@ -1,0 +1,1 @@
+Changed `result.get_data("solve_linear_sys")['counts']['1000']` to `result.get_counts(qc)['1000']`. The `get_counts()` method returns a dictionary containing the measurement results, and we should specify the circuit name or use the circuit object directly.

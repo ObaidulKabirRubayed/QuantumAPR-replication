@@ -1,0 +1,1 @@
+Changed `pulse.ShiftPhase` class instantiation to `phase_test_sched.shift_phase` method call within the build context to correctly register the parametrized frame change instruction in the schedule.

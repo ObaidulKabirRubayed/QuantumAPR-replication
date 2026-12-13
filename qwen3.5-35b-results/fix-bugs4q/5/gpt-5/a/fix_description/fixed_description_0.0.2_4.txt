@@ -1,0 +1,1 @@
+The method `from_qasm_str()` was deprecated and removed in newer Qiskit versions. The fix replaces the instance method call with the supported `loads` function from `qiskit.qasm2`, which correctly parses the OpenQASM string into a QuantumCircuit object. Additionally, explicit imports are used instead of wildcard imports for clarity.

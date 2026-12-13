@@ -1,0 +1,1 @@
+Fixed the qasm string to match the expected output by adding the missing measurement operation.

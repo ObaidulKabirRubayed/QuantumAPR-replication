@@ -1,0 +1,1 @@
+Removed the `.decompose()` call from `qc.decompose()` to prevent U1 gates from being automatically expanded into U3 gates.

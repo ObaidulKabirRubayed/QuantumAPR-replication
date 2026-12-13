@@ -1,0 +1,1 @@
+Removed the `circuit.wait(...)` instruction. The 'wait' gate is not supported by the 'statevector_simulator' backend and triggers a NotImplementedError due to missing decomposition rules. Removing it resolves the runtime error while preserving the correct final state vector calculation for this ideal simulator.

@@ -1,0 +1,15 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level.decompose(), [0,1])
+
+qc.append(outer_level.control().decompose(), [0,1,2])
+```
+fix_description: Added .decompose() to convert nested QuantumCircuit objects to their constituent gates before creating controlled unitaries, allowing Qiskit to properly recognize the operations as valid gate instructions.
+---

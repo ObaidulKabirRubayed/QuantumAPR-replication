@@ -1,0 +1,1 @@
+Replaced invalid `qc.initialize(0,0)` calls with `qc.x(1)`. The `initialize` method requires a valid state vector (list of amplitudes), and passing integers caused the "params is incorrect length" error. Using an X gate on qubit 1 correctly prepares the desired |0⟩|1⟩ state starting from the default |0⟩|0⟩ configuration without errors.

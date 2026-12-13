@@ -1,0 +1,1 @@
+Added missing `qc.append(U,[qae[0],reg_b[1]])` to match the intended unitary operation.

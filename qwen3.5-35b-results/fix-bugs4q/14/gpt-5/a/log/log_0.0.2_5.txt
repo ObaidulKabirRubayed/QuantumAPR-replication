@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(obs) @ StateFn(state)\n\nprint(exp_val)\n\nprint('Eval ', exp_val.eval())  # = 0+1j\n\n# Fix: Non-Hermitian observables must be decomposed into real and imaginary Hermitian parts for QASM sampling\nobs_real = Z ^ I\nobs_imag = -Y ^ I\nexp_val_real = ~StateFn(obs_real) @ StateFn(state)\nexp_val_imag = ~StateFn(obs_imag) @ StateFn(state)\n\nquantum_instance = QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)\nsampler = CircuitSampler(quantum_instance)\nprint('Qasm ', sampler.convert(exp_val_real).eval() + 1j * sampler.convert(exp_val_imag).eval())  # = 0+1j (up to shot noise)\n```\nfix_description: The bug arises because `CircuitSampler` cannot directly sample non-Hermitian expectation values, dropping the imaginary component. The fix decomposes the observable into Hermitian parts (`Z^I` for real part, `-Y^I` for imaginary coefficient), samples them separately via QASM, and reconstructs the complex result to match the analytic `eval()` outcome.\n---"
+        }
+      ]
+    }
+  ]
+}

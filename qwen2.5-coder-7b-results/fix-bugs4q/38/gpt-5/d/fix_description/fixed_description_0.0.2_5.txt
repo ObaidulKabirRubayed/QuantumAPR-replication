@@ -1,0 +1,1 @@
+The bug was caused by the quantum gate deletion mutations, which resulted in non-viable mutants. The issue was fixed by ensuring that the `execute` function's result is stored in a variable (`result`) before attempting to get the state vector from it.

@@ -1,0 +1,1 @@
+Replaced `circuit.wait` with `circuit.delay`. The `wait` method is deprecated or not available as a direct attribute on `QuantumCircuit` in the current environment/version of Qiskit, causing an `AttributeError`. The `delay` method is the supported equivalent for adding time delays to a circuit, which works with the statevector simulator without decomposition errors.

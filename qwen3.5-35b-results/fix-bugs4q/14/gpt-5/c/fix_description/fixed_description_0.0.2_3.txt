@@ -1,0 +1,1 @@
+Updated imports to include `AerSimulator` and changed the backend initialization from the deprecated `qasm_simulator` string lookup to using the `AerSimulator()` class directly. This ensures proper handling of non-Hermitian observable expectation values, aligning QASM results with statevector calculation outcomes.

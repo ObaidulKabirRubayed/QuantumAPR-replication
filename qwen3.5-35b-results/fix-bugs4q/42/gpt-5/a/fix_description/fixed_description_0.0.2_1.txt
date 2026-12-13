@@ -1,0 +1,1 @@
+Replaced `result.get_data` with `result.get_counts`, as the Result object does not have a `get_data` method in Qiskit. Additionally, removed the incorrect nested dictionary access for `['counts']` since `get_counts` returns the counts dictionary directly.

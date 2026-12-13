@@ -1,0 +1,1 @@
+Captured the transpiled result in a variable. The original code called transpile() without assigning its output, which caused the 'not a DAG' error because the circuit wasn't properly processed before being used. Storing the transpiled circuit ensures it's valid and ready for execution.

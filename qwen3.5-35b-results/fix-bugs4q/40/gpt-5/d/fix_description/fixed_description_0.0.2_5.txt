@@ -1,0 +1,1 @@
+The `qc.initialize` method expects a state vector (list or array of amplitudes) as the first argument, but integers were passed instead, causing the "params is incorrect length" error on the unitary simulator. Fixed by passing `[1, 0]` for qubit 0 (state |0⟩) and `[0, 1]` for qubit 1 (state |1⟩).

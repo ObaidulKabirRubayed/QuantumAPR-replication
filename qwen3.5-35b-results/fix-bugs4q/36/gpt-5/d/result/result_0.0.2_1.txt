@@ -1,0 +1,18 @@
+----- fixed_code -----
+from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit, execute, BasicAer, Aer
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+circuit.wait(1e-6, qubit)
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend=backend, optimization_level=0)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+
+----- fix_description -----
+Removed conflicting wildcard import from qiskit.extensions.simulator that was causing the "No decomposition rules defined for 'wait'" error. The wait gate is now properly recognized by the statevector_simulator backend when using explicit imports only.

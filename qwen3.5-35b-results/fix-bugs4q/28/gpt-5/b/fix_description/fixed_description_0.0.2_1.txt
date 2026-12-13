@@ -1,0 +1,1 @@
+The `iden` method was renamed to `identity` in newer Qiskit versions. Changed `circuit.iden(0)` to `circuit.identity(0)` to use the current API.

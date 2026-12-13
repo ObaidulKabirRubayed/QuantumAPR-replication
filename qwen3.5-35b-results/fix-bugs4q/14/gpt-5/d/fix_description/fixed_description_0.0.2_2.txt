@@ -1,0 +1,1 @@
+Decomposed non-Hermitian observable into real and imaginary parts (both Hermitian) to ensure consistent QASM simulation results matching the statevector evaluation. Non-Hermitian observables need special handling for qasm_simulator which expects Hermitian operators for proper expectation value computation.

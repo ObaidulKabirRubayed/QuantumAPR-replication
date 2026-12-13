@@ -1,0 +1,1 @@
+Changed `qc.u1(pi, qr[0])` to `qc.p(pi, qr[0])` and `qc.u1(pi/2, qr[1])` to `qc.p(pi/2, qr[1])`. Also changed `result.get_data("solve_linear_sys")['counts']['1000']` to `result.get_counts("solve_linear_sys")['1000']` and `result.get_data("solve_linear_sys")['counts']['1100']` to `result.get_counts("solve_linear_sys")['1100']`.

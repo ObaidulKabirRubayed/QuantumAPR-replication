@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import *\n\nq1 = QuantumCircuit(2)\nq1.save_statevector(label='initial') # Save initial state\nq1.h(0)\nq1.save_statevector(label='after_h') # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector(label='final') # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nstatevectors = job.result().get_statevector(key='final')\n```\nfix_description: The error `Duplicate key \"statevector\" in save instruction` occurred because multiple calls to `save_statevector()` used the default label, creating conflicting keys in the QOBJ. The fix assigns unique labels (`initial`, `after_h`, `final`) to each save instruction to allow saving statevectors at different locations simultaneously. Additionally, the retrieval method `get_statevector()` is updated to specify a key (`key='final'`) to disambiguate which snapshot to return, resolving the `QiskitError` regarding selecting available circuits/schedules.\n---"
+        }
+      ]
+    }
+  ]
+}

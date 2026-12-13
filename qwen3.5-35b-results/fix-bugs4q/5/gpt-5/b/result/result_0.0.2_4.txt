@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q[0] -> c[0];'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+Fixed the measure statement syntax in the QASM string. Changed `measure q -> c;` to `measure q[0] -> c[0];` to properly specify individual qubit and classical bit indices, which is required for Qiskit's from_qasm_str() method to correctly parse and execute the measurement operation.

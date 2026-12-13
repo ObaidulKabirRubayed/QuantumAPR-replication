@@ -1,0 +1,1 @@
+The `initialize` method requires a valid statevector (list/array of amplitudes), not integer indices. Additionally, qubit 0 starts in $|0\rangle$ by default. To set qubit 1 to $|1\rangle$, applying an X gate (`qc.x(1)`) is the correct and simpler approach compared to invalid `initialize` calls with incorrect parameters.

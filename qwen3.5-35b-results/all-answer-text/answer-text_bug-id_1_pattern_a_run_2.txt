@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2)
+```
+fix_description: Removed unsupported parameters 'label' and 'ctrl_state' from the `ccx` method call as this specific gate implementation in the current environment does not accept these arguments, whereas the `cx` method supports them.
+---

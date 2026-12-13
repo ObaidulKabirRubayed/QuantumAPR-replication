@@ -1,0 +1,1 @@
+Added an explicit decomposition step for the `outer_level` QuantumCircuit before calling `.control()`. This ensures that nested circuit instructions are expanded into basic gates, allowing the controlled unitary operation to proceed without raising a QiskitError about non-gate instructions.

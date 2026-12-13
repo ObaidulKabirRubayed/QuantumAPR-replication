@@ -1,0 +1,1 @@
+Removed unsupported `ctrl_state` parameter from the ccx gate call, as not all controlled-gate methods (ccx, toffoli, mcx, etc.) support this parameter in certain Qiskit versions. The cx gate still accepts these parameters as expected.

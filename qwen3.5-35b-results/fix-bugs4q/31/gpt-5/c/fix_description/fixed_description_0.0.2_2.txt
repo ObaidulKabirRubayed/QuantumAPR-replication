@@ -1,0 +1,1 @@
+Modified the qubit order in `circuit.measure` from `[0,1,2]` to `[2,1,0]`. This corrects the bit string orientation in the output counts, ensuring that the physical state of the qubits is represented as '110' (where qubit 0 is the most significant bit) instead of '011', matching the user's expected behavior.

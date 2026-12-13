@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.visualization import *\n#Creating a quantum circuit with two qubits\nqc=QuantumCircuit(2)\n\n#Set the state of the first qubit to|0⟩ and set the state of the second qubit to|1⟩.\nqc.initialize([1, 0], 0)\nqc.initialize([0, 1], 1)\n#or\n#qc.reset(0)\n#qc.reset(1)\n#qc.x(1)\n\n#Applying Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n\n#Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit\nqc.cx(0,1)\n\n#Applying Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n#display(qc.draw()) \nusim = Aer.get_backend('unitary_simulator')\nqobj = assemble(qc)\nunitary = usim.run(qobj).result().get_unitary()\narray_to_latex(unitary, pretext=\"\\\\text{Circuit = }\\n\")\n```\nfix_description: Fixed the `qc.initialize` calls to pass valid state vectors instead of scalar integers. The first qubit is initialized to |0⟩ using `[1, 0]`, and the second qubit is initialized to |1⟩ using `[0, 1]`. This resolves the \"Invalid qobj 'initialize' instruction ('params' is incorrect length)\" error by ensuring the parameter dimensions match the expected state vector format for the simulator.\n---"
+        }
+      ]
+    }
+  ]
+}

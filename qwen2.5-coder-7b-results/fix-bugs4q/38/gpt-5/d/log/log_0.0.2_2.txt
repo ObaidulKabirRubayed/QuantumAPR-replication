@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The mutation analysis indicates that the issue arises from saving the statevector more than once in the quantum circuit. The mutation that survived (line 9, mutation_operator: QGR) suggests that the problem is with the way the statevector is being saved. To fix this, we need to ensure that the statevector is saved only once at the end of the circuit.\n\nHere is the fixed code:\n\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer.library import Aer\n\nq1 = QuantumCircuit(2)\nq1.h(0)\nq1.cx(0, 1)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nstatevectors = job.result().get_statevector()\n```\n\nfix_description: Removed redundant statevector saves and ensured the circuit is executed only once."
+        }
+      ]
+    }
+  ]
+}

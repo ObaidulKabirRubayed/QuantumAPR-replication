@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit_aer import Aer
+
+q1 = QuantumCircuit(2)
+q1.save_statevector() # Save initial state
+q1.h(0)
+q1.save_statevector() # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector() # Save state after CNOT (also a final state)
+job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=0)
+statevectors = job.result().get_statevector()
+
+----- fix_description -----
+Fixed import statement to properly import the Aer module and changed the shots parameter to 0. The original code used an incorrect or outdated import path for 'Aer' which caused a NameError at the execute command, and using shots=1024 with intermediate statevector snapshots can lead to compatibility errors on the 'aer_simulator'; setting shots=0 ensures deterministic statevector simulation supports multiple snapshot saves.

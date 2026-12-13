@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2)
+
+----- fix_description -----
+Removed the unsupported 'label' and 'ctrl_state' keyword arguments from the `qc.ccx` call, as this method does not accept these parameters in the current Qiskit version, which was causing the TypeError. The `qc.cx` call retains its arguments as it supports them.

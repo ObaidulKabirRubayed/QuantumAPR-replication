@@ -1,0 +1,1 @@
+The method `QuantumCircuit.from_qasm_str()` is a classmethod that returns a new circuit instance and does not modify an existing one in place. The fix assigns the return value of `from_qasm_str` directly to `qc`, replacing the redundant instantiation and call pattern.

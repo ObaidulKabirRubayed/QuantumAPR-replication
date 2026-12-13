@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The problem arises because the `Operator` class in Qiskit does not handle the qubit indices correctly when a circuit is passed to it. It treats the circuit as if it operates on all qubits, rather than on the specified qubits.\n\nTo fix this, we need to ensure that the circuit passed to the `Operator` class only contains the operations on the qubits we are interested in. We can do this by creating a new circuit that only includes the relevant operations.\n\nHere is the fixed code:\n\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\n\n# Extract the relevant operations for the desired qubits\nqc_relevant = QuantumCircuit(2)\nqc_relevant.crz(pi/2,0,1)\nqc_relevant.crz(pi/4,0,0)\nU = Operator(qc_relevant)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[qae[0],reg_b[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\n\n### Fix Description:\n1. **Extract Relevant Operations**: We created a new circuit `qc_relevant` that includes only the operations on the qubits we are interested in (qubit 2 in the original circuit).\n2. **Pass Relevant Circuit to `Operator`**: We passed `qc_relevant` to the `Operator` class instead of the original circuit `circ`.\n\nThis ensures that the unitary matrix is correctly constructed based on the operations on the specified qubits."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Removed redundant statevector saves and ensured the circuit is executed only once.

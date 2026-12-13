@@ -1,0 +1,1 @@
+Removed `ghz.measure(qr,cr)` which was collapsing the quantum state superposition before simulation, and updated `get_statevector(0)` to `get_statevector()` for correct result retrieval. This allows the statevector simulator to return the coefficients of the GHZ state ($|00000\rangle$ and $|11111\rangle$) as expected.

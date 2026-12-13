@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+circuit = QuantumCircuit(1)
+circuit.i(0)
+print(circuit)
+```
+fix_description: The method `iden` was deprecated and removed in favor of `i` in recent versions of Qiskit. Updating the call to `circuit.i(0)` resolves the AttributeError.
+---

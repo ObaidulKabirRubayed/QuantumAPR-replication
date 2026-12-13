@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2, 2, 0)\ncirc.crz(pi/4, 2, 1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae, reg_b)\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data, 1))\nqc.draw('mpl')\n```\nfix_description: The bug lies in the order of qubits passed to `qc.append(U, [...])`. In the original circuit `circ`, qubit index 2 was the control and indices 0 and 1 were targets. However, the buggy code mapped these indices such that index 2 (control) corresponded to `reg_b[1]` and index 0 (target pi/2) corresponded to `qae[0]`. The correct fix reorders the qubits in the append list to `[reg_b[0], reg_b[1], qae[0]]`, ensuring that Operator indices 0, 1, 2 map correctly to `reg_b[0]` (target pi/2), `reg_b[1]` (target pi/4), and `qae[0]` (control), aligning with the intended gate logic.\n---"
+        }
+      ]
+    }
+  ]
+}

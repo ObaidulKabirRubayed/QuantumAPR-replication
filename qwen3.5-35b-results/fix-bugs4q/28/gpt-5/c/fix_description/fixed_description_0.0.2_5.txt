@@ -1,0 +1,1 @@
+The `iden` method was renamed to `i` in Qiskit for applying the Identity gate. Changed `circuit.iden(0)` to `circuit.i(0)` to fix the AttributeError.

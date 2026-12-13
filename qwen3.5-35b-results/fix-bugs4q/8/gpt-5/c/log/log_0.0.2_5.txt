@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[reg_b[0],reg_b[1],qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The bug arose from an incorrect mapping of logical indices to physical qubits when applying the unitary matrix. In the source circuit `circ`, index 2 represents the control qubit for CRZ gates, while indices 0 and 1 are targets. The original code mapped the target qubit list `[qae[0],reg_b[0],reg_b[1]]` incorrectly to U's indices, causing `reg_b[1]` to act as the control instead of `qae[0]`. Fixing the order to `[reg_b[0],reg_b[1],qae[0]]` ensures that matrix index 2 (control) maps to physical qubit `qae[0]`, aligning with the intended operation.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\nqr = QuantumRegister(5,'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\nghz.h(qr[0])\nghz.cx(qr[0],qr[1])\nghz.cx(qr[1],qr[2])\nghz.cx(qr[2],qr[3])\nghz.cx(qr[3],qr[4])\nghz.barrier(qr)\nghz.measure(qr,cr)\nghz.draw()\n\nsim_backend = BasicAer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nprint(sim_result.get_statevector())\n```\nfix_description: Removed the index argument (0) from get_statevector(). The result object's get_statevector() method for a single circuit returns the full statevector array without requiring an index parameter. Passing 0 incorrectly accesses only the first element of the statevector, truncating the output and causing incorrect results.\n---"
+        }
+      ]
+    }
+  ]
+}

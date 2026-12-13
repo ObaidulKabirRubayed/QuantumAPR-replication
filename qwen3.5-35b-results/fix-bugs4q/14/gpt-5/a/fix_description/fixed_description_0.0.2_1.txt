@@ -1,0 +1,1 @@
+Changed the number of shots from 100000 to 0. Setting shots to 0 forces the QASM simulator to run in exact simulation mode (statevector-like), which correctly computes complex expectation values for non-Hermitian observables without shot noise, matching the result of `exp_val.eval()`.

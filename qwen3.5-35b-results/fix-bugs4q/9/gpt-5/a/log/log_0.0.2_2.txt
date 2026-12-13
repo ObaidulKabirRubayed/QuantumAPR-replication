@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nsched = pulse.Schedule(name=\"shift_sched\")\nsched += pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\nphase_test_sched = sched\n```\nfix_description: Changed from pulse.build context manager to Schedule construction with explicit schedule += statement. The frame change parametrization issue occurs because ShiftPhase parameters are not properly recognized within the pulse.build() context in certain Qiskit versions. Using a Schedule object directly allows the parameterized instruction to be preserved and added to the schedule's instructions list correctly.\n---"
+        }
+      ]
+    }
+  ]
+}

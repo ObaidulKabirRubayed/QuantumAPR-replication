@@ -1,0 +1,1 @@
+Fixed two issues: (1) Changed `meas_calibs` to `meas_calibs[0]` to transpile a single circuit instead of the list, and (2) Changed duplicate physical qubit mapping from 12 to 9 for qreg[5] since both qreg[0] and qreg[5] were mapped to the same physical qubit 12, causing invalid layout conflicts.

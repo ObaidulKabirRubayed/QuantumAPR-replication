@@ -1,0 +1,1 @@
+Added .decompose() before calling .control() on outer_level to convert nested circuit instructions into basic gates, preventing the QiskitError when creating controlled unitaries.

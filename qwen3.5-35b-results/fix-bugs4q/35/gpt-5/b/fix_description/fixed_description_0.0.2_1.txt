@@ -1,0 +1,1 @@
+Removed the initial_layout parameter from the transpile call for measurement calibration circuits. The complete_meas_cal function creates circuits only for the specified qubit_list (0, 1, 2), while the layout dictionary contains mappings for all 7 qubits in the register. Passing a layout with qubits that don't exist in the circuit causes a DAG cycle error during transpilation.

@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+circuit = QuantumCircuit(1)
+circuit.i(0)
+print(circuit)
+```
+fix_description: Renamed the QuantumCircuit method from 'iden' to 'i', as 'iden' was deprecated and renamed in newer versions of Qiskit.
+---

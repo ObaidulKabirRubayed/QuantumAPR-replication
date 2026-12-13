@@ -1,0 +1,1 @@
+Changed 'iden' to 'id' as the identity gate method was renamed in newer Qiskit versions.

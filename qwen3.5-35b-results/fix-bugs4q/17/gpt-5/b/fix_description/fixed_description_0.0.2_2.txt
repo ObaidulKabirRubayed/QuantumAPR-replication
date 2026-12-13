@@ -1,0 +1,1 @@
+Changed the measure method to use QuantumRegister and ClassicalRegister objects for qubit indices instead of plain integers. This ensures proper mapping when measuring with a permutation - each quantum bit at position [1,0,2] correctly maps to corresponding classical bits at positions [1,0,2], allowing the measurement result to reflect the intended permutation order.

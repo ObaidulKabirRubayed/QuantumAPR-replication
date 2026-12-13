@@ -1,0 +1,1 @@
+Added .decompose() call before .control() to flatten the nested QuantumCircuit into gate instructions, allowing successful conversion to a controlled unitary.

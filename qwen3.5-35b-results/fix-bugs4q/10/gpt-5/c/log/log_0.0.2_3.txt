@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.p(0.24, 0)\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` method with `p` method to prevent U1 gates from being decomposed into U3 and resolve the deprecation warning.\n---"
+        }
+      ]
+    }
+  ]
+}

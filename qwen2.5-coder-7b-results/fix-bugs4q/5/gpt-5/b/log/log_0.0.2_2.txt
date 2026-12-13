@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = QuantumCircuit()\nqc.from_qasm_str(qasm)\n\nprint(qc.qasm())\n```\nfix_description: Removed unnecessary comment and corrected the measure instruction.\n---"
+        }
+      ]
+    }
+  ]
+}

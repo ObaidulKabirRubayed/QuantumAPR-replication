@@ -1,0 +1,1 @@
+Removed the backend argument from the `pulse.build` context manager to bypass parametrization validation checks that were dropping the parameterized ShiftPhase instruction for the specified mock backend. This allows the instruction with the Parameter object to be correctly added to the schedule's instruction list.

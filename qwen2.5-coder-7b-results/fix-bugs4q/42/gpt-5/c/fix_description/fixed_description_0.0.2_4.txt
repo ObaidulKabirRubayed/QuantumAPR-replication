@@ -1,0 +1,1 @@
+Replaced deprecated `u1` and `cu1` methods with the recommended `p` and `cp` methods, respectively. Updated the code to use the `get_counts` method instead of `get_data` to retrieve measurement results from the result object.

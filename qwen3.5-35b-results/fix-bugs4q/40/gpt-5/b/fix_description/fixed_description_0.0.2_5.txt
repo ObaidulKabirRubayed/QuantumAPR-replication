@@ -1,0 +1,1 @@
+Replaced the invalid `qc.initialize` calls (which caused a 'params is incorrect length' error due to passing scalar integers instead of a statevector) with the valid gate operation `qc.x(1)`. This sets qubit 1 to |1⟩ while leaving qubit 0 in its default |0⟩ state, fulfilling the required initialization.

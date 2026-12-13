@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\ncircuit.global_phase = x\n# circuit.assign_parameters({x: 0.001}, inplace=True)\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: The line `circuit.assign_parameters({x: 0.001}, inplace=True)` resolves the symbolic parameter `x` to a numeric value, causing it to disappear from the circuit's parameter view and setting the global phase to `0.001`. Removing (or commenting out) this assignment ensures that `Parameter(x)` remains in the parameter view and the global phase retains its symbolic identity `x`, satisfying the expected behavior.\n---"
+        }
+      ]
+    }
+  ]
+}

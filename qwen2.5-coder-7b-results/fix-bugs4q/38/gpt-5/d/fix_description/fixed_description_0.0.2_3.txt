@@ -1,0 +1,1 @@
+Added `result` to capture the execution result and avoid any issues related to the `job` variable.

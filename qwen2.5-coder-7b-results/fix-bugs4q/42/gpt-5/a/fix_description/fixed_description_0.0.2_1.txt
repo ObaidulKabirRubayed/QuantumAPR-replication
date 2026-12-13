@@ -1,0 +1,1 @@
+The `get_data` method does not exist in the `Result` object. Instead, we use `get_counts` to get the measurement results, and then extract the counts dictionary to access specific measurement outcomes.

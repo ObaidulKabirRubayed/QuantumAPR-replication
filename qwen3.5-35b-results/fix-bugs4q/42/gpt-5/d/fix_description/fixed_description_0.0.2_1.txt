@@ -1,0 +1,1 @@
+Changed `result.get_data("solve_linear_sys")` to `result.get_counts("solve_linear_sys")` on lines 53 and 54, since the Result object in Qiskit does not have a `get_data()` method. The correct method for retrieving measurement counts from a Result object is `get_counts()`.

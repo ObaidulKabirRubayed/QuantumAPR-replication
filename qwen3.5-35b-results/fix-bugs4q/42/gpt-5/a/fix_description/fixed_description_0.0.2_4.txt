@@ -1,0 +1,1 @@
+Removed incorrect `get_data()` calls on Result object - replaced with `result.get_counts()` which is the correct method to retrieve histogram counts from Qiskit Result objects.

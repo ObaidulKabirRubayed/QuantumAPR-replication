@@ -1,0 +1,1 @@
+Replaced the non-existent circuit.wait() method with WaitGate appended to the circuit, and removed wildcard imports that were not providing proper access to wait functionality.

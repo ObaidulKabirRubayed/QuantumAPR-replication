@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nimport qiskit as qk\nfrom qiskit.ignis.mitigation import *\nqreg = qk.QuantumRegister(7)\nlayout = {qreg[0]: 12, \n          qreg[1]: 11,\n          qreg[2]: 13}\n\n\n    ########## error mitigation ##########\n\nmeas_calibs, state_labels = complete_meas_cal(\n    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') \nprint(meas_calibs[0])\n\nqk.compiler.transpile(meas_calibs[0], initial_layout=layout)\n```\nfix_description: The bug was caused by passing the entire `meas_calibs` list to `transpile()` instead of a single circuit from it (`meas_calibs[0]`). Additionally, the layout was reduced to only include qubits [0, 1, 2] which are actually used in the calibration circuits, preventing DAG cycle errors during transpilation.\n---"
+        }
+      ]
+    }
+  ]
+}

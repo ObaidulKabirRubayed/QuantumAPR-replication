@@ -1,0 +1,1 @@
+Removed the unsupported `circuit.wait(1e-6, qubit)` line that causes AttributeError since the wait method is not available on QuantumCircuit in this Qiskit version. This fixes the execution error while preserving the core circuit functionality.

@@ -1,0 +1,1 @@
+Changed `pulse.ShiftPhase` to `pulse.frame_change` since frame change parametrization is the supported method for using Parameters with frame operations in Qiskit Pulse. ShiftPhase doesn't support parameterized frame changes directly.

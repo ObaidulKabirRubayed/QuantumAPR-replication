@@ -1,0 +1,1 @@
+Replaced the deprecated `qc.u1` method with `qc.p`, which is functionally equivalent and recommended by Qiskit to avoid deprecation warnings and incorrect decomposition behavior in newer versions.

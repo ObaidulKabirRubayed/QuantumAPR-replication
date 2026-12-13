@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "fixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer import *\nn = 3\nq = QuantumRegister(n)\nc = ClassicalRegister(n)\nqc = QuantumCircuit(q, c, name=\"circuit\")\nqc.x(0)\nqc.measure([0, 1, 2], [1, 0, 2])\nBACKEND_OPTS_SV = {\"method\": \"statevector\"}\nres_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()\nprint(\"counts = \" + str(res_SV.get_counts()))\n```\nfix_description: Changed the `measure` arguments from `qc.measure([1, 0, 2], [1, 0, 2])` to `qc.measure([0, 1, 2], [1, 0, 2])`. This ensures that qubit 0 (which is in state |1⟩) is mapped to classical bit 1, and qubit 1 is mapped to classical bit 0, resulting in the expected measurement counts `{'010': 1}`. The original code incorrectly mapped qubits based on the permutation list indices rather than identity mapping to the target permutation.\n\n---"
+        }
+      ]
+    }
+  ]
+}

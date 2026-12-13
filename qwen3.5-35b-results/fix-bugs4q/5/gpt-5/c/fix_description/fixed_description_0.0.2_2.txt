@@ -1,0 +1,1 @@
+Changed `QuantumCircuit()` followed by `qc.from_qasm_str(qasm)` to use the static method `QuantumCircuit.from_qasm_str(qasm)` directly, which properly creates a circuit from the QASM string.

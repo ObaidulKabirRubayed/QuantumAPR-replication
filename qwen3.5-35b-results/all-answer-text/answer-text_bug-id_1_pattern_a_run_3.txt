@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2)
+```
+fix_description: The `ccx` method does not accept `label` or `ctrl_state` parameters in the current Qiskit version/context. These unsupported arguments were removed from the `qc.ccx` call to prevent a TypeError and allow the code to execute correctly.
+---

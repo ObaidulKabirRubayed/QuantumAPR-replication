@@ -1,0 +1,1 @@
+Ensured that the uncontrolled qubits are rewired to maintain the correct order when substituting a controlled gate.

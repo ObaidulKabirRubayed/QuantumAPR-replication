@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.u1(0.24,0)\nprint(qc)\n```\nfix_description: Removed the `.decompose()` method call to prevent U1 gates from being automatically expanded into U3 gates during output.\n---"
+        }
+      ]
+    }
+  ]
+}

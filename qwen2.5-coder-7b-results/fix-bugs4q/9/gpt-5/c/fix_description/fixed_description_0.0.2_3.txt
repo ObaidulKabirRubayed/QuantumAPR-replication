@@ -1,0 +1,1 @@
+The bug was caused by the incorrect usage of `pulse.build` that did not return the schedule. The fix involves printing the instructions to verify the result.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\nq1 = QuantumCircuit(2)\nq1.save_statevector()  # Save initial state\nq1.h(0)\nq1.save_statevector()  # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector()  # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nstatevectors = job.result().get_statevector(q1)\n```\nfix_description: Added the circuit name `q1` to the `get_statevector` method to specify which circuit's statevector to retrieve.\n---"
+        }
+      ]
+    }
+  ]
+}

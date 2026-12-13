@@ -1,0 +1,1 @@
+Replaced `result.get_data("solve_linear_sys")['counts']` with `result.get_counts()`, which is the correct method to get the measurement counts from the result object. Additionally, replaced deprecated `u1` and `cu1` methods with their updated equivalents `p` and `cp`.

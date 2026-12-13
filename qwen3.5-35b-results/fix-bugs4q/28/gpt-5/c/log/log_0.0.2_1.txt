@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\ncircuit = QuantumCircuit(1)\ncircuit.id(0)\nprint(circuit)\n```\nfix_description: Changed 'iden' to 'id' - In newer Qiskit versions, the identity gate method was renamed from 'iden()' to 'id()' in the API. This is a compatibility fix for updated Qiskit versions where the 'iden' attribute no longer exists on QuantumCircuit objects.\n---"
+        }
+      ]
+    }
+  ]
+}

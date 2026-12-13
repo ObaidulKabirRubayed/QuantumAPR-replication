@@ -1,0 +1,1 @@
+Removed the `.decompose()` method call to prevent U1 gates from being automatically expanded into U3 gates during output.

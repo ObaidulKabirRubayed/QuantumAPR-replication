@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute\nfrom qiskit import Aer\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector() # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector() # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=0)\nstatevectors = job.result().get_statevector()\n```\nfix_description: Corrected the import statement to properly include `Aer` from `qiskit`, and changed the `shots` parameter in `execute` to `0` to enable statevector simulation with intermediate saves without sampling conflicts.\n---"
+        }
+      ]
+    }
+  ]
+}

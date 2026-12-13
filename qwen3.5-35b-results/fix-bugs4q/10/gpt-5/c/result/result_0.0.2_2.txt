@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose(basis_gates=['u', 'cx']))
+
+----- fix_description -----
+Modified the `decompose()` method call to include a `basis_gates` argument (specifically `['u', 'cx']`) to prevent U1 gates from being decomposed into U3 gates, ensuring the circuit diagram retains the U1 gate representation as expected by the test.

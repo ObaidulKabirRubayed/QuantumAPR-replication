@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer import *\nn = 3\nq = QuantumRegister(n)\nc = ClassicalRegister(n)\nqc = QuantumCircuit(q, c, name=\"circuit\")\nqc.x(0)\nqc.measure([q[0], q[1], q[2]], [c[1], c[0], c[2]])\nBACKEND_OPTS_SV = {\"method\": \"statevector\"}\nres_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()\nprint(\"counts = \" + str(res_SV.get_counts()))\n```\nfix_description: Fixed the measure line to correctly reference qubit and classical register elements using explicit indexing (q[0], q[1], q[2] and c[1], c[0], c[2]). The original code passed raw integers [1, 0, 2] instead of proper register element references. The permutation [c[1], c[0], c[2]] ensures the flipped qubit (q[0]) maps to classical bit c[1], producing the expected result '010' with the middle bit set to 1.\n---"
+        }
+      ]
+    }
+  ]
+}

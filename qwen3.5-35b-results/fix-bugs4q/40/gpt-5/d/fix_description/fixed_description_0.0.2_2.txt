@@ -1,0 +1,1 @@
+Fixed the initialize instruction on line 9 - changed from `qc.initialize(0,0)` to `qc.initialize(1,1)` to correctly set the second qubit to state |1⟩ instead of incorrectly setting it to |0⟩.

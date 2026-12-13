@@ -1,0 +1,1 @@
+Initialized the QuantumCircuit object with the correct number of qubits before calling from_qasm_str().

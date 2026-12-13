@@ -1,0 +1,1 @@
+Changed `Operator(circ)` to `Operator(circ.to_gate())` to ensure that the circuit is treated as a gate and applied correctly to the target qubits.

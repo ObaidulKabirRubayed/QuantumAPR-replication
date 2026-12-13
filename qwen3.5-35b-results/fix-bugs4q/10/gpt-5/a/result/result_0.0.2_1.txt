@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+print(qc)
+
+----- fix_description -----
+Removed the `.decompose()` method call. In Qiskit, calling `.decompose()` on a circuit containing U1 gates often converts them to the standard basis (U3 gates). By printing the circuit object directly without decomposition, the original U1 gate structure is preserved in the output.

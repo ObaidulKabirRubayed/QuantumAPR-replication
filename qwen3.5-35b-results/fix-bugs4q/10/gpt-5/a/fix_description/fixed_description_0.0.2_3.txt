@@ -1,0 +1,1 @@
+Removed the `.decompose()` method call which automatically converted U1 gates into U3 gates, ensuring the original U1 gate representation is preserved in the output.

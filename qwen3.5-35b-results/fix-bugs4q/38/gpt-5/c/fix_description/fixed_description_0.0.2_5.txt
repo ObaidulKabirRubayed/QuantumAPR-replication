@@ -1,0 +1,1 @@
+Removed the redundant save_statevector() call on line 5 to eliminate the "Duplicate key 'statevector' in save instruction" error. Multiple save_statevector() instructions without unique keys cause conflicts, so keeping only saves after gate operations resolves the issue while maintaining the ability to inspect state at different circuit locations.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute, assemble, transpile, Aer\nfrom qiskit.visualization import array_to_latex\n\n#Creating a quantum circuit with two qubits\nqc=QuantumCircuit(2)\n\n#Set the state of the first qubit to|0⟩ and set the state of the second qubit to|1⟩.\nqc.initialize(1,1)\n\n#Applying Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n#Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit\nqc.cx(0,1)\n\n#Applying Hadamard to both qubits\nqc.h(0)\nqc.h(1)\n\n#display(qc.draw()) \nusim = Aer.get_backend('unitary_simulator')\nqobj = assemble(qc)\nunitary = usim.run(qobj).result().get_unitary()\narray_to_latex(unitary, pretext=\"\\\\text{Circuit = }\\n\")\n```\nfix_description: Changed the parameters of the initialize function to set the state of the second qubit to |1⟩.\n---"
+        }
+      ]
+    }
+  ]
+}

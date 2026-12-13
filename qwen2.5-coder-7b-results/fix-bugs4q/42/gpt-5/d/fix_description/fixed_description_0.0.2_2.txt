@@ -1,0 +1,1 @@
+Changed `result.get_data("solve_linear_sys")['counts']` to `result.get_counts("solve_linear_sys")` to correctly access the counts dictionary.

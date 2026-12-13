@@ -1,0 +1,1 @@
+Replaced deprecated `iden` method with current API `id` for applying identity gate to qubit 0.

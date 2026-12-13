@@ -1,0 +1,1 @@
+Removed duplicate incorrect initialize calls (qc.initialize(0,0) x2) and replaced with single qc.x(1) instruction to properly set the second qubit to |1⟩ state. The initialize() method expects a full statevector array, not individual qubit parameters. Since qubits default to |0⟩, only X gate on qubit 1 is needed to achieve the target state |01⟩.

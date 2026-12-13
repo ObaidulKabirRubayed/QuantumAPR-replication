@@ -1,0 +1,1 @@
+Removed the index argument (0) from get_statevector(). The result object's get_statevector() method for a single circuit returns the full statevector array without requiring an index parameter. Passing 0 incorrectly accesses only the first element of the statevector, truncating the output and causing incorrect results.

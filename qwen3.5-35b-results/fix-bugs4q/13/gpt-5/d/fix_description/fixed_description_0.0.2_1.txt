@@ -1,0 +1,1 @@
+Added decompose() call before control() to flatten nested QuantumCircuit into individual gate instructions that can be converted to controlled gates.

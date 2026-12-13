@@ -1,0 +1,1 @@
+Corrected the state initialization for the second qubit from |0⟩ to |1⟩.

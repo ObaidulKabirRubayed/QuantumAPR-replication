@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2)
+
+----- fix_description -----
+The `ccx` method does not support the `label` or `ctrl_state` parameters in this environment; these arguments were removed to prevent runtime errors.

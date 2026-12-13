@@ -1,0 +1,1 @@
+Changed the measurement arguments from `[0,1,2]` to `[2,1,0]` to correct the bitstring ordering convention and ensure the output matches the expected '110'.

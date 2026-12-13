@@ -1,0 +1,18 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_histogram
+
+qae = QuantumRegister(2,'qae')
+reg_b = QuantumRegister(2,'b')
+qc = QuantumCircuit(qae,reg_b)
+qc.crz(pi/2, 0, 2)
+qc.crz(pi/4, 0, 3)
+print(np.round(qc.data,1))
+qc.draw('mpl')
+```
+fix_description: Replaced the Operator-based approach with direct CRZ gate applications. The original code incorrectly used qc.append(U,[qae[0],reg_b[0],reg_b[1]]) which doesn't properly map the 3-qubit operator to the physical qubits (the control-target relationship was misaligned). The fix directly applies CRZ(pi/2, qae[0], reg_b[0]) as qc.crz(pi/2, 0, 2) and CRZ(pi/4, qae[0], reg_b[1]) as qc.crz(pi/4, 0, 3), ensuring the control is on the first qae qubit and targets are on the b register qubits as intended.
+---

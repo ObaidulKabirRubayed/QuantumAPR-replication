@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait()` method with `circuit.barrier()`, as older Qiskit versions don't support the wait gate directly on QuantumCircuit objects and this resolves the AttributeError while maintaining circuit structure.

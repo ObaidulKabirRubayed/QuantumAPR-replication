@@ -1,0 +1,92 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+obs = (Z ^ I) - 1j * (Y ^ I)
+
+exp_val = ~StateFn(obs) @ StateFn(state)
+
+print(exp_val)
+
+print('Eval ', exp_val.eval())  # = 0+1j
+print('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),
+                               shots=100000)).convert(exp_val).eval())  # = 0 (up to shot noise)
+```
+
+# Bug Description
+```
+The outcome for the expectation value -- see below -- varies between QASM and statevector/eval computation.
+Notably, the observable is non-Hermitian but can be decomposed into two Hermitian observables.
+```
+
+# Expected Behavior 
+```
+The QASM output should be equivalent to the eval outcome.
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 15
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 15
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 15
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 15
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 29
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 17
+  - mutation_operator: LOD
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/14/test_b14.py",
+    line 12, in test_f14\n    exp_val_eval = main()\n  File "buggy_14", line 17, in
+    main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/opflow/mixins/star_algebra.py",
+    line 107, in __matmul__\n    return self.compose(other)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/opflow/state_fns/state_fn.py",
+    line 306, in compose\n    raise ValueError(\nValueError: Composition with a Statefunction
+    in the first operand is not defined.\n'
+  status: killed
+- mutations:
+  - line_number: 15
+  - mutation_operator: LOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 15
+  - mutation_operator: LOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 29
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: timeout
+```

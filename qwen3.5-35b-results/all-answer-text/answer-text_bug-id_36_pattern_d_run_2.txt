@@ -1,0 +1,26 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from qiskit.extensions.standard import RXGate, RYGate, RZGate, U3Gate
+from qiskit.extensions.simulator import wait
+from qiskit import *
+
+
+from qiskit import execute, BasicAer, Aer
+
+qubit = QuantumRegister(1, 'qubit')
+circuit = QuantumCircuit(qubit)
+
+circuit.x(qubit)
+# circuit.wait(1e-6, qubit)
+circuit.rx(3.1416, qubit)
+
+backend = Aer.get_backend('statevector_simulator')
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+print(outputstate)
+```
+fix_description: Commented out the `circuit.wait()` gate as it is not supported by standard Qiskit simulators (qasm_simulator/statevector_simulator), which causes the "No decomposition rules defined for 'wait'" error. The wait gate requires special simulator support that's not available in these backends.
+---

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1, label='Label', ctrl_state=0)\nqc.ccx(0, 1, 2, label='Label')\n```\nfix_description: Removed unsupported `ctrl_state` parameter from the ccx gate call, as not all controlled-gate methods (ccx, toffoli, mcx, etc.) support this parameter in certain Qiskit versions. The cx gate still accepts these parameters as expected.\n---"
+        }
+      ]
+    }
+  ]
+}

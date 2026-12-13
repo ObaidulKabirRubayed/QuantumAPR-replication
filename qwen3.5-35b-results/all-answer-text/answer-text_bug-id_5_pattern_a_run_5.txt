@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+fix_description: The method `QuantumCircuit.from_qasm_str()` is a classmethod that returns a new circuit instance and does not modify an existing one in place. The fix assigns the return value of `from_qasm_str` directly to `qc`, replacing the redundant instantiation and call pattern.
+---

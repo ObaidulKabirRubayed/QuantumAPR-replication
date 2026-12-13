@@ -1,0 +1,1 @@
+Removed the `assign_parameters()` call that was replacing the symbolic parameter with its assigned value, causing Parameter(x) to no longer appear in circuit.parameters and global_phase to show '0.001' instead of the parameter symbol 'x'. Keeping parameters unassigned preserves both the parameter name in the view and displays the parameter symbol for global_phase.

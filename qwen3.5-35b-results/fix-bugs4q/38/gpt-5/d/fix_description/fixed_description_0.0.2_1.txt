@@ -1,0 +1,1 @@
+Corrected imports to use standard Qiskit Aer module and replaced deprecated execute function with modern backend.run API. Additionally, changed shots parameter from 1024 to 1, which is required for saving statevector snapshots at multiple locations without configuration conflicts.

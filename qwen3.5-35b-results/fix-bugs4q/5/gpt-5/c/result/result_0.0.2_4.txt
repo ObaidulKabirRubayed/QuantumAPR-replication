@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q[0] -> c[0];'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+The input QASM string contained an ambiguous measurement instruction (`measure q -> c;`) that was not parsed correctly by `QuantumCircuit.from_qasm_str()` into internal circuit operations, causing the subsequent `qc.qasm()` output to be incomplete. Changed the measurement instruction to use explicit indices (`measure q[0] -> c[0];`) which ensures the parser constructs the circuit properly and outputs the expected QASM string.

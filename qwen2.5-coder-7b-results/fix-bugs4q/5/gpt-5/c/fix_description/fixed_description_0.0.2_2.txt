@@ -1,0 +1,1 @@
+Fixed the measurement statement in the QASM code.

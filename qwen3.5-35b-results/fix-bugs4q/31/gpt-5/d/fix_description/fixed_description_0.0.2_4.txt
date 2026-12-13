@@ -1,0 +1,1 @@
+Fixed measurement order by reversing classical bit mapping. Changed `circuit.measure([0,1,2], [0,1,2])` to `circuit.measure([0,1,2], [2,1,0])` because Qiskit returns results in little-endian format where the rightmost character corresponds to classical bit 0. The reversed mapping ensures '110' is displayed instead of '011'.

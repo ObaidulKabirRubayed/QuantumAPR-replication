@@ -1,0 +1,1 @@
+Replaced the deprecated 'qasm_simulator' backend with 'aer_simulator' in the QuantumInstance, which ensures correct handling of non-Hermitian observables and aligns QASM results with statevector computation.

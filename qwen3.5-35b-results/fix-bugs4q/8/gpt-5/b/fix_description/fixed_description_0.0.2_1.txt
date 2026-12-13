@@ -1,0 +1,1 @@
+Replaced the indirect method of constructing the unitary via an intermediate 3-qubit circuit and `Operator` append with direct application of `crz` gates on the target qubits (`qae[0]` as control, `reg_b[0]/reg_b[1]` as targets) to match the expected behavior. This resolves the index mapping mismatch where the control/target roles were scrambled in the Operator-based approach.

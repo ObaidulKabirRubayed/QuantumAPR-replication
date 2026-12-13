@@ -1,0 +1,1 @@
+Fixed measurement bit order by reversing qubit indices in circuit.measure(). Qiskit stores classical bits in little-endian order, so measuring [0,1,2] onto [0,1,2] produces reversed output. Changing to measure([2,1,0], [0,1,2]) ensures the result '110' matches expected state where qubit 0 and 1 are in |1> state after X and CNOT operations.

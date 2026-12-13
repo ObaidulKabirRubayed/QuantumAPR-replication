@@ -1,0 +1,1 @@
+Changed `result.get_data("solve_linear_sys")` to `result.get_counts(qc)` to correctly access the measurement results.

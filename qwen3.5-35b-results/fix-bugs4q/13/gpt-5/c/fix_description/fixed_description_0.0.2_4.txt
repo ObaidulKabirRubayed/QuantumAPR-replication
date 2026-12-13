@@ -1,0 +1,1 @@
+Added .decompose() before .control() to convert nested QuantumCircuit instructions into proper gate instructions before creating the controlled version. This fixes the error where "inner" is not recognized as a gate instruction.

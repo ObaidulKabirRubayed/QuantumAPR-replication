@@ -1,0 +1,1 @@
+Added the `parametric_pulses=True` argument to the `pulse.build` context manager. This enables frame change parametrization support, allowing `ShiftPhase` instructions with `Parameter` arguments to be properly included in the schedule instead of being dropped.

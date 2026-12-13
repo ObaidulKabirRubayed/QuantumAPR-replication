@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n#backend = Aer.get_backend('qasm_simulator_py')\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = QuantumCircuit.from_qasm_str(qasm)\n\nprint( qc.qasm() )\n```\nfix_description: The `from_qasm_str` method is a classmethod that creates and returns a new `QuantumCircuit` instance. In the buggy code, it was called as an instance method without assigning the result, leaving `qc` empty. Changing it to `qc = QuantumCircuit.from_qasm_str(qasm)` ensures the circuit is properly populated with the QASM definition.\n---"
+        }
+      ]
+    }
+  ]
+}

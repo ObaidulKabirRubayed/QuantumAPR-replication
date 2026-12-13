@@ -1,0 +1,1 @@
+The issue arises because `result.get_data("solve_linear_sys")['counts']` is incorrect. The method `get_counts()` is sufficient to retrieve the measurement results, and there's no need to specify the circuit name. The corrected code uses `result.get_counts(qc)` to get the measurement results for the current circuit `qc`.

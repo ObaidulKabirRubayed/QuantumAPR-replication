@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.p(0.24, 0)\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `qc.u1` method with `qc.p`, which is functionally equivalent and recommended by Qiskit to avoid deprecation warnings and incorrect decomposition behavior in newer versions.\n---"
+        }
+      ]
+    }
+  ]
+}

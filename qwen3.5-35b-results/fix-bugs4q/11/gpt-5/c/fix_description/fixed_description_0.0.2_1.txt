@@ -1,0 +1,1 @@
+Commented out the assign_parameters call that substitutes parameter values, allowing Parameter(x) to remain visible in circuit.parameters and circuit.global_phase to return 'x' instead of the assigned value 0.001.

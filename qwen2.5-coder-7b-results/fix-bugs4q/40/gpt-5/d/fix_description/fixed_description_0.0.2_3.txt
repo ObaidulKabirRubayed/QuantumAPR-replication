@@ -1,0 +1,1 @@
+Replaced the incorrect usage of `qc.initialize` with the correct format for initializing qubits.

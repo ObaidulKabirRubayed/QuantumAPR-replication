@@ -1,0 +1,33 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.visualization import *
+#Creating a quantum circuit with two qubits
+qc=QuantumCircuit(2)
+
+#Set the state of the first qubit to|0⟩ and set the state of the second qubit to|1⟩.
+qc.x(1)
+#or
+#qc.reset(0)
+#qc.reset(1)
+#qc.x(1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+
+#Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0,1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+#display(qc.draw()) 
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+Replaced invalid `qc.initialize(0,0)` calls with `qc.x(1)`. The `initialize` method requires a valid state vector (list of amplitudes), and passing integers caused the "params is incorrect length" error. Using an X gate on qubit 1 correctly prepares the desired |0⟩|1⟩ state starting from the default |0⟩|0⟩ configuration without errors.

@@ -1,0 +1,10 @@
+---
+fixed_code:
+```python
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.p(0.24, 0)
+print(qc.decompose())
+```
+fix_description: Replaced deprecated `u1` method with the recommended `p` method, which creates equivalent phase gates that display as U1 in decomposition output and avoid deprecation warnings.
+---

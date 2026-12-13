@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(obs) @ StateFn(state)\n\nprint(exp_val)\n\n# For non-Hermitian observables, separate real and imaginary parts for consistent QASM evaluation\nreal_part = ~StateFn((Z ^ I)) @ StateFn(state)\nimag_part = -1j * (~StateFn((Y ^ I)) @ StateFn(state))\n\nprint('Eval ', exp_val.eval())  # = 0+1j\nprint('Qasm Real ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)).convert(real_part).eval())\nprint('Qasm Imag ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)).convert(imag_part).eval())\n```\nfix_description: Decomposed non-Hermitian observable into real and imaginary parts (both Hermitian) to ensure consistent QASM simulation results matching the statevector evaluation. Non-Hermitian observables need special handling for qasm_simulator which expects Hermitian operators for proper expectation value computation.\n---"
+        }
+      ]
+    }
+  ]
+}

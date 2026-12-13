@@ -1,0 +1,1 @@
+Added a barrier after the QASM string to ensure that the circuit operations are not included in the printed QASM string.

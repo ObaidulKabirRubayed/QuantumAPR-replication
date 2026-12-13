@@ -1,0 +1,1 @@
+The `ccx` method in the current Qiskit environment does not support the `label` and `ctrl_state` keyword arguments, causing a TypeError. The fix removes these unsupported parameters from the `qc.ccx()` call to ensure compatibility with the library version.

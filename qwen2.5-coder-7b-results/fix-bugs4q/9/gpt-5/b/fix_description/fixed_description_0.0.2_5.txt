@@ -1,0 +1,1 @@
+Added a print statement to display the instructions. This should allow the test to pass by showing the expected ShiftPhase instruction.

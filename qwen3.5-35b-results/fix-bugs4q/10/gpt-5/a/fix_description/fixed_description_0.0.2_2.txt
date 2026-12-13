@@ -1,0 +1,1 @@
+Removed the `.decompose()` call to prevent U1 gates from being automatically decomposed into U3 gates, preserving the original circuit structure in the output.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\ndef apply_phase(sched, phase_value):\n    sched += pulse.ShiftPhase(phase_value, pulse.drive_channel(0))\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    apply_phase(phase_test_sched, phase)\n\nphase_test_sched.instructions # ((0, ShiftPhase(phase, DriveChannel(0))),)\n```\nfix_description: Wrapped ShiftPhase in a helper function to properly register the parameterized instruction within the pulse build context.\n---"
+        }
+      ]
+    }
+  ]
+}

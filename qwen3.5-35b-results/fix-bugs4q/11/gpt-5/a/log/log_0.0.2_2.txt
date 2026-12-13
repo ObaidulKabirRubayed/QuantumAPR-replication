@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\ncircuit.global_phase = x\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: Removed the `assign_parameters` call that was evaluating the global phase to a numeric value and removing it from the parameter view. The fix allows the circuit to retain the Parameter(x) object in both the parameters list and global_phase attribute as expected.\n---"
+        }
+      ]
+    }
+  ]
+}

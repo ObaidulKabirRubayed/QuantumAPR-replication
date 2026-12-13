@@ -1,0 +1,1 @@
+Fixed the transpile call by passing only a single circuit (meas_calibs[0]) instead of the entire list. The 'not a DAG' error occurred because transpile expects a QuantumCircuit object, not a list of circuits. Changed `qk.compiler.transpile(meas_calibs, initial_layout=layout)` to `qk.transpile(meas_calibs[0], initial_layout=layout)`.

@@ -1,0 +1,1 @@
+Replaced circuit.wait() with circuit.delay() which is the supported method for timing operations in Qiskit simulators. The wait gate lacks decomposition rules for statevector and qasm simulators, causing NotImplementedError, while delay provides equivalent timing functionality without this error.

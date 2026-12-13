@@ -1,0 +1,1 @@
+Removed unsupported 'label' and 'ctrl_state' parameters from ccx() method call as this gate implementation does not accept these arguments in Qiskit.

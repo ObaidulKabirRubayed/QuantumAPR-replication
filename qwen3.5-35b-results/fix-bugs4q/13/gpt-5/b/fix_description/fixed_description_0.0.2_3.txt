@@ -1,0 +1,1 @@
+Changed `inner_level` to `inner_level.to_gate()` when appending to outer_level. This ensures the inner circuit is converted to a proper gate instruction before being nested, allowing Qiskit to properly create controlled versions of the circuit regardless of nesting depth.

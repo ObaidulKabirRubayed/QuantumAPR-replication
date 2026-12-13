@@ -1,0 +1,1 @@
+Removed the `.decompose()` call from the print statement to prevent U1 gates from being decomposed into U3 gates, ensuring the output matches the expected U1 gate representation.

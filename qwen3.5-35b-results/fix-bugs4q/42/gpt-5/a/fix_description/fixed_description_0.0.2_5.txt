@@ -1,0 +1,1 @@
+The bug was caused by using a non-existent method `get_data` on the Qiskit `Result` object, and accessing a nested dictionary key `'counts'`. In standard Qiskit API, counts are retrieved using `result.get_counts()`, which returns the dictionary directly. The fix replaces `get_data("solve_linear_sys")['counts']` with `get_counts()`.

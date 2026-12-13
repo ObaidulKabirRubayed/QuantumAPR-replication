@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure([0, 1, 2], [1, 0, 2])
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: The bug stems from the permutation mapping in `qc.measure`. In the original code, `measure([1, 0, 2], [1, 0, 2])` mapped qubit 0 to clbit 0, resulting in '001'. To achieve the expected '010' (where the active qubit 0 is measured into clbit 1), the list of qubits passed to `measure` must be corrected. Changing the first argument from `[1, 0, 2]` to `[0, 1, 2]` aligns qubit 0 with clbit 1 (the first element of the second list), producing the correct bitstring.
+---

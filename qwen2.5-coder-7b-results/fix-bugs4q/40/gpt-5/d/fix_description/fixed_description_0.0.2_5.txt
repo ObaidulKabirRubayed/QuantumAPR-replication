@@ -1,0 +1,1 @@
+Corrected the `initialize` method to accept a list of states and a list of qubits, which matches the expected parameters.

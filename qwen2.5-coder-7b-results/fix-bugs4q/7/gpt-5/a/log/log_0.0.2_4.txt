@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The bug described in the Bug Description occurs because the `substitute_node_with_dag` method is not correctly handling the wires when replacing a controlled gate with a base gate. Specifically, the wires are being shuffled, which leads to an incorrect circuit representation.\n\nTo fix this, we need to ensure that the wires are correctly mapped when replacing the controlled gate with a base gate. We can achieve this by maintaining the original wire order when substituting the node.\n\nHere's the fixed code:\n\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        unctl_dag.apply_operation_back(node.op.base_gate,\n                                       node.qargs[node.op.num_ctrl_qubits:],\n                                       node.op.params)\n        unctl_dag.remap_qubits({q: q for q in dag.qubits})\n        print(dag_to_circuit(unctl_dag))\n        dag.substitute_node_with_dag(node, unctl_dag)\n\nprint(dag_to_circuit(dag))\n```\n\n### Explanation of the Fix\n1. **Maintaining Original Wire Order**: When creating the `unctl_dag`, we remap the qubits to ensure that the original wire order is preserved.\n2. **Correct Substitution**: By remapping the qubits, we ensure that the wires are correctly aligned when substituting the node with the uncontrolled gate.\n\nThis fix ensures that the wires are not shuffled, and the circuit remains in the expected form."
+        }
+      ]
+    }
+  ]
+}

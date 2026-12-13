@@ -1,0 +1,1 @@
+Added `.decompose()` to `outer_level` before calling `.control()` to expand the nested sub-circuit into basic gates, resolving the 'inner is not a gate instruction' error.

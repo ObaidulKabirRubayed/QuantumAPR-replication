@@ -1,0 +1,1 @@
+Replaced Parameter object with numeric value (0.0) and used pulse.shift_phase() function instead of ShiftPhase class constructor, as frame change parametrization is not supported in Qiskit Pulse. The parameter must be substituted with an actual value before building the schedule.

@@ -1,0 +1,1 @@
+Changed from creating an empty QuantumCircuit and then calling from_qasm_str(), to directly initializing the circuit with from_qasm_str(). This ensures all QASM elements (qreg, creg, measure operations) are properly parsed and included in the circuit.

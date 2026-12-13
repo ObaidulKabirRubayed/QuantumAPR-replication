@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure(q, c)
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+
+----- fix_description -----
+Changed `qc.measure([1, 0, 2], [1, 0, 2])` to `qc.measure(q, c)` to fix the bug where QasmSimulator ignores measurement permutations. The explicit permutation argument in measure() was being ignored by the simulator, causing incorrect measurement ordering regardless of specified qubit order.

@@ -1,0 +1,1 @@
+Replaced `result.get_data()` with the correct method `result.get_counts()`, which returns the counts dictionary directly, removing the invalid intermediate `['counts']` access that was causing the AttributeError.

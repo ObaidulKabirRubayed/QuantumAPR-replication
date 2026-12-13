@@ -1,0 +1,1 @@
+Added unique labels to each save_statevector() instruction to prevent the "Duplicate key statevector in save instruction" error. Each save operation now has a distinct label (initial, after_hadamard, final) which allows Qiskit to differentiate between multiple statevector saves in the same circuit.

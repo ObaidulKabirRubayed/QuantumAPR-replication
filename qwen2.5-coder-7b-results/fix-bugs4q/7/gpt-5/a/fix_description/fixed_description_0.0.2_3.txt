@@ -1,0 +1,1 @@
+Correctly handle the substitution of controlled gates in the DAGCircuit.

@@ -1,0 +1,1 @@
+Fixed the QuantumCircuit.initialize() calls by providing proper quantum state vectors as the first parameter. Changed from `qc.initialize(0,0)` to `qc.initialize([1, 0], 0)` for qubit 0 (|0⟩ state) and `qc.initialize([0, 1], 1)` for qubit 1 (|1⟩ state). The initialize method requires a state vector array as the first parameter, not a qubit index.

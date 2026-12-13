@@ -1,0 +1,1 @@
+The error occurred because multiple save instructions with the default label "statevector" created duplicate keys in the Qobj. Unique labels ('init_sv' and 'h_sv') were assigned to the first two save instructions to resolve the conflict, while the final save retains the default label to ensure compatibility with the retrieval call.

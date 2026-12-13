@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\ncircuit = QuantumCircuit(1)\ncircuit.identity(0)\nprint(circuit)\n```\nfix_description: The \"iden\" attribute was renamed to \"identity\" in newer versions of Qiskit. Changed circuit.iden(0) to circuit.identity(0) to use the correct method name for applying an identity gate to a qubit.\n---"
+        }
+      ]
+    }
+  ]
+}

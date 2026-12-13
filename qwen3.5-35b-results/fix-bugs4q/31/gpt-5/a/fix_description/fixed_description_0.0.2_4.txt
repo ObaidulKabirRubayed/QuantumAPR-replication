@@ -1,0 +1,1 @@
+Changed measurement order from [0,1,2] to [2,1,0] to correct bit ordering. Qiskit stores quantum states in little-endian format but displays results in big-endian (reverse) order, so reversing the qubit indices ensures the expected '110' output instead of '011'.

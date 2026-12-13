@@ -1,0 +1,1 @@
+Removed the `assign_parameters` line because calling it with `inplace=True` evaluates the symbolic parameter `x` to `0.001` and removes it from the circuit's parameters list, preventing it from appearing in `ParameterView` or being printed as `x`. Removing this preserves the symbolic state.

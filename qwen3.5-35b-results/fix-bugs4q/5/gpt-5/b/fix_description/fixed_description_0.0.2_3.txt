@@ -1,0 +1,1 @@
+Changed from calling `qc.from_qasm_str()` on an empty circuit to using `QuantumCircuit.from_qasm_str(qasm)` as a class method, which properly initializes the quantum circuit with the QASM definition.

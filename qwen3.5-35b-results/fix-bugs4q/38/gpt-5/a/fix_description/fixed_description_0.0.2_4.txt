@@ -1,0 +1,1 @@
+Removed the 'shots=1024' parameter from the execute command. Statevector simulations don't use shots as they compute the full quantum state directly; using shots can cause errors with aer_simulator when combined with save_statevector operations.

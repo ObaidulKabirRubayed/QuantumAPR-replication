@@ -1,0 +1,1 @@
+The error occurs because `outer_level` contains a nested `QuantumCircuit` instruction which is not directly convertible to a gate for control operations. Decomposing the circuit before applying `.control()` expands sub-circuits into standard gates, allowing the controlled unitary to be created successfully as described in the bug report.

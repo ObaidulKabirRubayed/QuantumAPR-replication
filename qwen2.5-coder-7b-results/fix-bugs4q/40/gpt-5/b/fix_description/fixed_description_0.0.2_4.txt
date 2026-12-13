@@ -1,0 +1,1 @@
+Corrected the `initialize` method to pass a list of parameters and qubit indices correctly.

@@ -1,0 +1,1 @@
+Added `outer_level.decompose()` call before creating the controlled version. This resolves the `QiskitError` by expanding nested QuantumCircuit instructions into standard gates that Qiskit's control operation can process correctly.

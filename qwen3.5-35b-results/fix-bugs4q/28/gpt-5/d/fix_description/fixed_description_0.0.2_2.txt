@@ -1,0 +1,1 @@
+Renamed the QuantumCircuit method from 'iden' to 'i', as 'iden' was deprecated and renamed in newer versions of Qiskit.

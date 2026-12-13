@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.crz(pi/2, qae[0], reg_b[0])\nqc.crz(pi/4, qae[0], reg_b[1])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The bug arises from using `Operator(circ)` to construct the circuit `qc` with `append`, which misaligned the control qubit indices (originally index 2 in the source circuit mapped to `reg_b[1]` instead of `qae[0]`). The fix replaces the matrix-based append operation with direct CRZ gate calls (`qc.crz`) that correctly map the control to `qae[0]` and targets to `reg_b[0]` and `reg_b[1]` as intended.\n---"
+        }
+      ]
+    }
+  ]
+}

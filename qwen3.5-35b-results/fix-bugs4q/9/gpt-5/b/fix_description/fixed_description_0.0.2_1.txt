@@ -1,0 +1,1 @@
+The issue was that the ShiftPhase instruction with a Parameter wasn't being captured properly in the schedule. Fixed by explicitly capturing the instructions as a list rather than accessing them directly on the build context object, ensuring the parameterized instruction is retained in the final schedule output.

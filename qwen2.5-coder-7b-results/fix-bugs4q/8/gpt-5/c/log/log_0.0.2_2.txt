@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.crz(pi/2, qae[0], reg_b[0])  # Correctly add the crz gate on the first qubit\nqc.crz(pi/4, qae[0], reg_b[1])  # Correctly add the crz gate on the second qubit\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\n\nfix_description: The issue was that the `crz` gates were not being added to the circuit `qc`. The fixed code correctly adds the `crz` gates to the appropriate qubits in the circuit `qc`."
+        }
+      ]
+    }
+  ]
+}

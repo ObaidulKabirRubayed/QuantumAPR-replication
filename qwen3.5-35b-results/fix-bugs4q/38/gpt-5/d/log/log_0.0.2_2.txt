@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nsim = AerSimulator()\nq1 = QuantumCircuit(2)\nq1.save_statevector(label='initial')\nq1.h(0)\nq1.save_statevector(label='after_hadamard')\nq1.cx(0, 1)\nq1.save_statevector(label='final')\njob = sim.run(q1)\nstatevectors = job.result()\n```\nfix_description: Fixed import statements to use qiskit_aer.AerSimulator and proper save_statevector usage with labels for multiple statevector snapshots. Changed execute() to run() as required by AerSimulator, which resolves the error at execution time.\n---"
+        }
+      ]
+    }
+  ]
+}

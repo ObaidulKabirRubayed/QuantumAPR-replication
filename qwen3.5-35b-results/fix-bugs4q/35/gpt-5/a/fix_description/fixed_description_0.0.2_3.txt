@@ -1,0 +1,1 @@
+Removed the `initial_layout` parameter from the `transpile` call. The `'not a DAG'` error occurs because the layout dictionary keys (instance-based virtual qubits) often do not match the internal qubit instances of the calibration circuits created by `complete_meas_cal`, causing a mismatch in DAG construction. Removing the constraint allows the code to run correctly.

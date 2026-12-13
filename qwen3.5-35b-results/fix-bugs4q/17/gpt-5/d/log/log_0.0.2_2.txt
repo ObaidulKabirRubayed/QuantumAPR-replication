@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer import *\nn = 3\nq = QuantumRegister(n)\nc = ClassicalRegister(n)\nqc = QuantumCircuit(q, c, name=\"circuit\")\nqc.x(0)\nqc.measure([1, 0, 2], [1, 0, 2])\nres_SV = execute([qc], QasmSimulator(), shots=1).result()\nprint(\"counts = \" + str(res_SV.get_counts()))\n```\nfix_description: Removed the statevector backend configuration (BACKEND_OPTS_SV) and method=\"statevector\" parameter. The QasmSimulator should be used without explicit method specification for shot-based execution to properly respect the measurement permutation order.\n---"
+        }
+      ]
+    }
+  ]
+}

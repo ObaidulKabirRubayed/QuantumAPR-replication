@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call which substituted the symbolic parameter `x` with the value `0.001`. This caused `x` to disappear from the circuit's parameters and evaluate the global phase to a number. Removing it keeps `x` as a free parameter, satisfying the expected behavior where `Parameter(x)` appears in the view and the global phase remains symbolic ('x').

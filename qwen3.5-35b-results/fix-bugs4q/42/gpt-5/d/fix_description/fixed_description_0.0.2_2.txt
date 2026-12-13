@@ -1,0 +1,1 @@
+Fixed AttributeError by replacing deprecated `result.get_data("solve_linear_sys")['counts']` with the correct `result.get_counts(qc)` method to access measurement counts, which is compatible with the Qiskit version being used.

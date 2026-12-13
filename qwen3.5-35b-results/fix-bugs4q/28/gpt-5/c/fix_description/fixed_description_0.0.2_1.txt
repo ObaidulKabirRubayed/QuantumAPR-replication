@@ -1,0 +1,1 @@
+Changed 'iden' to 'id' - In newer Qiskit versions, the identity gate method was renamed from 'iden()' to 'id()' in the API. This is a compatibility fix for updated Qiskit versions where the 'iden' attribute no longer exists on QuantumCircuit objects.

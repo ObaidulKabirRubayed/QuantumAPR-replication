@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute, Aer\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector() # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector() # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nstatevectors = job.result().get_statevector()\n```\nfix_description: The error occurred because the `Aer` class was not properly imported; the wildcard import from `qiskit.providers.aer.library` did not expose the `Aer` class required for `execute`. Replaced with standard explicit imports (`from qiskit import Aer`) to resolve the NameError and allow execution.\n---"
+        }
+      ]
+    }
+  ]
+}

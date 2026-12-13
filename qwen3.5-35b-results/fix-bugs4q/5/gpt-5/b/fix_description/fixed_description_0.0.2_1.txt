@@ -1,0 +1,1 @@
+The `QuantumCircuit.from_qasm_str()` method is a static method that returns a new circuit instance. In the buggy code, it was called on an existing empty object without capturing the returned value, leaving `qc` uninitialized. The fix initializes `qc` directly by assigning the return value of the method call.

@@ -1,0 +1,1 @@
+Renamed invalid 'iden' method to correct 'id' for applying identity gate in Qiskit.

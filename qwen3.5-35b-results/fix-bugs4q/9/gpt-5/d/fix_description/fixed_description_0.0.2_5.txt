@@ -1,0 +1,1 @@
+Changed `pulse.ShiftPhase` class instantiation to the channel method `.shift_phase()`. The frame change parametrization error occurs when using the instruction class directly with parameters in this context; the channel method handles parameterized frame changes correctly within a `pulse.build` context and ensures the instruction is added to the schedule.

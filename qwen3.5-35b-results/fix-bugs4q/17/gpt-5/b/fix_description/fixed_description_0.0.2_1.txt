@@ -1,0 +1,1 @@
+Modified the classical register indices in `qc.measure` to correctly map Qubit 0 to Classical Bit 1. This ensures that when Qubit 0 is flipped (via `qc.x(0)`), the measurement result '1' appears at the middle position of the count string (`'010'`), matching the expected behavior.

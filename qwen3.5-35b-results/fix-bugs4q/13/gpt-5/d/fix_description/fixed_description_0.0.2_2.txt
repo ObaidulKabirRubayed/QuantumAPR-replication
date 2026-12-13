@@ -1,0 +1,1 @@
+Added .decompose() call before .control() to convert nested QuantumCircuit objects into their constituent gates, allowing Qiskit to properly create controlled unitaries from circuits containing other circuits.

@@ -1,0 +1,1 @@
+Corrected the `initialize` method parameters and removed redundant Hadamard gates.

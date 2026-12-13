@@ -1,0 +1,1 @@
+Corrected the `initialize` method for the second qubit from `initialize(0,0)` to `initialize(1,1)` to set the state of the second qubit to \(|1\rangle\).

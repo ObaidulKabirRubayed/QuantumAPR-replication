@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U, [reg_b[0], reg_b[1], qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The `Operator` U was constructed with qubit index 2 as the control for both rotations. When applying this operator to a subset of qubits in the larger circuit `qc`, the list of qubits passed to `qc.append` determines the mapping between the Operator's indices and physical qubits. To ensure `qae[0]` acts as the control (corresponding to index 2 in U) and `reg_b[0]`/`reg_b[1]` act as targets (indices 0 and 1), the order of qubits in `qc.append` must be `[reg_b[0], reg_b[1], qae[0]]`.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Commented out the circuit.wait() call on line 14 which causes AttributeError because the wait method is not available in this Qiskit version's QuantumCircuit object. The wait functionality is causing the simulation error and removing it allows the code to run successfully with the statevector simulator.

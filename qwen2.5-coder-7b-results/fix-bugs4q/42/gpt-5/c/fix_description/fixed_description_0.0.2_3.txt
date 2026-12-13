@@ -1,0 +1,1 @@
+Replaced `u1` with `p` method in the quantum circuit to resolve the deprecation warning and fixed the attribute error by using `get_counts(qc)` instead of `get_data("solve_linear_sys")`.

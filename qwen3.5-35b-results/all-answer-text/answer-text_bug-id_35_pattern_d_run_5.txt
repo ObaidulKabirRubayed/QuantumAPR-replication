@@ -1,0 +1,26 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+
+    ########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+    # This line below is causing error if I add "initial_layout" in both qk.compiler.transpile and qk.execute
+qk.transpile(meas_calibs[0], initial_layout=layout)
+```
+fix_description: Fixed the deprecated API call by replacing 'qk.compiler.transpile' with 'qk.transpile' (the current Qiskit API) and ensured we transpile individual circuit 'meas_calibs[0]' instead of the list 'meas_calibs'. The error 'DAGCircuitError: not a DAG' was caused by using outdated transpile function path.
+---

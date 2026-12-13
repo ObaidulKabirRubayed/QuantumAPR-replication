@@ -1,0 +1,1 @@
+The bug arises because `CircuitSampler` with a non-Hermitian observable drops the imaginary part of the expectation value during QASM-based sampling. To fix this, the calculation is decomposed into its Hermitian components (Real part from Z^I and Imaginary part from Y^I) to ensure both parts are correctly measured and combined in the final QASM result.

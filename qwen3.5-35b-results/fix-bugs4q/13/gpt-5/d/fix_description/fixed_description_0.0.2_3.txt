@@ -1,0 +1,1 @@
+Added .decompose() before calling .control() on outer_level to break down the nested QuantumCircuit instruction into primitive gates that can be controlled. This fixes the QiskitError "'inner' is not a gate instruction" by ensuring all operations in the circuit are converted to controllable gate instructions before attempting to create a control version.

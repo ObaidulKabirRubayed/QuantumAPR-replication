@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(obs) @ StateFn(state)\n\nprint(exp_val)\n\n# Fix: Decompose expectation value into real and imaginary parts for QASM simulation\n# Non-Hermitian observables require separate measurement of real/imag parts to preserve complex values.\nsampler = CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000))\n\nprint('Eval ', exp_val.eval())  # = 0+1j\nqasm_result = sampler.convert(exp_val.real).eval() + 1j * sampler.convert(exp_val.imag).eval()\nprint('Qasm ', qasm_result)  # Now equivalent to eval outcome (up to shot noise)\n```\nfix_description: Fixed the QASM expectation value calculation for non-Hermitian observables by decomposing the result into real and imaginary parts before sampling, as standard QASM simulators typically measure Hermitian observables. This ensures the complex expectation value matches the statevector evaluation outcome.\n---"
+        }
+      ]
+    }
+  ]
+}

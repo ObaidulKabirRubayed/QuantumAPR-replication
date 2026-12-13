@@ -1,0 +1,1 @@
+Replaced invalid `initialize` instructions with scalar arguments (which caused parameter serialization errors in the qobj) with an X gate on the second qubit. Since the default state of a quantum circuit is $|0\rangle$, setting qubit 1 to $|1\rangle$ via `qc.x(1)` achieves the required state configuration without triggering the simulator error.

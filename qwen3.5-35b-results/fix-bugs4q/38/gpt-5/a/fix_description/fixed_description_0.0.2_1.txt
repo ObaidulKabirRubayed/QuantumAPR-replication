@@ -1,0 +1,1 @@
+Removed the `shots=1024` parameter from the execute command. When using save_statevector operations to capture intermediate statevectors at multiple locations in a circuit, shots should not be specified as this creates a conflict between measurement sampling and statevector saving modes. The AerSimulator can properly return statevector results without shot parameters.

@@ -1,0 +1,23 @@
+----- fixed_code -----
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+qk.compiler.transpile(meas_calibs)
+
+----- fix_description -----
+Removed the 'initial_layout' parameter from the transpile function call for calibration circuits. This was causing a DAGCircuitError due to a mismatch between the qubit objects in the layout dictionary and the registers inside the dynamically generated calibration circuits. The calibration circuits should not strictly require a specific initial_layout mapping as they are used to estimate error rates independently of the final hardware mapping logic.

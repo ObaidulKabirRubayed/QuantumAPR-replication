@@ -1,0 +1,1 @@
+Removed redundant `DAGCircuit` initialization that reset the DAG state. Added explicit barrier operations on control qubits in the replacement DAG (`unctl_dag`) to ensure they are preserved as part of the topology, preventing wire shuffling during substitution.

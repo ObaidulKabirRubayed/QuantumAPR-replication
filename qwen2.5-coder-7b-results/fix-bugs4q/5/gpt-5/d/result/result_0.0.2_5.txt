@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+The provided code appears to be correct and should work as expected. The mutation analysis results indicate that the `from_qasm_str()` method is functioning properly, and there is no bug in the code.

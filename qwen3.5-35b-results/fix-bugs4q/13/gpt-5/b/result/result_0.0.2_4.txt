@@ -1,0 +1,13 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level, [0,1])
+
+qc.append(outer_level.decompose().control(), [0,1,2])
+
+----- fix_description -----
+The error occurs because `outer_level` contains a nested sub-circuit instruction that cannot be directly converted to a gate. Calling `.decompose()` first expands the nested operations into basic gates, allowing `.control()` to work correctly.

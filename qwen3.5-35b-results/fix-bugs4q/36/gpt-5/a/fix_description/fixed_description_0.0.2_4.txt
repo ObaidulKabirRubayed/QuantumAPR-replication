@@ -1,0 +1,1 @@
+Removed the problematic wait gate operation that causes NotImplementedError on statevector_simulator backends, as these simulators don't support wait operations by default. Commented the line to preserve code structure while fixing the execution error.

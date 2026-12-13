@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer.library import *
+
+q1 = QuantumCircuit(2)
+q1.save_statevector(label='init_sv') # Save initial state
+q1.h(0)
+q1.save_statevector(label='h_sv') # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector() # Save state after CNOT (also a final state)
+job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+statevectors = job.result().get_statevector()
+```
+fix_description: The error occurred because multiple save instructions with the default label "statevector" created duplicate keys in the Qobj. Unique labels ('init_sv' and 'h_sv') were assigned to the first two save instructions to resolve the conflict, while the final save retains the default label to ensure compatibility with the retrieval call.
+---

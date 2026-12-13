@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.ShiftPhase(phase=phase, channel=pulse.drive_channel(0))\n\nprint(phase_test_sched.instructions)\n```\nfix_description: The `ShiftPhase` instruction was being called with positional arguments where the parameter intended for the phase angle might be mapped to the duration argument or cause a support check failure. Explicitly using keyword arguments (`phase=phase`) ensures the symbolic parameter is correctly assigned to the frame change component, allowing the instruction to be added to the schedule despite backend parametrization constraints.\n---"
+        }
+      ]
+    }
+  ]
+}

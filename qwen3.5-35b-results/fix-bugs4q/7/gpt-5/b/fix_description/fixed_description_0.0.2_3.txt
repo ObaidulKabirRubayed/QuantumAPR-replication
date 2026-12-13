@@ -1,0 +1,1 @@
+Removed the redundant initialization of `unctl_dag` (lines that recreate and reset the DAG instance), ensuring the temporary DAG is constructed consistently once. This prevents potential state mismatches or wire mapping issues during substitution caused by duplicate object creation logic.

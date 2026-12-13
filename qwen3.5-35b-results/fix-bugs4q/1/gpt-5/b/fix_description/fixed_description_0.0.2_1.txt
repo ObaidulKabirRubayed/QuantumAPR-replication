@@ -1,0 +1,1 @@
+Removed unsupported 'label' and 'ctrl_state' parameters from ccx() as per Qiskit version limitations. The error occurred because ccx does not accept these keyword arguments in the current implementation.

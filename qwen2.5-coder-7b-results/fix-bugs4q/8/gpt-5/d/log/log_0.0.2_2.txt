@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[qae[0],reg_b[0],reg_b[1]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The provided code does not seem to have any bugs. The two ways of implementing the unitary operation using qiskit gates and the Operator class should give the same result. The mutation analysis results also show that no mutation killed the tests, indicating that the code is not buggy. If the result is different, it may be due to the way the qiskit library is handling the unitary matrix or the quantum circuit. It is recommended to check the documentation of the qiskit library for more information on how to implement unitary operations.\n---"
+        }
+      ]
+    }
+  ]
+}

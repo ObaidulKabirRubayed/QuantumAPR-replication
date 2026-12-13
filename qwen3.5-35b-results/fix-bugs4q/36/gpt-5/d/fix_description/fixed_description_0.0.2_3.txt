@@ -1,0 +1,1 @@
+Commented out the circuit.wait() operation as the statevector_simulator does not support the wait gate natively, causing NotImplementedError. The wait gate requires backends with timing simulation capabilities.

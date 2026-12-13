@@ -1,0 +1,22 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+qr = QuantumRegister(5,'qr')
+cr = ClassicalRegister(5, 'cr')
+ghz = QuantumCircuit(qr, cr)
+
+ghz.h(qr[0])
+ghz.cx(qr[0],qr[1])
+ghz.cx(qr[1],qr[2])
+ghz.cx(qr[2],qr[3])
+ghz.cx(qr[3],qr[4])
+ghz.barrier(qr)
+
+sim_backend = BasicAer.get_backend('statevector_simulator')
+sim_result = execute(ghz, sim_backend).result()
+print(sim_result.get_statevector(0))
+```
+fix_description: Removed the `ghz.measure(qr,cr)` and `ghz.draw()` statements. Including measurement instructions in a circuit for statevector simulation causes the quantum state to collapse to a basis state (or be processed as an experimental run), preventing the simulator from returning the superposition amplitudes of the GHZ state. Removing them allows retrieval of the correct statevector with coefficients approximately 0.707 at the start and end indices.
+---

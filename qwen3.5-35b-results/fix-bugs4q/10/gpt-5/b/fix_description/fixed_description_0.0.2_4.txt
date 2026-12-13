@@ -1,0 +1,1 @@
+Replaced deprecated `u1` method with the recommended `p` method to avoid the deprecation warning while maintaining identical functionality for phase gates.

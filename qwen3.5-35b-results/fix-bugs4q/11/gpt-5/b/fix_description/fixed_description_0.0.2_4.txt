@@ -1,0 +1,1 @@
+Removed the `circuit.assign_parameters` call that resolved the symbolic parameter `x` into the numeric value `0.001`. This ensures `x` remains as a free parameter in `circuit.parameters` and the global phase retains its symbolic representation `x`.

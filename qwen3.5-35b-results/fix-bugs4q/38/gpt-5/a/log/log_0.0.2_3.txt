@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute\nfrom qiskit_aer import Aer\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector() # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector() # Save state after CNOT (also a final state)\nbackend = Aer.get_backend('aer_simulator')\njob = execute(q1, backend=backend, shots=1024)\nstatevectors = job.result().get_statevector()\n```\nfix_description: The error occurred because the `Aer` class was not imported (or defined). The import `from qiskit.providers.aer.library import *` does not include the `Aer` backend class needed for `Aer.get_backend`. Added `from qiskit_aer import Aer` and properly assigned the backend before executing.\n---"
+        }
+      ]
+    }
+  ]
+}

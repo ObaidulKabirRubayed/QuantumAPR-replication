@@ -1,0 +1,1 @@
+Removed the backend constraint from `pulse.build` to prevent the validation logic from dropping parametrized frame shift instructions unsupported by the specific mock backend.

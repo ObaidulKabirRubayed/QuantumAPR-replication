@@ -1,0 +1,1 @@
+Removed the `assign_parameters()` call that was evaluating the parameter value too early. The parameter "x" should appear in `circuit.parameters` and print as "x" rather than its assigned value 0.001. The assignment to global_phase tracks parameters correctly, but calling assign_parameters immediately after causes premature evaluation.

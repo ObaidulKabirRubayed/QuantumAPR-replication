@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.p(0.24, 0)
+print(qc.decompose())
+
+----- fix_description -----
+Changed the `qc.u1` method to the deprecated warning-suggested `qc.p` method to prevent U1 gates from being decomposed into U3 during circuit decomposition and to align with modern Qiskit API standards.

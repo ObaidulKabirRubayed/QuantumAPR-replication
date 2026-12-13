@@ -1,0 +1,5 @@
+----- fixed_code -----
+
+
+----- fix_description -----
+Replaced the incorrect use of Result.get_data with Result.get_counts. The Qiskit Result object does not provide get_data; to access measurement outcomes you should use get_counts. The code now retrieves counts via result.get_counts('solve_linear_sys') and safely accumulates the occurrences of the desired bitstrings using dict.get to avoid KeyError when a bitstring is absent.

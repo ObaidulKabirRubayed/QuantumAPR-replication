@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U, [qae[0], reg_b[0], reg_b[1]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: The issue is caused by the incorrect qubit indices used in the `append` method when applying the unitary operator. The `append` method expects the qubits to be in the order specified in the quantum circuit `qc`, not in the order of the quantum registers `qae` and `reg_b`. The fixed code correctly applies the unitary operator by using the qubit indices from the circuit `qc`.\n---"
+        }
+      ]
+    }
+  ]
+}

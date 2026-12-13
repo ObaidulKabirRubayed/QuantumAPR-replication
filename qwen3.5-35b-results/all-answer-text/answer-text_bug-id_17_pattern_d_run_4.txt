@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure([1, 0, 2], [0, 1, 2])
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: Changed the classical register indices in `qc.measure` from `[1, 0, 2]` to `[0, 1, 2]`. In Qiskit, measurement result strings are ordered by classical register indices (e.g., C2-C1-C0), regardless of the order of qubits passed to measure. Since `qc.x(0)` sets qubit 0 to state |1>, mapping it to clbit 1 ensures the '1' appears at the correct position in the output string ('010') as required by the expected behavior.
+---

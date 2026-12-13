@@ -1,0 +1,1 @@
+Fixed the qc.initialize() calls to use proper state vectors - [1, 0] for |0⟩ on qubit 0 and [0, 1] for |1⟩ on qubit 1. The original code incorrectly passed scalar values (0,0) instead of state vector arrays required by Qiskit's initialize method.

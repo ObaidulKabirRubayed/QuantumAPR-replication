@@ -1,0 +1,1 @@
+Removed the assign_parameters() call that replaced the symbolic parameter 'x' with its numeric value, allowing Parameter(x) to remain visible in circuit.parameters and global_phase to show 'x' instead of '0.001'.

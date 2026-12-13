@@ -1,0 +1,1 @@
+Replaced the invalid `qc.initialize(0,0)` calls which caused a "params is incorrect length" error with a single `qc.x(1)` gate. This correctly initializes the circuit to the desired state |0⟩|1⟩ (starting from default |00⟩) and avoids the parameter format issue with the unitary simulator.

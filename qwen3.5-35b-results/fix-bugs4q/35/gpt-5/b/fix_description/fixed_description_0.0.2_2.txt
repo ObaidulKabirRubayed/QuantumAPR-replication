@@ -1,0 +1,1 @@
+Removed the `qk.compiler.transpile(meas_calibs, initial_layout=layout)` call because measurement calibration circuits should not be transpiled with an initial layout - they are used separately for error mitigation characterization. The DAGCircuitError occurs because these calibration circuits create cycles when combined with the layout specification during transpilation.

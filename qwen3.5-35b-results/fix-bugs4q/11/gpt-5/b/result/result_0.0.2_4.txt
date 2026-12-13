@@ -1,0 +1,11 @@
+----- fixed_code -----
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+
+----- fix_description -----
+Removed the `circuit.assign_parameters` call that resolved the symbolic parameter `x` into the numeric value `0.001`. This ensures `x` remains as a free parameter in `circuit.parameters` and the global phase retains its symbolic representation `x`.

@@ -1,0 +1,1 @@
+Removed the `~` (adjoint) operator from StateFn(obs) on line 15. The adjoint should not be applied before computing the expectation value with `@`, as this was causing the non-Hermitian observable's imaginary component to be lost in QASM simulation while preserved in statevector eval.

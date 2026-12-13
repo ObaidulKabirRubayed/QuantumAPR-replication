@@ -1,0 +1,1 @@
+Removed the `assign_parameters` call that was evaluating the global phase to a numeric value and removing it from the parameter view. The fix allows the circuit to retain the Parameter(x) object in both the parameters list and global_phase attribute as expected.

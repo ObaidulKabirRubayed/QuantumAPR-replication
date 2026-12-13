@@ -1,0 +1,1 @@
+Updated the backend from the deprecated `qasm_simulator` to `aer_simulator`. The QASM simulator was not correctly preserving the imaginary part of the expectation value for non-Hermitian observables, causing a discrepancy with the statevector/eval computation. Using `aer_simulator` ensures consistent handling of complex coefficients in expectation values.

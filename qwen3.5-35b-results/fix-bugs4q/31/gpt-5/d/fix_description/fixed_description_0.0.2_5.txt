@@ -1,0 +1,1 @@
+Changed measurement mapping from [0,1,2] to [2,1,0] to reverse the classical bit order and fix the display ordering of measurement results.

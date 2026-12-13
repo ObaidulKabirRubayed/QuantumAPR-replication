@@ -1,0 +1,1 @@
+Corrected the `initialize` method parameters to pass a list of probabilities.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\nqc.cx(0, 1, label='Label', ctrl_state=0)\nqc.ccx(0, 1, 2)\n```\nfix_description: Removed unsupported parameters 'label' and 'ctrl_state' from the qc.ccx method call as the current Qiskit version does not support them for the Toffoli gate.\n---"
+        }
+      ]
+    }
+  ]
+}

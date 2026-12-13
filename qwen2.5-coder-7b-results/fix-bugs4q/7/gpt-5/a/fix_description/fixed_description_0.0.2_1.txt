@@ -1,0 +1,1 @@
+The bug was caused by the order of operations in the `substitute_node_with_dag` method. The original code was adding the qregs to `unctl_dag` twice, which caused the wires to be shuffled. The fix involves removing the duplicate line of code that adds the qregs to `unctl_dag`.

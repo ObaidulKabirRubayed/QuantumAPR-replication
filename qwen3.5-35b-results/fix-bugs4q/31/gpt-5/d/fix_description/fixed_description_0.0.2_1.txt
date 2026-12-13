@@ -1,0 +1,1 @@
+Changed measurement mapping from `circuit.measure([0,1,2], [0,1,2])` to `circuit.measure([2,1,0], [0,1,2])` to reverse the qubit-to-classical-bit ordering. This fixes the bit string display so that quantum state |110⟩ displays as '110' instead of the default reversed order '011'.

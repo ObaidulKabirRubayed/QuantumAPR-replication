@@ -1,0 +1,1 @@
+Fixed measurement order by reversing qubit indices in measure call. In Qiskit, bitstrings are displayed in reverse order (big-endian convention), so measuring [2,1,0] instead of [0,1,2] produces expected '110' result matching physical qubit states after X(0) and CX(0,1).

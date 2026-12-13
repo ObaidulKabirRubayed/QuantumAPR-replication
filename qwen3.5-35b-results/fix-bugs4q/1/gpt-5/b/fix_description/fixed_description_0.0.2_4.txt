@@ -1,0 +1,1 @@
+Removed unsupported 'label' and 'ctrl_state' parameters from ccx() method call. In older Qiskit versions, the ccx gate does not accept these keyword arguments, causing TypeError. The fix ensures compatibility with the installed Qiskit version while maintaining core functionality.

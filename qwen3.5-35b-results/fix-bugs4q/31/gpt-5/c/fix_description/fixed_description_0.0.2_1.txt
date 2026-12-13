@@ -1,0 +1,1 @@
+Fixed measurement order by changing `circuit.measure([0,1,2], [0,1,2])` to `circuit.measure([2,1,0], [0,1,2])`. This reverses which qubits map to classical bits so the displayed bitstring matches the expected quantum state. When measuring with reversed qubit order, qubit 0 (value=1) maps to creg[2], and qubit 2 (value=0) maps to creg[0], producing '110' instead of '011'.

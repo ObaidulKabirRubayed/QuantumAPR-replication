@@ -1,0 +1,1 @@
+The issue is caused by the incorrect qubit indices used in the `append` method when applying the unitary operator. The `append` method expects the qubits to be in the order specified in the quantum circuit `qc`, not in the order of the quantum registers `qae` and `reg_b`. The fixed code correctly applies the unitary operator by using the qubit indices from the circuit `qc`.

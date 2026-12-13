@@ -1,0 +1,1 @@
+Fixed the initialize instruction parameters. The `qc.initialize(0, 0)` calls were incorrect - `initialize` expects a statevector (like `[1, 0]`) as its first argument. Removed these redundant initialize operations and replaced with proper `qc.x(1)` to set qubit 1 to |1⟩ state, since all qubits default to |0⟩ when the circuit is created.

@@ -1,0 +1,1 @@
+Removed the statevector backend configuration (BACKEND_OPTS_SV) and method="statevector" parameter. The QasmSimulator should be used without explicit method specification for shot-based execution to properly respect the measurement permutation order.

@@ -1,0 +1,1 @@
+Added `.decompose()` to `outer_level` before calling `.control()`. This ensures nested QuantumCircuit instructions are flattened into standard gate-level operations, allowing the control operation to succeed as described in the bug workaround.

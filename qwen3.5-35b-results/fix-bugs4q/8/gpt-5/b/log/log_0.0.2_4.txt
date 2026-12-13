@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom math import pi\nimport numpy as np\nfrom qiskit.visualization import plot_bloch_multivector, plot_histogram\nfrom qiskit.quantum_info.operators import Operator\n\ncirc = QuantumCircuit(3)\ncirc.crz(pi/2,2,0)\ncirc.crz(pi/4,2,1)\nU = Operator(circ)\n\nqae = QuantumRegister(2,'qae')\nreg_b = QuantumRegister(2,'b')\nqc = QuantumCircuit(qae,reg_b)\nqc.append(U,[reg_b[0],reg_b[1],qae[0]])\nuni = Operator(qc)\nprint(np.round(uni.data,1))\nqc.draw('mpl')\n```\nfix_description: Reordered the qubit arguments in `qc.append(U, [...])` to correctly map the control and target qubits from the source unitary matrix `U` (where index 2 is control) to the destination circuit. Specifically, `[reg_b[0], reg_b[1], qae[0]]` ensures `qae[0]` acts as the control (matching `U`'s index 2), whereas the original order incorrectly assigned roles, leading to different unitary matrices.\n---"
+        }
+      ]
+    }
+  ]
+}

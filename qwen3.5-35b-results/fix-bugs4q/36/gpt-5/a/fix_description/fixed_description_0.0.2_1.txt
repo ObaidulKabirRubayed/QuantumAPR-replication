@@ -1,0 +1,1 @@
+The 'wait' gate is not supported by default on standard statevector and qasm simulators without specific decomposition rules, causing a NotImplementedError. As idle time does not alter the ideal quantum state vector in simulation, removing or commenting out the wait instruction allows the code to execute successfully and produce the correct output state.

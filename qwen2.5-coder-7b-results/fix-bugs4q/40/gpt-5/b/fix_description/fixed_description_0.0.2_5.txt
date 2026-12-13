@@ -1,0 +1,1 @@
+Corrected the state initialization for the qubits and updated the execution method to use `execute` instead of `run`.

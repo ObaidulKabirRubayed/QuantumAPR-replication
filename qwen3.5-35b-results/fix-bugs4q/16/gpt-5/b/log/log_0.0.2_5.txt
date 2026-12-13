@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\n\nqr = QuantumRegister(5,'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\nghz.h(qr[0])\nghz.cx(qr[0],qr[1])\nghz.cx(qr[1],qr[2])\nghz.cx(qr[2],qr[3])\nghz.cx(qr[3],qr[4])\nghz.barrier(qr)\nghz.draw()\n\nsim_backend = BasicAer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nprint(sim_result.get_statevector(0))\n```\nfix_description: Removed the `ghz.measure(qr,cr)` instruction from the circuit definition. Measurement gates in a statevector simulation can cause the simulator to treat the operation as a collapse or sampling event rather than a unitary evolution, resulting in an incorrect basis state (e.g., $|11111\\rangle$) instead of the expected superposition (GHZ state). Removing measurements ensures the pure quantum state is returned.\n---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level, [0,1])
+
+outer_level = outer_level.decompose()
+
+qc.append(outer_level.control(), [0,1,2])
+```
+fix_description: Added an explicit decomposition step for the `outer_level` QuantumCircuit before calling `.control()`. This ensures that nested circuit instructions are expanded into basic gates, allowing the controlled unitary operation to proceed without raising a QiskitError about non-gate instructions.
+---

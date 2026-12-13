@@ -1,0 +1,10 @@
+---
+fixed_code:
+```python
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.p(0.24, 0)
+print(qc.decompose())
+```
+fix_description: Replace deprecated u1() method with p() method as per Qiskit 0.16+ deprecation notice. The u1 gate is now decomposed to U3 format by default; using the modern p() method for phase gates maintains proper behavior and avoids warnings.
+---

@@ -1,0 +1,1 @@
+The `initialize` method was incorrectly used. The correct usage is `qc.initialize([0, 1], 0)`, where the first argument is a list representing the quantum state and the second argument is the qubit index.

@@ -1,0 +1,1 @@
+Removed the line `circuit.wait(1e-6, qubit)` because it raises an AttributeError in the current environment; statevector simulators do not process time-delay operations and the method is unavailable.

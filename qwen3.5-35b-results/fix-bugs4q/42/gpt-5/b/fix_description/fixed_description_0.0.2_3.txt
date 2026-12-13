@@ -1,0 +1,1 @@
+The bug was caused by using `get_data()` on the `Result` object, which is deprecated or removed in newer Qiskit versions. Changed to use the correct method `get_counts(qc)` which returns the counts dictionary directly, thus removing the need for the extra `['counts']` access key.

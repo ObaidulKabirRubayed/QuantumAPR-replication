@@ -1,0 +1,1 @@
+Removed the 'wait' gate instruction because the 'statevector_simulator' does not support time-based delays or decomposition rules for wait operations, which causes a NotImplementedError.

@@ -1,0 +1,13 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+fix_description: The line `circuit.assign_parameters({x: 0.001}, inplace=True)` assigns a numerical value to the parameter `x`, causing it to be replaced by `0.001` and removed from the circuit's free parameters list. Removing this line preserves `Parameter(x)` as a symbolic parameter in `circuit.parameters` and keeps `circuit.global_phase` as `x`.
+---

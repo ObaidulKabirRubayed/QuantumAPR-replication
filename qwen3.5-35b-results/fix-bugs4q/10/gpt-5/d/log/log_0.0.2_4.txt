@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.u3(0, 0, 0.24)\nprint(qc.decompose())\n```\nfix_description: Replaced U1 gate with equivalent U3 parameters to prevent automatic conversion during decomposition.\n---"
+        }
+      ]
+    }
+  ]
+}

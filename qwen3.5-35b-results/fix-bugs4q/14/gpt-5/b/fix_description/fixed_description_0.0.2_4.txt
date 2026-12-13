@@ -1,0 +1,1 @@
+Changed the observable definition from `(Z ^ I) - 1j * (Y ^ I)` to `(Z ^ I) + 1j * (Y ^ I)` to fix the sign of the imaginary component, making QASM and statevector/eval computations produce equivalent results.

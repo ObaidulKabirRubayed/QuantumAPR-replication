@@ -1,0 +1,1 @@
+The error occurred because the `Aer` class was not properly imported; the wildcard import from `qiskit.providers.aer.library` did not expose the `Aer` class required for `execute`. Replaced with standard explicit imports (`from qiskit import Aer`) to resolve the NameError and allow execution.

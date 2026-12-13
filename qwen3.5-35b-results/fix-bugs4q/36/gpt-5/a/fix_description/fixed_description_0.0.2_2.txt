@@ -1,0 +1,1 @@
+Replaced the unsupported `wait()` gate with a `barrier()` operation. The wait gate is not supported by standard Qiskit simulators like statevector_simulator without additional decomposition rules, causing the NotImplementedError. The barrier serves as a timing placeholder that is universally supported by Qiskit backends.

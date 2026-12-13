@@ -1,0 +1,1 @@
+Changed measurement order from [0,1,2] to [2,1,0] to ensure big-endian bit ordering. Qiskit measures in little-endian format by default, so reversing the qubit indices in the measure() call ensures the classical bit string displays in the expected order (qubit 0's result appears first).

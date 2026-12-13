@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+The method `QuantumCircuit.from_qasm_str` returns a new circuit object initialized from the provided QASM string. In the buggy code, an empty circuit was created and the result of `from_qasm_str` was ignored (as it likely returned a new object that was not assigned back to the variable). The fix correctly assigns the returned circuit from `QuantumCircuit.from_qasm_str(qasm)` to `qc`.

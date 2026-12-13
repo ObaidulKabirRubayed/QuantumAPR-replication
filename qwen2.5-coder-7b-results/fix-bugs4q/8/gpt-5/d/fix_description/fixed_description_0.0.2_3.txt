@@ -1,0 +1,1 @@
+Created the unitary matrix using the `Operator.to_matrix` method to ensure it is correctly applied to the subset of qubits.

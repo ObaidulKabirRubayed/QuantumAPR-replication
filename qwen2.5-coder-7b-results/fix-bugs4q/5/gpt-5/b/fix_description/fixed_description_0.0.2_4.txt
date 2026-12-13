@@ -1,0 +1,1 @@
+The bug was caused by not properly creating a QuantumCircuit instance before using the from_qasm_str() method. This was fixed by creating a QuantumCircuit instance and assigning it to the qc variable.

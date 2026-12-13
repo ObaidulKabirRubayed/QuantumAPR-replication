@@ -1,0 +1,16 @@
+---
+fixed_code:
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    phase_test_sched.add(pulse.ShiftPhase(phase, pulse.drive_channel(0)))
+
+print(phase_test_sched.instructions)
+```
+fix_description: Explicitly added the ShiftPhase instruction to the schedule using the add method to ensure it is retained in the instruction list even with parametric arguments.
+---

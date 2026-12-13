@@ -1,0 +1,1 @@
+Removed conflicting wildcard import from qiskit.extensions.simulator that was causing the "No decomposition rules defined for 'wait'" error. The wait gate is now properly recognized by the statevector_simulator backend when using explicit imports only.

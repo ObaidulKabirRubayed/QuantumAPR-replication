@@ -1,0 +1,32 @@
+Please work on the Task.
+
+
+# Buggy Code 
+```
+from qiskit import *
+
+circuit = QuantumCircuit(1)
+circuit.iden(0)
+print(circuit)
+```
+
+# Bug Description
+```
+Was the Quantum Circuit Attribute "iden" renamed?
+
+I'm going through some older tutorials for my employer and everything seems to be working fine except the "iden" attribute. I assume the name was changed but I don't know what it was changed to, and I don't know how to find out.
+```
+
+# Expected Behavior 
+```
+
+```
+
+
+# Current Result
+```
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/28/buggy_28.py", line 4, in <module>
+    circuit.iden(0)
+AttributeError: 'QuantumCircuit' object has no attribute 'iden'
+```

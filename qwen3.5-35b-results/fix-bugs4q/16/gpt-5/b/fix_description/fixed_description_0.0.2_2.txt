@@ -1,0 +1,1 @@
+Removed the `ghz.measure(qr,cr)` instruction. In Qiskit's statevector simulator, including measurement operations in the circuit definition can cause the quantum state to collapse before the statevector is retrieved, resulting in a classical basis state (like |11111>) instead of the expected superposition state (GHZ state).

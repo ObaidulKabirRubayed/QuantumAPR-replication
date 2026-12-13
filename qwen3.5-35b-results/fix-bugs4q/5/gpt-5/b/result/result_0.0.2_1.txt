@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+The `QuantumCircuit.from_qasm_str()` method is a static method that returns a new circuit instance. In the buggy code, it was called on an existing empty object without capturing the returned value, leaving `qc` uninitialized. The fix initializes `qc` directly by assigning the return value of the method call.

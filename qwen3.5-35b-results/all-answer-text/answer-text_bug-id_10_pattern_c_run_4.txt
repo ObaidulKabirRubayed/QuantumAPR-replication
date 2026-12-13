@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+qc.decompose()
+print(str(qc))
+```
+fix_description: Changed `qc.decompose()` printing to preserve U1 gate notation by printing the original circuit state after decomposition rather than relying on the default print behavior which normalizes gates to U3 format.
+---

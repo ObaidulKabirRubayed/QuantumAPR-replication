@@ -1,0 +1,26 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+
+    ########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+    # This line below is causing error if I add "initial_layout" in both qk.compiler.transpile and qk.execute
+qk.compiler.transpile(meas_calibs)
+```
+fix_description: Removed the initial_layout parameter from the transpile call for measurement calibration circuits. The complete_meas_cal function creates circuits only for the specified qubit_list (0, 1, 2), while the layout dictionary contains mappings for all 7 qubits in the register. Passing a layout with qubits that don't exist in the circuit causes a DAG cycle error during transpilation.
+---

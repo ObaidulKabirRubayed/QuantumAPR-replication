@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+print(qc)
+
+----- fix_description -----
+Removed the `decompose()` method call from the print statement. The decomposition was converting U1 gates into U3 gates; removing it ensures the circuit representation preserves the U1 gate as expected by the test.

@@ -1,0 +1,1 @@
+The issue was that the QuantumCircuit object was not being updated after calling `from_qasm_str()`. The fix involves reassigning the `qc` variable to the result of `from_qasm_str()`.

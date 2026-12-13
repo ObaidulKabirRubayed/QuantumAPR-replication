@@ -1,0 +1,1 @@
+Reordered the qubit arguments in `qc.append` so that logical index 2 of the unitary operator (the control qubit) maps to `qae[0]`, aligning with the expected behavior where `qae[0]` acts as the control.
