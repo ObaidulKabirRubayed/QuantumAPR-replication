@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The issue arises because the observable used in the code is non-Hermitian, and the QASM simulator, which is a shot-based simulator, does not handle non-Hermitian observables in the same way as the statevector simulator. The QASM simulator will return a result that is affected by shot noise, while the statevector simulator will return the exact expectation value.\n\nTo fix this, we need to ensure that the observable is Hermitian. The given observable is:\n\n\\[ \\text{obs} = (Z \\otimes I) - i(Y \\otimes I) \\]\n\nThis observable is non-Hermitian because the imaginary unit \\(i\\) is not canceled out. To make it Hermitian, we need to take the real part of the observable. We can achieve this by adding the observable to its conjugate and dividing by 2.\n\nHere's the fixed code:\n\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\n# Make the observable Hermitian\nobs = (Z ^ I) - 1j * (Y ^ I)\nobs_hermitian = (obs + obs.conjugate()) / 2\n\nexp_val = ~StateFn(obs_hermitian) @ StateFn(state)\n\nprint(exp_val)\n\nprint('Eval ', exp_val.eval())  # = 0+1j\nprint('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),\n                               shots=100000)).convert(exp_val).eval())  # = 0 (up to shot noise)\n```\n\n### Fix Description\nThe observable was made Hermitian by adding it to its conjugate and dividing by 2. This ensures that the QASM simulator returns a result that is equivalent to the statevector simulator's result, as both will now compute the same Hermitian observable."
+        }
+      ]
+    }
+  ]
+}

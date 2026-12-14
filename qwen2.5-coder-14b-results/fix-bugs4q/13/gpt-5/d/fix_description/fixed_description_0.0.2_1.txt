@@ -1,0 +1,1 @@
+Added `outer_level = outer_level.decompose()` to ensure the `outer_level` circuit is decomposed to its lowest level gates before making it controlled. This resolves the `QiskitError` by ensuring all instructions can be converted to gates.

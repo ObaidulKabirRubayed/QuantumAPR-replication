@@ -1,0 +1,1 @@
+Added `basis_gates=None` to the `transpile` function to avoid the DAGCircuitError.

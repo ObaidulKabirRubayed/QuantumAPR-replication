@@ -1,0 +1,21 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.providers.aer.library import *
+
+q1 = QuantumCircuit(2)
+q1.save_statevector()  # Save initial state
+q1.h(0)
+q1.save_statevector()  # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector()  # Save state after CNOT (also a final state)
+
+backend = Aer.get_backend('aer_simulator')
+shots = 1024
+options = {'method': 'statevector'}
+job = execute(q1, backend=backend, shots=shots, options=options)
+result = job.result()
+
+statevectors = [result.get_statevector(idx) for idx in range(len(q1.save_statevector_instructions))]
+
+----- fix_description -----
+The issue was caused by the `get_statevector()` method not being able to handle multiple save instructions directly. The fix involves extracting the state vectors individually by iterating over the save instructions and using their indices to retrieve the corresponding state vectors from the result.

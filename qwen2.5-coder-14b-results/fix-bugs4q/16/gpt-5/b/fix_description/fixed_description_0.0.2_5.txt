@@ -1,0 +1,1 @@
+Replaced `BasicAer` with `Aer` to use the correct simulator backend.

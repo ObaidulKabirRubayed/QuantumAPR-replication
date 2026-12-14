@@ -1,0 +1,1 @@
+Added a call to `pulse.set_frequency` before `pulse.ShiftPhase` to ensure the frequency is set before attempting to shift the phase.

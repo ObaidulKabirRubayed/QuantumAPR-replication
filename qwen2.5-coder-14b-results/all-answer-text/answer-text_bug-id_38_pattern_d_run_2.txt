@@ -1,0 +1,16 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit, Aer, execute
+
+q1 = QuantumCircuit(2)
+q1.save_statevector() # Save initial state
+q1.h(0)
+q1.save_statevector() # Save state after Hadamard
+q1.cx(0, 1)
+q1.save_statevector() # Save state after CNOT (also a final state)
+job = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)
+statevectors = job.result().get_statevector(q1)
+```
+fix_description: The issue arises because the `get_statevector` method requires the quantum circuit to be specified when called. Adding `q1` as an argument to `get_statevector` resolves the error.
+---

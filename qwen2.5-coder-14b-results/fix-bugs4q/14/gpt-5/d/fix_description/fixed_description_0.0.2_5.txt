@@ -1,0 +1,1 @@
+Replaced the QASM simulator with the statevector simulator in the CircuitSampler to ensure consistent evaluation of the expectation value.

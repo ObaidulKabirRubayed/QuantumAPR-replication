@@ -1,0 +1,1 @@
+The issue arises because the `Operator` class does not automatically handle the mapping of qubits correctly when appending circuits. By explicitly specifying the qubit mapping in the `append` method, the unitary operation is correctly applied to the intended qubits, ensuring consistency between the two methods of constructing the quantum circuit.

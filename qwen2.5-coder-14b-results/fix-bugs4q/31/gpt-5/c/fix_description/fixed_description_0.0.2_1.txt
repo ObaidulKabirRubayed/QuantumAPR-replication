@@ -1,0 +1,1 @@
+Reversed the order of classical bits in the measurement statement to match the expected behavior.

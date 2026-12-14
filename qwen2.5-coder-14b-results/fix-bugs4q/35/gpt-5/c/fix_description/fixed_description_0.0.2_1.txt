@@ -1,0 +1,1 @@
+The issue arises because the `initial_layout` parameter is being used incorrectly in the `transpile` function. The `initial_layout` parameter should be used when transpiling a single circuit, not a list of circuits. By transpiling each circuit individually and then iterating over the transpiled circuits, the error is resolved.

@@ -1,0 +1,5 @@
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.p(0.24,0)
+print(qc.decompose())
+

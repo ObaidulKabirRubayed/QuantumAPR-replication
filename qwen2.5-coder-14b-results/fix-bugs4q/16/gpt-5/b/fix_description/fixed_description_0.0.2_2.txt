@@ -1,0 +1,1 @@
+Changed `BasicAer.get_backend('statevector_simulator')` to `Aer.get_backend('statevector_simulator')`.

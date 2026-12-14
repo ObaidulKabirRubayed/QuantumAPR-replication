@@ -1,0 +1,1 @@
+Replaced deprecated methods `u1` and `cu1` with `p` and `cp`, respectively. Also, updated the way to retrieve counts from the result object to use `result.get_counts()` instead of `result.get_data("solve_linear_sys")['counts']`. Additionally, added a check to avoid division by zero when calculating the ratio `p`.

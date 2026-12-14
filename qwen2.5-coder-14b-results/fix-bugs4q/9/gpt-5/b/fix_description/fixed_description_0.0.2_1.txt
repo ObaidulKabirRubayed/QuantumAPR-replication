@@ -1,0 +1,1 @@
+Added a print statement to display the instructions of the schedule, which will help in verifying the presence of the ShiftPhase instruction.

@@ -1,0 +1,40 @@
+The error message indicates that the assertion in the `test_b8` method of the `TestB8` class failed. The assertion checks if the string representation of the rounded data in the `uni` object matches a specific expected string. The expected string includes complex numbers with non-zero imaginary parts, such as `0.4-0.9j`, while the actual string representation does not contain these complex numbers.
+
+Here's a breakdown of the steps to debug and resolve this issue:
+
+1. **Check the Data in `uni`:**
+   - Ensure that the `uni` object contains the correct data with the expected complex numbers.
+   - You can print the `uni.data` before rounding to see the raw data.
+
+2. **Rounding and String Conversion:**
+   - Verify how `np.round(uni.data, 1)` is affecting the data. The rounding might be altering the values or the way they are represented.
+   - Ensure that the rounding is not inadvertently changing the complex numbers to real numbers.
+
+3. **Expected vs. Actual Output:**
+   - Compare the expected and actual string representations to identify where they differ.
+   - The expected string contains complex numbers like `0.4-0.9j`, while the actual string does not.
+
+4. **Debugging Steps:**
+   - Add print statements to check the intermediate results.
+   - For example, print `uni.data` before rounding and after rounding to see the changes.
+
+Here's an example of how you might add debugging statements to the test method:
+
+```python
+class TestB8(unittest.TestCase):
+    def test_b8(self):
+        # Assuming uni is already defined and contains the data
+        print("Original data:")
+        print(uni.data)
+        
+        rounded_data = np.round(uni.data, 1)
+        print("Rounded data:")
+        print(rounded_data)
+        
+        rounded_str = str(rounded_data)
+        expected_str = '[[1. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j\n  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]\n [0. +0.j  0.4-0.9j 0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j\n  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j  0. +0.j ]\n ...]'  # Add the full expected string here
+        
+        self.assertEqual(rounded_str, expected_str)
+```
+
+By running the test with these debugging statements, you can inspect the data at each step and determine why the actual output does not match the expected output. Adjust the code as necessary to ensure the data is processed correctly.

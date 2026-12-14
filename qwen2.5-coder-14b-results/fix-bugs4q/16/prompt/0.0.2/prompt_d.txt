@@ -1,0 +1,689 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit import *
+
+qr = QuantumRegister(5,'qr')
+cr = ClassicalRegister(5, 'cr')
+ghz = QuantumCircuit(qr, cr)
+
+ghz.h(qr[0])
+ghz.cx(qr[0],qr[1])
+ghz.cx(qr[1],qr[2])
+ghz.cx(qr[2],qr[3])
+ghz.cx(qr[3],qr[4])
+ghz.barrier(qr)
+ghz.measure(qr,cr)
+ghz.draw()
+
+sim_backend = BasicAer.get_backend('statevector_simulator')
+sim_result = execute(ghz, sim_backend).result()
+print(sim_result.get_statevector(0))
+```
+
+# Bug Description
+```
+Statevector simulator gives incorrect result for ghz
+```
+
+# Expected Behavior 
+```
+array([0.70710678+0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.70710678+0.j])
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 25
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 25
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 9, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2988, in rx\n    return self.append(RXGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rx.py",
+    line 52, in __init__\n    super().__init__("rx", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rx."\n'
+  status: killed
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 9, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/utils/deprecation.py",
+    line 49, in wrapper\n    return func(*args, **kwargs)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3494, in u1\n    return self.append(U1Gate(theta), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u1.py",
+    line 81, in __init__\n    super().__init__("u1", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate u1."\n'
+  status: killed
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 9, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3121, in rz\n    return self.append(RZGate(phi), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rz.py",
+    line 61, in __init__\n    super().__init__("rz", 1, [phi], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rz."\n'
+  status: killed
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 9, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3056, in ry\n    return self.append(RYGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ry.py",
+    line 51, in __init__\n    super().__init__("ry", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate ry."\n'
+  status: killed
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 9, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2820, in p\n    return self.append(PhaseGate(theta), [qubit], [])\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/p.py",
+    line 76, in __init__\n    super().__init__("p", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate p."\n'
+  status: killed
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 10, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2988, in rx\n    return self.append(RXGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rx.py",
+    line 52, in __init__\n    super().__init__("rx", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rx."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 10, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/utils/deprecation.py",
+    line 49, in wrapper\n    return func(*args, **kwargs)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3494, in u1\n    return self.append(U1Gate(theta), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u1.py",
+    line 81, in __init__\n    super().__init__("u1", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate u1."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 10, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3121, in rz\n    return self.append(RZGate(phi), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rz.py",
+    line 61, in __init__\n    super().__init__("rz", 1, [phi], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rz."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 10, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3056, in ry\n    return self.append(RYGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ry.py",
+    line 51, in __init__\n    super().__init__("ry", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate ry."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 10, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2820, in p\n    return self.append(PhaseGate(theta), [qubit], [])\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/p.py",
+    line 76, in __init__\n    super().__init__("p", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate p."\n'
+  status: killed
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 11, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2988, in rx\n    return self.append(RXGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rx.py",
+    line 52, in __init__\n    super().__init__("rx", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rx."\n'
+  status: killed
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 11, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/utils/deprecation.py",
+    line 49, in wrapper\n    return func(*args, **kwargs)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3494, in u1\n    return self.append(U1Gate(theta), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u1.py",
+    line 81, in __init__\n    super().__init__("u1", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate u1."\n'
+  status: killed
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 11, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3121, in rz\n    return self.append(RZGate(phi), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rz.py",
+    line 61, in __init__\n    super().__init__("rz", 1, [phi], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rz."\n'
+  status: killed
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 11, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3056, in ry\n    return self.append(RYGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ry.py",
+    line 51, in __init__\n    super().__init__("ry", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate ry."\n'
+  status: killed
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 11, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2820, in p\n    return self.append(PhaseGate(theta), [qubit], [])\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/p.py",
+    line 76, in __init__\n    super().__init__("p", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate p."\n'
+  status: killed
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 12, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2988, in rx\n    return self.append(RXGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rx.py",
+    line 52, in __init__\n    super().__init__("rx", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rx."\n'
+  status: killed
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 12, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/utils/deprecation.py",
+    line 49, in wrapper\n    return func(*args, **kwargs)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3494, in u1\n    return self.append(U1Gate(theta), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/u1.py",
+    line 81, in __init__\n    super().__init__("u1", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate u1."\n'
+  status: killed
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 12, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3121, in rz\n    return self.append(RZGate(phi), [qubit], [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/rz.py",
+    line 61, in __init__\n    super().__init__("rz", 1, [phi], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate rz."\n'
+  status: killed
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 12, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 3056, in ry\n    return self.append(RYGate(theta, label=label), [qubit],
+    [])\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/ry.py",
+    line 51, in __init__\n    super().__init__("ry", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate ry."\n'
+  status: killed
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 12, in main\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py",
+    line 2820, in p\n    return self.append(PhaseGate(theta), [qubit], [])\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/library/standard_gates/p.py",
+    line 76, in __init__\n    super().__init__("p", 1, [theta], label=label)\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 38, in __init__\n    super().__init__(name,
+    num_qubits, 0, params, label=label)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 100, in __init__\n    self.params = params  # must be at last (other properties
+    may be required for validation)\n  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/instruction.py",
+    line 216, in params\n    self._params.append(self.validate_parameter(single_param))\n  File
+    "/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py", line 230, in
+    validate_parameter\n    raise CircuitError(f"Invalid param type {type(parameter)}
+    for gate {self.name}.")\nqiskit.circuit.exceptions.CircuitError: "Invalid param
+    type <class ''qiskit.circuit.quantumregister.Qubit''> for gate p."\n'
+  status: killed
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 14
+  - mutation_operator: QMD
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 27, in test_b16\n    self.assertNotEqual(str(sim_result_get_statevector),
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'')\nAssertionError:
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'' == ''[0.70710678+0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.70710678+0.j]''\n'
+  status: killed
+```

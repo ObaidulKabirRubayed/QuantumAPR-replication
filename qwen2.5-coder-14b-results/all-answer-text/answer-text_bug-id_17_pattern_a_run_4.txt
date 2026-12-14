@@ -1,0 +1,17 @@
+---
+fixed_code:
+```python
+from qiskit import *
+from qiskit.providers.aer import *
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure(q, c)  # Corrected the measurement order
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute([qc], QasmSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+```
+fix_description: The measurement order was corrected to match the quantum and classical registers. The original code had the order `[1, 0, 2]` for both quantum and classical registers, which is incorrect. The correct order should be `q` for quantum registers and `c` for classical registers.
+---

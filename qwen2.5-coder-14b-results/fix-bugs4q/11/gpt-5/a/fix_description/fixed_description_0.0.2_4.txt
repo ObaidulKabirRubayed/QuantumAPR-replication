@@ -1,0 +1,1 @@
+Added the parameter `x` to the circuit using `circuit.add_parameter(x)` to ensure it is included in the `ParameterView`.

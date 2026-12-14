@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        controlled_qubits = node.qargs[:node.op.num_ctrl_qubits]\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        unctl_dag.apply_operation_back(node.op.base_gate,\n                                       node.qargs[node.op.num_ctrl_qubits:],\n                                       node.op.params)\n        print(dag_to_circuit(unctl_dag))\n        dag.substitute_node_with_dag(node, unctl_dag, wires=controlled_qubits + node.qargs[node.op.num_ctrl_qubits:])\n\nprint(dag_to_circuit(dag))\n```\nfix_description: Added the `wires` parameter to the `substitute_node_with_dag` method to maintain the correct qubit order during substitution.\n---"
+        }
+      ]
+    }
+  ]
+}

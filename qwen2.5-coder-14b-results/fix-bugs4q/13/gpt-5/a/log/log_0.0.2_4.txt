@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The issue arises because the `inner_level` circuit, which contains an `X` gate, is not being recognized as a gate when trying to append it to the `outer_level` circuit. This is causing the `QiskitError` when attempting to create a controlled version of the `outer_level` circuit.\n\nTo fix this, we need to ensure that the `inner_level` circuit is converted into a gate before appending it to the `outer_level` circuit. This can be done using the `to_gate()` method.\n\nHere is the fixed code:\n\n---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\n\nouter_level = QuantumCircuit(2, name='outer')\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\ninner_gate = inner_level.to_gate()  # Convert inner_level to a gate\nouter_level.append(inner_gate, [0,1])\n\nqc.append(outer_level.control(), [0,1,2])\n```\nfix_description: Converted the `inner_level` circuit to a gate using `to_gate()` before appending it to the `outer_level` circuit. This resolves the `QiskitError` and allows the creation of a controlled unitary.\n---"
+        }
+      ]
+    }
+  ]
+}

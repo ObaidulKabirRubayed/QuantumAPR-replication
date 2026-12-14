@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(obs) @ StateFn(state)\n\nprint(exp_val)\n\nprint('Eval ', exp_val.eval())  # = 0+1j\n\n# Convert the observable to a Hermitian form\nhermitian_obs = (Z ^ I) + 1j * (Y ^ I)\n\n# Recompute the expectation value with the Hermitian observable\nhermitian_exp_val = ~StateFn(hermitian_obs) @ StateFn(state)\n\nprint('Hermitian Eval ', hermitian_exp_val.eval())  # Should be the conjugate of the original eval\n\n# Convert the Hermitian observable to QASM and evaluate\nprint('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),\n                               shots=100000)).convert(hermitian_exp_val).eval())  # Should match the Hermitian eval outcome\n```\nfix_description: The observable was non-Hermitian, which caused discrepancies between the `eval` and QASM outputs. The observable was decomposed into a Hermitian form by taking the conjugate of the original observable. The expectation value was then recomputed using this Hermitian observable, ensuring consistency between the `eval` and QASM outputs.\n---"
+        }
+      ]
+    }
+  ]
+}

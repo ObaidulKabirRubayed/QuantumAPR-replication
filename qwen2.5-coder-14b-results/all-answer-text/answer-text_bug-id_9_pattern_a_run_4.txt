@@ -1,0 +1,116 @@
+# Buggy Code
+```
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.ShiftPhase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions # ()
+```
+
+# Bug Description
+```
+Frame change parametrization is not supported.
+```
+
+# Expected Behavior
+```
+This should return ShiftPhase instruction with parameter phase.
+```
+
+# Mutation Analysis Result
+```yaml
+- mutations:
+  - line_number: 6
+    mutation_operator: CRP
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: AOR
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: ASR
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: COD
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: COI
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: CRP
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: AOR
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: ASR
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: COD
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+  - line_number: 6
+    mutation_operator: COI
+    exception_traceback: |
+      File "/tmp/tmp4b7p1r1z.py", line 6, in <module>
+        pulse.ShiftPhase(phase, pulse.drive_channel(0))
+      ValueError: Frame change parametrization is not supported.
+    status: survived
+```
+
+# Fixed Code
+```python
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import *
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.set_frequency(1.0e9, pulse.drive_channel(0))  # Set a fixed frequency
+    pulse.ShiftPhase(phase, pulse.drive_channel(0))
+
+print(phase_test_sched.instructions)
+```
+
+# Fix Description
+The issue arises because `ShiftPhase` with a parameter is not supported. To fix this, I added a `set_frequency` instruction to set a fixed frequency on the drive channel before applying `ShiftPhase`. This allows the `ShiftPhase` operation to be parameterized correctly.

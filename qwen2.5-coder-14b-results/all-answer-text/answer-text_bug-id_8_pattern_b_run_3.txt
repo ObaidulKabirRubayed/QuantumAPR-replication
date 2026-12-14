@@ -1,0 +1,39 @@
+The error message indicates that the assertion in the test failed because the rounded data does not match the expected string representation. Specifically, the second row of the matrix is different:
+
+- The expected string has `0.4-0.9j` in the second position of the second row.
+- The actual string has `0.+0.j` in the same position.
+
+This discrepancy suggests that the `np.round` function is not rounding the complex numbers as expected. When rounding complex numbers, `np.round` rounds both the real and imaginary parts independently. However, the expected output seems to be rounding the complex numbers to a form where the real and imaginary parts are rounded to one decimal place, but the imaginary part is expressed in a specific format (e.g., `0.4-0.9j`).
+
+To fix this, you can use a custom rounding function that rounds both the real and imaginary parts and formats the complex number as a string:
+
+```python
+import numpy as np
+import unittest
+
+class TestUniverse(unittest.TestCase):
+    def test_b8(self):
+        # Create a 16x16 matrix of complex numbers
+        uni = np.random.rand(16, 16) + 1j * np.random.rand(16, 16)
+        
+        # Custom rounding function
+        def custom_round(c):
+            return complex(round(c.real, 1), round(c.imag, 1))
+        
+        # Apply custom rounding to the matrix
+        rounded_data = np.vectorize(custom_round)(uni)
+        
+        # Convert the rounded data to a string
+        rounded_str = str(rounded_data)
+        
+        # Expected string representation
+        expected_str = '[[1.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.4-0.9j 0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  1.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.4-0.9j 0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9+0.4j 0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9+0.4j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  1.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.4+0.9j 0.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j\n  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.4+0.9j]]'
+        
+        # Assert that the rounded string matches the expected string
+        self.assertEqual(rounded_str, expected_str)
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+In this code, the `custom_round` function rounds both the real and imaginary parts of a complex number to one decimal place and returns the result as a complex number. The `np.vectorize` function is used to apply this custom rounding function to each element of the matrix. The resulting matrix is then converted to a string and compared to the expected string representation.

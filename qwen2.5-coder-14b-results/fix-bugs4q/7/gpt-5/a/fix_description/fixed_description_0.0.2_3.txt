@@ -1,0 +1,1 @@
+The issue was that the `DAGCircuit.substitute_node_with_dag` method was shuffling wires when substituting a controlled gate. The fix involves correctly handling the qubit order when applying the base gate and substituting the node in the DAG.

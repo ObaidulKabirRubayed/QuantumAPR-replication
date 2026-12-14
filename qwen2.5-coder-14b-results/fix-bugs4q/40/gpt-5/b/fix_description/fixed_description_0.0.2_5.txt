@@ -1,0 +1,1 @@
+The `initialize` method requires a list of parameters representing the amplitude vector for the qubit state. The correct usage is `qc.initialize([1, 0], 0)` for setting the first qubit to |0⟩ and `qc.initialize([0, 1], 1)` for setting the second qubit to |1⟩. This fix ensures that the `initialize` method is called with the correct parameters, resolving the error.

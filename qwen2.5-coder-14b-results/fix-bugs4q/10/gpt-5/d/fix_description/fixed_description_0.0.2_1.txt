@@ -1,0 +1,1 @@
+Added `.draw()` to the `print` statement to display the decomposed circuit visually.

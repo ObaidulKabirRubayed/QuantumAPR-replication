@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label')
+qc.ccx(0, 1, 2, label='Label')
+```
+fix_description: Removed the `ctrl_state` parameter from the `ccx` method call, as it is not supported by this method.
+---

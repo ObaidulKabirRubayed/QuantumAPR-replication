@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.visualization import *\nfrom math import pi \nbackend = Aer.get_backend('qasm_simulator')\n#create Quantum Register called \"qr\" with 4 qubits\nqr = QuantumRegister(4, name=\"qr\")\n#create Quantum Register called \"cr\" with 4 qubits\ncr = ClassicalRegister(4, name=\"cr\")\n#Creating Quantum Circuit called \"qc\" involving your Quantum Register \"qr\"\n#and your Classical Register \"cr\"\nqc = QuantumCircuit(qr, cr, name=\"solve_linear_sys\")        \n\n#Initialize times that we get the result vector \nn0 = 0\nn1 = 0\n\nfor i in range(10):\n    #Set the input|b> state\"\n    qc.x(qr[2])\n\n    #Set the phase estimation circuit\n    qc.h(qr[0])\n    qc.h(qr[1]) \n    qc.u1(pi, qr[0])\n    qc.u1(pi/2, qr[1])\n    qc.cx(qr[1], qr[2])\n\n    #The quantum inverse  Fourier transform \n    qc.h(qr[0])\n    qc.cu1(-pi/2, qr[0], qr[1])\n    qc.h(qr[1])\n\n    #R（lamda^-1） Rotation\n    qc.x(qr[1])\n    qc.cu3(pi/16, 0, 0, qr[0], qr[3])\n    qc.cu3(pi/8, 0, 0, qr[1], qr[3])   \n\n    #Uncomputation\n    qc.x(qr[1])\n    qc.h(qr[1])\n    qc.cu1(pi/2, qr[0], qr[1])\n    qc.h(qr[0])\n\n    qc.cx(qr[1], qr[2])\n    qc.u1(-pi/2, qr[1])\n    qc.u1(-pi, qr[0])\n\n    qc.h(qr[1]) \n    qc.h(qr[0])\n\n    #To measure the whole quantum register\n    qc.measure(qr[0], cr[0])\n    qc.measure(qr[1], cr[1])\n    qc.measure(qr[2], cr[2])\n    qc.measure(qr[3], cr[3])\n\n    job = execute(qc, backend=backend, shots=8192)\n    result = job.result()\n\n    #Get the sum of all results\n    counts = result.get_counts(qc)\n    n0 = n0 + counts.get('1000', 0)\n    n1 = n1 + counts.get('1100', 0)\n\n    #print the result\n    print(result)\n    plot_histogram(counts)\n\n    #Reset the circuit\n    qc.reset(qr)\n\n    #calculate the scale of the elements in result vector and print it.\n    p = n0/n1 if n1 != 0 else 0\n    print(n0)\n    print(n1)\n    print(p)\n```\nfix_description: Replaced `result.get_data(\"solve_linear_sys\")['counts']` with `result.get_counts(qc)` to fix the `AttributeError`. Additionally, added a check to avoid division by zero when calculating `p`.\n---"
+        }
+      ]
+    }
+  ]
+}

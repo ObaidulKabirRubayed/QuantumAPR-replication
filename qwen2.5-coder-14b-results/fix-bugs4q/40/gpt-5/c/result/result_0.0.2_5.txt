@@ -1,0 +1,34 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.visualization import *
+#Creating a quantum circuit with two qubits
+qc=QuantumCircuit(2)
+
+#Set the state of the first qubit to|0⟩ and set the state of the second qubit to|1⟩.
+qc.initialize([1,0], 0)  # |0⟩ state
+qc.initialize([0,1], 1)  # |1⟩ state
+#or
+#qc.reset(0)
+#qc.reset(1)
+#qc.x(1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+
+#Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0,1)
+
+#Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+#display(qc.draw()) 
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+The issue was caused by the incorrect usage of the `initialize` method. The `initialize` method expects a state vector as the first argument, which should be a list of complex numbers representing the probabilities of the qubit states. I corrected the `initialize` calls to use the appropriate state vectors `[1,0]` for |0⟩ and `[0,1]` for |1⟩.

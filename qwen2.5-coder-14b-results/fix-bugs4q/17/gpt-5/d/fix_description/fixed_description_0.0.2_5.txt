@@ -1,0 +1,1 @@
+Changed `QasmSimulator()` to `AerSimulator()` and updated the measure statement to `qc.measure(q, c)` to ensure the correct order of measurement.

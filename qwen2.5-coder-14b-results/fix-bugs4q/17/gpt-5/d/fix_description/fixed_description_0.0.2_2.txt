@@ -1,0 +1,1 @@
+Replaced `QasmSimulator()` with `AerSimulator()` and updated the execution method to use `run()` instead of `execute()`.

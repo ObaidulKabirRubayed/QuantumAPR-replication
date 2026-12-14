@@ -1,0 +1,22 @@
+The bug is caused by the incorrect usage of the `QuantumCircuit` constructor. The `from_qasm_str` method is used to create a quantum circuit from a QASM string, but the `QuantumCircuit` constructor should not be called without any arguments. Instead, the `QuantumCircuit` should be created from the QASM string directly.
+
+To fix the bug, we need to remove the `QuantumCircuit()` constructor call and use the `QuantumCircuit.from_qasm_str(qasm)` method to create the quantum circuit.
+
+Here is the fixed code:
+
+```python
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+
+The fix description is:
+
+The `QuantumCircuit` constructor was incorrectly called without any arguments. The `from_qasm_str` method should be used to create the quantum circuit from the QASM string directly.

@@ -1,0 +1,1 @@
+Replaced `QasmSimulator()` with `AerSimulator()` and changed `qc.measure([1, 0, 2], [1, 0, 2])` to `qc.measure(q, c)` to ensure proper measurement of qubits.

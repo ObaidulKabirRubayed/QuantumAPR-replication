@@ -1,0 +1,1 @@
+The issue was with the use of `QasmSimulator()` instead of `AerSimulator()` and the incorrect order of `q` and `c` in the `measure` function. These changes ensure that the measurement is performed correctly and the expected result is obtained.

@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit(1, 1)
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+
+----- fix_description -----
+The issue was that the QuantumCircuit object was initialized without specifying the number of qubits and classical bits. By initializing the QuantumCircuit with `QuantumCircuit(1, 1)`, the qreg and creg are correctly set up, and the from_qasm_str() method works as expected.

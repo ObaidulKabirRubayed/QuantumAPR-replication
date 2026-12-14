@@ -1,0 +1,1 @@
+The issue was caused by the `get_statevector()` method not being able to handle multiple save instructions directly. The fix involves extracting the state vectors individually by iterating over the save instructions and using their indices to retrieve the corresponding state vectors from the result.

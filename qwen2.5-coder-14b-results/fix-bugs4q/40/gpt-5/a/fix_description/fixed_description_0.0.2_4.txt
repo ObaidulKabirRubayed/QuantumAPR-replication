@@ -1,0 +1,1 @@
+Replaced `qc.initialize(0,0)` with `qc.reset(0)` and `qc.x(1)` to correctly set the quantum states of the qubits.

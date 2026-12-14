@@ -1,0 +1,1 @@
+Added `optimization_level=0` to the `transpile` function call to avoid the 'not a DAG' error. This disables the optimization passes that might be causing the cycle in the DAG.

@@ -1,0 +1,1 @@
+The `global_phase` of the circuit is set to a parameter `x`, and the parameter is correctly assigned with the value `0.001`. The `global_phase` should be a symbolic parameter `x` in the `ParameterView`, and it should print `x` when accessed. The current behavior is correct, and no changes are needed in the code.

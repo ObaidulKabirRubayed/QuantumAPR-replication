@@ -1,0 +1,1 @@
+Commented out the `circuit.wait(1e-6, qubit)` line to avoid the `NotImplementedError` since the `wait` gate is not supported in the current version of Qiskit.

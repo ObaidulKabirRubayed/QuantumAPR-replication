@@ -1,0 +1,27 @@
+The issue arises because the `Operator` class in Qiskit does not automatically handle the case where the unitary matrix does not act on all qubits. To fix this, we need to ensure that the unitary matrix is defined over the same number of qubits as the quantum circuit. This can be done by initializing the `QuantumCircuit` with the correct number of qubits and ensuring that the unitary matrix is applied to all qubits.
+
+To achieve this, we can modify the code as follows:
+
+```python
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+circ = QuantumCircuit(3)
+circ.crz(pi/2,2,0)
+circ.crz(pi/4,2,1)
+U = Operator(circ)
+
+qae = QuantumRegister(2,'qae')
+reg_b = QuantumRegister(2,'b')
+qc = QuantumCircuit(qae, reg_b)
+qc.append(U, [qae[0], reg_b[0], reg_b[1]])
+uni = Operator(qc)
+print(np.round(uni.data, 1))
+qc.draw('mpl')
+```
+
+This ensures that the unitary matrix `U` is applied to the correct qubits in the `qc` circuit. The `Operator` class will then correctly handle the unitary matrix and produce the expected results.
+```

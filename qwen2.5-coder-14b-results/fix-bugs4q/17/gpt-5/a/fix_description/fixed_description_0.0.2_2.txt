@@ -1,0 +1,1 @@
+The issue arises because the `measure` method was called with lists of qubit and classical bit indices instead of the registers themselves. By passing the entire registers `q` and `c` to the `measure` method, the permutation of qubits and classical bits is preserved, resulting in the expected measurement outcome.

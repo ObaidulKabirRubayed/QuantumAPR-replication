@@ -1,0 +1,1 @@
+Added a variable to store the result of the transpiled circuits, which fixes the issue with specifying the initial layout.

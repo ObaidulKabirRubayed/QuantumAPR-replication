@@ -1,0 +1,1 @@
+Removed the index argument from `get_statevector` to ensure the full statevector is printed.

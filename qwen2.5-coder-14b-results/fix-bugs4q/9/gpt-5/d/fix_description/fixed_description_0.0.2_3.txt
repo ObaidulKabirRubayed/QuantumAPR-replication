@@ -1,0 +1,1 @@
+Added a set_frequency instruction to specify the frequency for the drive channel before applying the ShiftPhase instruction. This is necessary because frame change parametrization requires a defined frequency.

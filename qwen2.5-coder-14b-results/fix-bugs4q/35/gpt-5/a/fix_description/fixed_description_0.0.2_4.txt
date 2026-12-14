@@ -1,0 +1,6 @@
+The error "not a DAG" typically occurs when the input circuits are not in a valid DAG format. In this case, the issue arises because `meas_calibs` is a list of circuits, and the `transpile` function expects a single circuit. To fix this, you should transpile each circuit in the list individually. Here's the corrected code:
+```python
+for circuit in meas_calibs:
+    qk.compiler.transpile(circuit, initial_layout=layout)
+```
+This ensures that each circuit in the list is transpiled with the specified initial layout.

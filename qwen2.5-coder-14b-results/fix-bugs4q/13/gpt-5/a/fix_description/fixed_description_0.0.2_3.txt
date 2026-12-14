@@ -1,0 +1,1 @@
+Decomposed the `outer_level` circuit to its gates before appending it to the controlled unitary. This allows Qiskit to correctly handle the nested QuantumCircuit objects.

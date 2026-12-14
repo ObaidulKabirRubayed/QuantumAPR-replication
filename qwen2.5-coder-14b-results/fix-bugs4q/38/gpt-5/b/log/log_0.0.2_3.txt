@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import *\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector('statevector_1') # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector('statevector_2') # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nresult = job.result()\nstatevector_1 = result.data(0)['statevector_1']\nstatevector_2 = result.data(0)['statevector_2']\n```\nfix_description: Unique keys were added to the `save_statevector` method to avoid duplicate key errors. Additionally, the code was updated to correctly retrieve the statevectors using the unique keys.\n---"
+        }
+      ]
+    }
+  ]
+}

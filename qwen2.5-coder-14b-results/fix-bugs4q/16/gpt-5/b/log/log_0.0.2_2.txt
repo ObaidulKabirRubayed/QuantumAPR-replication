@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "fixed_code:\n```python\nfrom qiskit import *\n\nqr = QuantumRegister(5,'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\nghz.h(qr[0])\nghz.cx(qr[0],qr[1])\nghz.cx(qr[1],qr[2])\nghz.cx(qr[2],qr[3])\nghz.cx(qr[3],qr[4])\nghz.barrier(qr)\nghz.measure(qr,cr)\nghz.draw()\n\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\nprint(sim_result.get_statevector(0))\n```\nfix_description: Changed `BasicAer.get_backend('statevector_simulator')` to `Aer.get_backend('statevector_simulator')`."
+        }
+      ]
+    }
+  ]
+}

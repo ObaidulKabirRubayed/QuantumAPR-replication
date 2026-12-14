@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label')
+qc.ccx(0, 1, 2, label='Label')
+
+----- fix_description -----
+Removed the `ctrl_state` parameter from the `cx` and `ccx` methods, as these methods do not accept it.

@@ -1,0 +1,1 @@
+The issue arises because the `Operator` object does not automatically handle the extension of the unitary matrix to the full number of qubits in the circuit. By explicitly specifying the qubits in the `append` method, we ensure that the unitary matrix is applied correctly to the desired qubits in the larger circuit.

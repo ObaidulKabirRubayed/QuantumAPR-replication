@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = QuantumCircuit.from_qasm_str(qasm)\n\nprint(qc.qasm())\n```\nfix_description: The `from_qasm_str` method should be called as a class method on `QuantumCircuit`, not as an instance method.\n---"
+        }
+      ]
+    }
+  ]
+}

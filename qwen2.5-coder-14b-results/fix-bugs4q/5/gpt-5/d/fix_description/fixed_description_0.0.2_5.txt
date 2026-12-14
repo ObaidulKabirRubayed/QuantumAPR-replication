@@ -1,0 +1,1 @@
+The `QuantumCircuit` object was initialized without specifying the number of qubits and classical bits. This caused the `from_qasm_str()` method to fail. By initializing `qc` with `QuantumCircuit(1, 1)`, the number of qubits and classical bits are defined, allowing the `from_qasm_str()` method to work correctly.

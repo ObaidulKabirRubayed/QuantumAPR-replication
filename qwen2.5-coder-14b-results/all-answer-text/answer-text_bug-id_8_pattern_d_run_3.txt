@@ -1,0 +1,22 @@
+fixed_code:
+```python
+from qiskit import *
+from math import pi
+import numpy as np
+from qiskit.visualization import plot_bloch_multivector, plot_histogram
+from qiskit.quantum_info.operators import Operator
+
+circ = QuantumCircuit(3)
+circ.crz(pi/2, 2, 0)
+circ.crz(pi/4, 2, 1)
+U = Operator(circ)
+
+qae = QuantumRegister(2, 'qae')
+reg_b = QuantumRegister(2, 'b')
+qc = QuantumCircuit(qae, reg_b)
+qc.append(U, [qae[0], reg_b[0], reg_b[1]])
+uni = Operator(qc)
+print(np.round(uni.data, 1))
+qc.draw('mpl')
+```
+fix_description: The issue arises because the `Operator` class does not automatically handle the case where the unitary matrix acts on a subset of qubits. To fix this, we need to ensure that the unitary matrix is defined on the same number of qubits as the circuit it is being applied to. In this case, we can create a new circuit with the same number of qubits as the original circuit and append the unitary matrix to it. This ensures that the unitary matrix is applied correctly to the qubits in the circuit.

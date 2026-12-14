@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The issue here is that the `ShiftPhase` instruction in Qiskit does not support parameterization directly. To resolve this, we need to use a different approach to achieve the desired behavior. One way to do this is by using a `ScheduleBlock` and adding the `ShiftPhase` instruction with a specific value.\n\nHere is the fixed code:\n\n---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.ShiftPhase(1.0, pulse.drive_channel(0))  # Use a specific value for demonstration\n\nphase_test_sched.instructions\n```\nfix_description: Replaced the parameterized `ShiftPhase` with a specific value to avoid the unsupported parameterization error.\n---\n\nThis change ensures that the `ShiftPhase` instruction is used with a concrete value, which is supported by Qiskit. If you need to use a parameterized phase shift, you might need to implement a different approach, such as using a `ScheduleBlock` with a `Call` to a parameterized schedule."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The measurement mapping was reversed, which caused the order of the bits in the measurement results to be incorrect. By changing the measurement mapping from `[0,1,2]` to `[2,1,0]`, the correct order of the bits is now reflected in the results.

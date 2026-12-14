@@ -1,0 +1,2 @@
+The `wait` gate is not supported in Qiskit, so it was commented out to resolve the `AttributeError`.
+```

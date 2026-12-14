@@ -1,0 +1,1487 @@
+Please work on the Tasks.
+
+
+# Tasks
+- Fix the Buggy Code based on the information provided in Bug Description, Expected Output and Mutation Analysis Result.
+  - Bug Description: Description of the bug contained in the Buggy Code written by the developer.
+  - Expected Output: Shows the correct behavior that the source code should exhibit.
+  - Mutation Analysis Result: The result of performing mutation analysis on the Buggy Code.
+- Return the fixed source code and a description of the fix in the format specified by Output Format.
+
+
+# Buggy Code
+``` 
+from qiskit import *
+from qiskit.visualization import *
+from math import pi 
+backend = Aer.get_backend('qasm_simulator')
+#create Quantum Register called "qr" with 4 qubits
+qr = QuantumRegister(4, name="qr")
+#create Quantum Register called "cr" with 4 qubits
+cr = ClassicalRegister(4, name="cr")
+#Creating Quantum Circuit called "qc" involving your Quantum Register "qr"
+#and your Classical Register "cr"
+qc = QuantumCircuit(qr, cr, name="solve_linear_sys")        
+
+#Initialize times that we get the result vector 
+n0 = 0
+n1 = 0
+
+for i in range(10):
+    #Set the input|b> state"
+    qc.x(qr[2])
+
+    #Set the phase estimation circuit
+    qc.h(qr[0])
+    qc.h(qr[1]) 
+    qc.u1(pi, qr[0])
+    qc.u1(pi/2, qr[1])
+    qc.cx(qr[1], qr[2])
+
+    #The quantum inverse  Fourier transform 
+    qc.h(qr[0])
+    qc.cu1(-pi/2, qr[0], qr[1])
+    qc.h(qr[1])
+
+    #R（lamda^-1） Rotation
+    qc.x(qr[1])
+    qc.cu3(pi/16, 0, 0, qr[0], qr[3])
+    qc.cu3(pi/8, 0, 0, qr[1], qr[3])   
+
+    #Uncomputation
+    qc.x(qr[1])
+    qc.h(qr[1])
+    qc.cu1(pi/2, qr[0], qr[1])
+    qc.h(qr[0])
+
+    qc.cx(qr[1], qr[2])
+    qc.u1(-pi/2, qr[1])
+    qc.u1(-pi, qr[0])
+
+    qc.h(qr[1]) 
+    qc.h(qr[0])
+
+    #To measure the whole quantum register
+    qc.measure(qr[0], cr[0])
+    qc.measure(qr[1], cr[1])
+    qc.measure(qr[2], cr[2])
+    qc.measure(qr[3], cr[3])
+
+    job = execute(qc, backend=backend, shots=8192,)
+    result = job.result()
+
+    #Get the sum og all results
+    n0 = n0 + result.get_data("solve_linear_sys")['counts']['1000']
+    n1 = n1 + result.get_data("solve_linear_sys")['counts']['1100']
+
+    #print the result
+    print(result)
+    #print(result.get_data(qc))
+    plot_histogram(result.get_counts())
+
+
+    #Reset the circuit
+    qc.reset(qr)
+
+    #calculate the scale of the elements in result vectot and print it.
+    p = n0/n1
+    print(n0)
+    print(n1)
+    print(p)
+```
+
+
+# Bug Description
+```
+AttributeError: 'Result' object has no attribute 'get_data'
+```
+
+
+# Expected Output 
+```
+
+```
+
+
+# Mutation Analysis Result
+
+## How to Read the Result
+The results of each mutation test are presented as follows:
+```
+- mutations:
+  - line_number: [The line number where the mutation operator was applied]
+  - mutation_operator: [The applied mutation operator]
+  exception_traceback: Information shown when the mutation test fails
+  status: [The result of the mutation test: survived, killed, incompetent, time_out]
+```
+
+## Mutation Operators
+The list of mutation operators:
+ - AOD - arithmetic operator deletion
+ - AOR - arithmetic operator replacement
+ - ASR - assignment operator replacement
+ - BCR - break continue replacement
+ - COD - conditional operator deletion
+ - COI - conditional operator insertion
+ - CRP - constant replacement
+ - DDL - decorator deletion
+ - EHD - exception handler deletion
+ - EXS - exception swallowing
+ - IHD - hiding variable deletion
+ - IOD - overriding method deletion
+ - IOP - overridden method calling position change
+ - LCR - logical connector replacement
+ - LOD - logical operator deletion
+ - LOR - logical operator replacement
+ - QGD - quantum gate deletion
+ - QGI - quantum gate insertion
+ - QGR - quantum gate replacement
+ - QMD - quantum measurement deletion
+ - QMI - quantum measurement insertion
+ - ROR - relational operator replacement
+ - SCD - super calling deletion
+ - SCI - super calling insert python
+ - SIR - slice index remove
+
+
+## Result of Performing Mutation Analysis on the Buggy Code
+```
+- mutations:
+  - line_number: 32
+  - mutation_operator: AOD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: AOD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: AOD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 37
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 37
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 38
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 38
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 63
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 64
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 76
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 76
+  - mutation_operator: AOR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 81
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 81
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 37
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 38
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 21
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 24
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 25
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 26
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 27
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 28
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 31
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 32
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 33
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 36
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 41
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 42
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 43
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 44
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 46
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 47
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 48
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 50
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 51
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 54
+  - mutation_operator: QMD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 55
+  - mutation_operator: QMD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 56
+  - mutation_operator: QMD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 57
+  - mutation_operator: QMD
+  exception_traceback: ''
+  status: timeout
+```
+
+
+# Output Format
+Please output in the following format.
+
+```
+{
+  "fixed_code": """
+  (Paste the fixed source code here exactly as-is)
+  """,
+  "fix_description": "(Explanation of the fix)"
+}
+```
+
+Important:
+- For `fixed_code`, output the full source code **exactly as-is**, preserving all line breaks and indentations.
+- Do NOT escape newlines (no "\n").  
+- The format does not need to be valid JSON. Use **a JSON-like format with triple quotes (""")** for the multiline code.
+
+Example:
+```
+{
+  "fixed_code": """
+  from qiskit import QuantumCircuit
+
+  qc = QuantumCircuit(2)
+  qc.h(0)
+  qc.cx(0, 1)
+  qc.measure_all()
+  """,
+  "fix_description": "Added missing measurement operations."
+}
+```

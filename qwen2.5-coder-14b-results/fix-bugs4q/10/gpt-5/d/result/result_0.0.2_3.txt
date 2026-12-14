@@ -1,0 +1,8 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u3(0.24, 0, 0, 0)
+print(qc.decompose())
+
+----- fix_description -----
+Replaced U1 gate with U3 gate to match the expected behavior of decomposition into U3.

@@ -1,0 +1,1 @@
+The `wait` gate is not implemented in Qiskit, so it was removed from the circuit to avoid the `NotImplementedError`.

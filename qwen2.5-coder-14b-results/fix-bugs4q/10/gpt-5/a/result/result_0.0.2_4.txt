@@ -1,0 +1,10 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(1)
+qc.u1(0.24, 0)
+decomposed_qc = qc.decompose()
+print(decomposed_qc)
+
+----- fix_description -----
+Explicitly decompose the circuit and print the decomposed circuit to ensure the decomposition is displayed correctly.

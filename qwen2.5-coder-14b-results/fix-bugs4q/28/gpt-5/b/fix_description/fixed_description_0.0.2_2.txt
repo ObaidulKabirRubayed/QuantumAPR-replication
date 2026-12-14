@@ -1,0 +1,1 @@
+Replaced the deprecated `iden` method with the current `i` method for the identity gate in Qiskit.

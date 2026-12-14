@@ -1,0 +1,1 @@
+Added the `decompose()` method to the `outer_level` circuit before creating the controlled unitary. This ensures that all nested QuantumCircuit objects are flattened, allowing the circuit to be converted to a gate and controlled correctly.

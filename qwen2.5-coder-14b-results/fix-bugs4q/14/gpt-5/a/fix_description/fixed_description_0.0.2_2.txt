@@ -1,0 +1,1 @@
+The observable was non-Hermitian, which caused discrepancies between the `eval` and QASM outputs. The observable was decomposed into a Hermitian form by taking the conjugate of the original observable. The expectation value was then recomputed using this Hermitian observable, ensuring consistency between the `eval` and QASM outputs.

@@ -1,0 +1,11 @@
+---
+fixed_code:
+```python
+from qiskit import *
+
+circuit = QuantumCircuit(1)
+circuit.i(0)
+print(circuit)
+```
+fix_description: Changed "iden" to "i" as the correct method to apply the identity gate in Qiskit.
+---

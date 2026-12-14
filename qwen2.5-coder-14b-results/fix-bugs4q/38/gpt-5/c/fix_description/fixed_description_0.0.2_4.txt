@@ -1,0 +1,1 @@
+The issue was that the `execute` function was not specifying the circuit to retrieve the statevector from. By passing the circuit `q1` to `get_statevector`, the code now correctly retrieves the statevectors for each saved state.

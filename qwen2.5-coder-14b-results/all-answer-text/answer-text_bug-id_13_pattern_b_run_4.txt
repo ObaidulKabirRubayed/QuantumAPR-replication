@@ -1,0 +1,19 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level, [0,1])
+
+# Decompose the outer_level circuit to its lowest level gates
+outer_level = outer_level.decompose()
+
+qc.append(outer_level.control(), [0,1,2])
+```
+fix_description: The issue arises because the `control()` method requires the circuit to be decomposed into basic gates. By calling `decompose()` on `outer_level`, we convert the nested circuit into a sequence of basic gates, which can then be controlled.
+---

@@ -1,0 +1,30 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.visualization import *
+
+# Creating a quantum circuit with two qubits
+qc = QuantumCircuit(2)
+
+# Set the state of the first qubit to |0⟩ and the state of the second qubit to |1⟩
+qc.initialize([1, 0], 0)  # Set qubit 0 to |0⟩
+qc.initialize([0, 1], 1)  # Set qubit 1 to |1⟩
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# Applying CNOT operator, where the controller qubit is the first qubit and the target qubit is the second qubit
+qc.cx(0, 1)
+
+# Applying Hadamard to both qubits
+qc.h(0)
+qc.h(1)
+
+# display(qc.draw()) 
+usim = Aer.get_backend('unitary_simulator')
+qobj = assemble(qc)
+unitary = usim.run(qobj).result().get_unitary()
+array_to_latex(unitary, pretext="\\text{Circuit = }\n")
+
+----- fix_description -----
+The `initialize` method requires a list of complex numbers representing the amplitudes of the quantum state. The original code passed a single integer, which caused the error. The fix is to pass the correct amplitudes for the desired quantum states: `[1, 0]` for |0⟩ and `[0, 1]` for |1⟩.

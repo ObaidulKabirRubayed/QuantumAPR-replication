@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+qc = qc.decompose()
+print(qc)
+
+----- fix_description -----
+Updated the code to assign the decomposed circuit back to `qc` and then print it.

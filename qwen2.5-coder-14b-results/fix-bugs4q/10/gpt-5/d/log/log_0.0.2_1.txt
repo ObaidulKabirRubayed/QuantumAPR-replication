@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "fixed_code:\n```python\nfrom qiskit import *\nqc = QuantumCircuit(1)\nqc.u1(0.24,0)\nprint(qc.decompose().draw())\n```\nfix_description: Added `.draw()` to the `print` statement to display the decomposed circuit visually."
+        }
+      ]
+    }
+  ]
+}

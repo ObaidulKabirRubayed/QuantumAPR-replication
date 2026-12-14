@@ -1,0 +1,1 @@
+Changed the backend to `AerSimulator` and corrected the measure instruction to use `qc.measure(q, c)` instead of `qc.measure([1, 0, 2], [1, 0, 2])`.

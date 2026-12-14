@@ -1,0 +1,1 @@
+Added `circuit.add_parameter(x)` to ensure the parameter `x` is included in the circuit's parameters.

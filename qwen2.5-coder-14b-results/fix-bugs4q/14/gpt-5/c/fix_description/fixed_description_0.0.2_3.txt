@@ -1,0 +1,1 @@
+The issue arises because the expectation value calculation using the `@` operator does not correctly handle non-Hermitian observables. To fix this, we need to take the adjoint of the observable before computing the expectation value. This ensures that the calculation is consistent with the Hermitian properties required for expectation values in quantum mechanics.

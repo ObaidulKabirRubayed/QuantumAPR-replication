@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import *\n\nq1 = QuantumCircuit(2)\nq1.save_statevector(label=\"initial_state\") # Save initial state\nq1.h(0)\nq1.save_statevector(label=\"after_hadamard\") # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector(label=\"after_cnot\") # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nstatevectors = job.result().get_statevector(q1)\n```\nfix_description: Added unique labels to the save_statevector instructions to avoid duplicate key error and specified the circuit when retrieving the statevector.\n---"
+        }
+      ]
+    }
+  ]
+}

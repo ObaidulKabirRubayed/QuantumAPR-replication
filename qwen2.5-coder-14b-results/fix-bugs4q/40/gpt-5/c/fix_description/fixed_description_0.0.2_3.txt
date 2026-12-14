@@ -1,0 +1,1 @@
+The `initialize` method requires a list of complex numbers representing the quantum state to initialize. The original code incorrectly passed a single integer instead of a list. The fix involves passing the correct list of complex numbers to initialize the qubits to the desired states.

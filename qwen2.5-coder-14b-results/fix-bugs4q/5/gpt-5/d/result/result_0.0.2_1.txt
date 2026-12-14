@@ -1,0 +1,15 @@
+----- fixed_code -----
+from qiskit import *
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit(1, 1)  # Define the number of qubits and classical bits
+qc.from_qasm_str(qasm)
+
+print(qc.qasm())
+
+----- fix_description -----
+The issue with the `from_qasm_str()` method not working is likely due to the `QuantumCircuit` object not being properly initialized with the required number of qubits and classical bits. By adding `qc = QuantumCircuit(1, 1)`, we specify that the circuit should have 1 qubit and 1 classical bit, which matches the QASM string being loaded.

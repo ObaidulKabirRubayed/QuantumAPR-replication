@@ -1,0 +1,1 @@
+Replaced `qk.compiler.transpile` with `qk.transpile` to resolve the DAGCircuitError. The `transpile` function is the correct way to transpile circuits in Qiskit, and it should be used instead of `compiler.transpile`.

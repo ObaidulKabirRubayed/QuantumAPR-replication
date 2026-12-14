@@ -1,0 +1,54 @@
+Please work on the Task.
+
+
+# Buggy Code 
+```
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose())
+```
+
+# Bug Description
+```
+U1 gates are decomposed into U3
+```
+
+# Expected Behavior 
+```
+
+```
+
+
+# Current Result
+```
+/src/apr-bugs4q/../original-bugs4q/10/test_b10.py:8: DeprecationWarning: The QuantumCircuit.u1 method is deprecated as of 0.16.0. It will be removed no earlier than 3 months after the release date. You should use the QuantumCircuit.p method instead, which acts identically.
+  qc.u1(0.24,0)
+   ┌──────────────┐
+q: ┤ U3(0,0,0.24) ├
+   └──────────────┘
+F
+======================================================================
+FAIL: test_b10 (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/apr-bugs4q/../original-bugs4q/10/test_b10.py", line 11, in test_b10
+    self.assertEqual(str(qc.decompose()),'     ┌──────────┐\nq_0: ┤ U1(0.24) ├\n     └──────────┘')
+AssertionError: '   ┌──────────────┐\nq: ┤ U3(0,0,0.24) ├\n   └──────────────┘' != '     ┌──────────┐\nq_0: ┤ U1(0.24) ├\n     └──────────┘'
+-    ┌──────────────┐
+?     ----
++      ┌──────────┐
+? ++
+- q: ┤ U3(0,0,0.24) ├
+?       ^ ----
++ q_0: ┤ U1(0.24) ├
+?  ++     ^
+-    └──────────────┘?               ----
++      └──────────┘? ++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)
+```

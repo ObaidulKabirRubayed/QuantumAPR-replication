@@ -1,0 +1,1 @@
+Added `wires=[*controlled_qubits, *node.qargs[node.op.num_ctrl_qubits:]]` to the `substitute_node_with_dag` method to preserve the correct order of qubits.

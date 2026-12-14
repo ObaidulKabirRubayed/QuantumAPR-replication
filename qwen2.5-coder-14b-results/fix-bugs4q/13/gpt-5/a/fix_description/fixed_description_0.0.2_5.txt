@@ -1,0 +1,1 @@
+Converted the inner_level QuantumCircuit to a gate using the `to_gate()` method before appending it to the outer_level QuantumCircuit. This ensures that the inner_level can be used as a controlled gate.

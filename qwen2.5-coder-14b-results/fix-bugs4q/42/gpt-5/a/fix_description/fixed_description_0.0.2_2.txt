@@ -1,0 +1,1 @@
+Replaced `result.get_data("solve_linear_sys")['counts']` with `result.get_counts()` to fix the `AttributeError`. Also added a check to avoid division by zero when calculating `p`.

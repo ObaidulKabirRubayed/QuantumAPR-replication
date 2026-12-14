@@ -1,0 +1,28 @@
+Please work on the Task.
+
+# Buggy Code
+```
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level, [0,1])
+
+qc.append(outer_level.control(), [0,1,2])
+```
+
+# Bug Description
+```
+If I try to create a controlled unitary from a QuantumCircuit which contains another QuantumCircuit, I get the error
+QiskitError: 'One or more instructions cannot be converted to a gate. "inner" is not a gate instruction'
+where "inner" is shown in the "Steps to reproduce the problem".
+It only seems to work correctly if the top level QuantumCircuit is decomposed to its lowest level before making it controlled.
+```
+
+# Expected Behavior
+```
+I would expect the ability to create controlled unitaries should be independent of the number of nested QuantumCircuit objects.
+```
+

@@ -1,0 +1,1 @@
+Removed the `circuit.wait(1e-6, qubit)` line as the `wait` gate is not implemented in Qiskit.

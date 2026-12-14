@@ -1,0 +1,1 @@
+The issue was that the `QuantumCircuit` object was initialized without specifying the number of qubits and classical bits. By initializing `qc` with `QuantumCircuit(1, 1)`, the circuit is properly set up to match the QASM string, allowing `from_qasm_str` to work correctly.

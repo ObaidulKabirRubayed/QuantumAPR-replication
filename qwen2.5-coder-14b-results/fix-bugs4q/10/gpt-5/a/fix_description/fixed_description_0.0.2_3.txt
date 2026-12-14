@@ -1,0 +1,1 @@
+Updated the code to assign the decomposed circuit back to `qc` and then print it.

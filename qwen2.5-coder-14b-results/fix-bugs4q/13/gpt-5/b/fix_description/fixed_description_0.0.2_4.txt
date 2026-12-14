@@ -1,0 +1,1 @@
+The issue arises because the `control()` method requires the circuit to be decomposed into basic gates. By calling `decompose()` on `outer_level`, we convert the nested circuit into a sequence of basic gates, which can then be controlled.

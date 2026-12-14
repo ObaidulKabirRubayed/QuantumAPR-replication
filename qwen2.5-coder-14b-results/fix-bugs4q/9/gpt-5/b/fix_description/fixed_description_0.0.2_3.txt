@@ -1,0 +1,1 @@
+Replaced `pulse.ShiftPhase` with `pulse.frame_change` to support parameterized frame change.

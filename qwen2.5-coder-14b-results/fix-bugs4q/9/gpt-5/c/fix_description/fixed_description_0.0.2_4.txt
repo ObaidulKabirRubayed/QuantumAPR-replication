@@ -1,0 +1,1 @@
+Changed `ShiftPhase` to `shift_phase` to match the correct method name in Qiskit.

@@ -1,0 +1,1 @@
+Reduced the size of the `qae` QuantumRegister from 2 to 1 to match the actual number of qubits used in the circuit. This ensures that the unitary matrix is applied correctly to the specified qubits.

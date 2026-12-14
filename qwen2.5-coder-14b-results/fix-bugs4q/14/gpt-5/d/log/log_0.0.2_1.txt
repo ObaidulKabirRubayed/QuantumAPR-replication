@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "fixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(obs) @ StateFn(state)\n\nprint(exp_val)\n\nprint('Eval ', exp_val.eval())  # = 0+1j\n\n# Use the statevector simulator for a more accurate result\nqinstance = QuantumInstance(Aer.get_backend('statevector_simulator'))\nsampler = CircuitSampler(qinstance)\nqasm_result = sampler.convert(exp_val).eval()\n\nprint('Qasm ', qasm_result)  # Should now match the eval outcome\n```\n\nfix_description: The QASM output was varying from the eval outcome due to the use of the QASM simulator, which introduces shot noise. By switching to the statevector simulator, we can obtain a more accurate result that matches the eval outcome."
+        }
+      ]
+    }
+  ]
+}

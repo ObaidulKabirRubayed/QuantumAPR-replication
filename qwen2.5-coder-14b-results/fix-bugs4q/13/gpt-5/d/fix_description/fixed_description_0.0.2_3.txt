@@ -1,0 +1,1 @@
+Decomposed the `outer_level` circuit to its lowest level before creating the controlled unitary. This resolves the issue where nested QuantumCircuit objects cannot be directly converted to a gate.

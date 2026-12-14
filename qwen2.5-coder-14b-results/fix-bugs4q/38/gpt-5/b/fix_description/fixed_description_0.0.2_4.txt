@@ -1,0 +1,1 @@
+The error occurs because the `get_statevector` method is being called without specifying which statevector to retrieve when multiple statevectors are saved in the circuit. The fix is to retrieve each statevector by index from the results.

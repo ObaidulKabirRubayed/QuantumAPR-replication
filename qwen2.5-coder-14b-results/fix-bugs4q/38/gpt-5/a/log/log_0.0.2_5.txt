@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import AerSimulator\n\nq1 = QuantumCircuit(2)\nq1.save_statevector() # Save initial state\nq1.h(0)\nq1.save_statevector() # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector() # Save state after CNOT (also a final state)\nbackend = AerSimulator()\njob = backend.run(q1)\nstatevectors = job.result().get_statevector()\n```\nfix_description: Replaced `execute` with `run` and used `AerSimulator` as the backend.\n---"
+        }
+      ]
+    }
+  ]
+}

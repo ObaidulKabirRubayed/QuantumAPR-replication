@@ -1,0 +1,1 @@
+The `Parameter(x)` is correctly included in the `ParameterView` and `circuit.global_phase` is correctly set to `x`. The issue described in the Bug Description does not seem to be present in the provided Buggy Code.

@@ -1,0 +1,1 @@
+The `from_qasm_str` method should be called as a class method on `QuantumCircuit`, not as an instance method.

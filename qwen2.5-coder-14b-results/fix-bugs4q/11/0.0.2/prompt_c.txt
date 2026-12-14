@@ -1,0 +1,66 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+circuit.assign_parameters({x: 0.001}, inplace=True)
+print(circuit.parameters)
+print(circuit.global_phase)
+```
+
+# Bug Description
+```
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), 
+ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+
+where is Parameter(x) in ParameterView?
+```
+
+# Expected Behavior 
+```
+ParameterView([Parameter(x), ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), 
+ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+x
+```
+
+# Current Result
+```
+ParameterView([ParameterVectorElement(θ[0]), ParameterVectorElement(θ[1]), ParameterVectorElement(θ[2]), ParameterVectorElement(θ[3]), ParameterVectorElement(θ[4]), ParameterVectorElement(θ[5]), ParameterVectorElement(θ[6]), ParameterVectorElement(θ[7])])
+0.001
+F
+======================================================================
+FAIL: test_b11 (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/11/test_b11.py", line 16, in test_b11
+    self.assertEqual(str(circuit.global_phase),'x')
+AssertionError: '0.001' != 'x'
+- 0.001
++ x
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+FAILED (failures=1)
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 13
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 13
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+```
+

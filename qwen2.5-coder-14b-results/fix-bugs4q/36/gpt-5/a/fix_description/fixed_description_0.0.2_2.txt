@@ -1,0 +1,1 @@
+Commented out the `wait` gate as it is not implemented in Qiskit, which causes a `NotImplementedError`.

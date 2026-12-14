@@ -1,0 +1,1 @@
+Removed the call to `qk.compiler.transpile` with `initial_layout` to avoid the DAGCircuitError. The error mitigation process can be correctly applied without specifying the layout during transpilation.

@@ -1,0 +1,1 @@
+Added a `pulse.set_frequency` instruction to allow frame change parametrization, which was previously unsupported. This resolves the issue by providing the necessary context for the `ShiftPhase` instruction.

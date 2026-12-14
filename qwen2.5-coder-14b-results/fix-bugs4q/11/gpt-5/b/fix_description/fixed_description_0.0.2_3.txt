@@ -1,0 +1,1 @@
+Removed the line that assigns the value `0.001` to `x` after setting the `global_phase` to ensure that `global_phase` is recognized as a parameter in the `ParameterView`.

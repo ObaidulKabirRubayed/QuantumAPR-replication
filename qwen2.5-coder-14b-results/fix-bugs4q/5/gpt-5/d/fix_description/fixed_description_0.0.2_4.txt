@@ -1,0 +1,1 @@
+Changed `QuantumCircuit()` to `QuantumCircuit.from_qasm_str(qasm)` to correctly initialize the quantum circuit from the QASM string.

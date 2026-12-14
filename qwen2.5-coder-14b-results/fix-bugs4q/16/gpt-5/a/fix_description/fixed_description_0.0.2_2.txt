@@ -1,0 +1,1 @@
+Changed `BasicAer.get_backend('statevector_simulator')` to `Aer.get_backend('statevector_simulator')` and updated `sim_result.get_statevector(0)` to `sim_result.get_statevector(ghz)` to correctly get the statevector of the circuit.

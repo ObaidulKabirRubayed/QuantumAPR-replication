@@ -1,0 +1,16 @@
+----- fixed_code -----
+from qiskit import *
+from qiskit.providers.aer import *
+
+n = 3
+q = QuantumRegister(n)
+c = ClassicalRegister(n)
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)
+qc.measure(q, c)
+BACKEND_OPTS_SV = {"method": "statevector"}
+res_SV = execute(qc, AerSimulator(), backend_options=BACKEND_OPTS_SV, shots=1).result()
+print("counts = " + str(res_SV.get_counts()))
+
+----- fix_description -----
+The issue was with the use of `QasmSimulator()` instead of `AerSimulator()` and the incorrect order of `q` and `c` in the `measure` function. These changes ensure that the measurement is performed correctly and the expected result is obtained.

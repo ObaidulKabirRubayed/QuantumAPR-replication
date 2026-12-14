@@ -1,0 +1,23 @@
+Please work on the Task.
+
+# Buggy Code
+```
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+```
+
+# Bug Description
+```
+Some Quantum Circuit methods have label parameter, some not. 
+The following controlled-gate methods in QuantumCircuit do not accept label or ctrl_state as a param.
+- ccx, toffoli, mcx, rccx, rcccx, fredkin, mcu1
+```
+
+# Expected Behavior
+```
+All the above gates should accept label and ctrl_state
+```
+

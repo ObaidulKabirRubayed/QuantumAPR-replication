@@ -1,0 +1,1 @@
+The global phase is correctly set to the parameter `x`, and the parameter `x` is included in the `ParameterView`. The issue seems to be with the test case expecting the global phase to be a string 'x' instead of a numeric value. The code itself is correct, and the expected behavior should match the current result.

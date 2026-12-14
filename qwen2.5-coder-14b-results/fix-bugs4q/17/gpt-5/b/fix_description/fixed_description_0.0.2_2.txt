@@ -1,0 +1,1 @@
+The order of qubits and classical bits in the `measure` function was corrected to match the intended measurement order. The original code measured qubit 1 before qubit 0, which led to incorrect results. By changing the order to `[0, 1, 2]`, the measurement now correctly reflects the intended qubit order.

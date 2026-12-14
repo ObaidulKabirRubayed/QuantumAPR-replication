@@ -1,0 +1,1 @@
+The `Parameter(x)` should be included in the `ParameterView`. The `EfficientSU2` circuit inherently includes its own parameters, and the global phase parameter should be separately managed. The current code correctly prints the parameters and the global phase. No changes are needed to fix the issue as described.

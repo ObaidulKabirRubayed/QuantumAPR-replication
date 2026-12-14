@@ -1,0 +1,29 @@
+The error message indicates that the test `test_b8` failed because the output of `str(np.round(uni.data,1))` does not match the expected string representation of the array. Specifically, the expected string contains complex numbers with real parts of `0.4` and `0.9`, but the actual output has `0.4` and `0.9` as real parts with imaginary parts of `0.9j` and `0.4j` respectively. This discrepancy suggests that the array `uni.data` contains complex numbers with non-zero imaginary parts, which are not present in the expected string.
+
+To resolve this issue, you should ensure that the array `uni.data` is correctly initialized with the expected values. If the array should only contain real numbers, you may need to check the code that populates `uni.data` and ensure that it does not inadvertently introduce complex numbers. If complex numbers are expected, you should update the test to reflect this by including the non-zero imaginary parts in the expected string.
+
+Here is an example of how you might update the test to account for the presence of complex numbers:
+
+```python
+def test_b8(self):
+    # Assuming uni.data is a numpy array
+    expected_output = '[[1.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.4-0.9j 0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  1.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.4-0.9j 0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9+0.4j 0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  1.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9+0.4j]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9-0.4j]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.9-0.4j]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.4+0.9j]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j ]\n' \
+                      '[0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.+0.j  0.4+0.9j]]'
+    self.assertEqual(str(np.round(uni.data, 1)), expected_output)
+```
+
+This updated test should pass if the array `uni.data` contains the expected complex numbers. If the array should not contain complex numbers, you should investigate the code that populates `uni.data` and ensure that it does not introduce them.

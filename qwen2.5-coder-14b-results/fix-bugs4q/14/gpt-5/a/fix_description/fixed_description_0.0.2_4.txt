@@ -1,0 +1,1 @@
+The QASM output should be equivalent to the eval outcome. The issue was that the QuantumInstance was not properly defined and used in the CircuitSampler. The fix involves defining the QuantumInstance with the Aer qasm_simulator and using it in the CircuitSampler.

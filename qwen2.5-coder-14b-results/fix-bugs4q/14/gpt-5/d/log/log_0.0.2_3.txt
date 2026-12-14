@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import Aer, QuantumCircuit\n\nfrom qiskit.opflow import CircuitSampler, StateFn, Z, Y, I\nfrom qiskit.utils import QuantumInstance\n\nstate = QuantumCircuit(2)\n\nstate.h(1)\nstate.sdg(1)\nstate.cz(0, 1)\nstate.h(1)\nprint(state)\n\nobs = (Z ^ I) - 1j * (Y ^ I)\n\nexp_val = ~StateFn(state) @ obs\n\nprint(exp_val)\n\nprint('Eval ', exp_val.eval())  # = 0+1j\nprint('Qasm ', CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'),\n                               shots=100000)).convert(exp_val).eval())  # = 0 (up to shot noise)\n```\nfix_description: The order of operands in the expression `~StateFn(obs) @ StateFn(state)` was incorrect. It should be `~StateFn(state) @ obs` to compute the expectation value correctly.\n---"
+        }
+      ]
+    }
+  ]
+}

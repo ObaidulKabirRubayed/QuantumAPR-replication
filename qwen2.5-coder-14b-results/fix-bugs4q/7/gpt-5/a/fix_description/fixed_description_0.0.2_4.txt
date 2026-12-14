@@ -1,0 +1,1 @@
+Added the `wires` parameter to the `substitute_node_with_dag` method to ensure the qubits are not shuffled when replacing the controlled gate.

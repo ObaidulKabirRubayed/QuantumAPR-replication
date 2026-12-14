@@ -1,0 +1,1 @@
+Converted the `inner_level` circuit to a gate using `to_gate()` before appending it to the `outer_level` circuit. This resolves the `QiskitError` and allows the creation of a controlled unitary.

@@ -1,0 +1,1 @@
+Changed the value assigned to `circuit.global_phase` from `0.001` to `'x'` to match the expected behavior.

@@ -1,0 +1,33 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit import *
+qc = QuantumCircuit(1)
+qc.u1(0.24,0)
+print(qc.decompose())
+```
+
+# Bug Description
+```
+U1 gates are decomposed into U3
+```
+
+# Expected Behavior 
+```
+
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 12
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+```

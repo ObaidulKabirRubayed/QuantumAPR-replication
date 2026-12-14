@@ -1,0 +1,1 @@
+Added a call to `pulse.set_frequency` to set the frequency on the drive channel before applying the `ShiftPhase` instruction. This is necessary because the `ShiftPhase` instruction requires a frequency to be set on the channel.

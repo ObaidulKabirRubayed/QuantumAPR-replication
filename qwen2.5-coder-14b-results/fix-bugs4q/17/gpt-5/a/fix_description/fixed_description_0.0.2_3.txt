@@ -1,0 +1,1 @@
+Changed the measure statement to correctly map qubits to classical bits in the specified order.

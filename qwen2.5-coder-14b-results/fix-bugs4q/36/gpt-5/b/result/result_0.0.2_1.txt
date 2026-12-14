@@ -1,0 +1,6 @@
+----- fixed_code -----
+fixed_code:
+
+----- fix_description -----
+The `wait` gate is not supported in Qiskit, so it was commented out to resolve the `AttributeError`.
+```

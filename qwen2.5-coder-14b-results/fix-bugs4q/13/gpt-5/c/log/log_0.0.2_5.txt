@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The issue arises because the `inner_level` QuantumCircuit, which contains a gate operation, is not being converted into a gate before appending it to the `outer_level` QuantumCircuit. When trying to create a controlled version of `outer_level`, Qiskit cannot handle the nested QuantumCircuit directly.\n\nTo fix this, we need to convert `inner_level` into a gate using the `to_gate()` method before appending it to `outer_level`. This ensures that the nested operations are properly handled when creating the controlled version.\n\nHere is the fixed code:\n\n---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(3)\n\nouter_level = QuantumCircuit(2, name='outer')\ninner_level = QuantumCircuit(2, name='inner')\ninner_level.x(0)\ninner_gate = inner_level.to_gate()  # Convert inner_level to a gate\nouter_level.append(inner_gate, [0, 1])\n\nqc.append(outer_level.control(), [0, 1, 2])\n```\nfix_description: Converted `inner_level` to a gate using `to_gate()` before appending it to `outer_level`. This ensures that the nested operations are properly handled when creating the controlled version.\n---"
+        }
+      ]
+    }
+  ]
+}

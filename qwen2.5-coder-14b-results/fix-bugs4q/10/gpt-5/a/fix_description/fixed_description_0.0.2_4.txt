@@ -1,0 +1,1 @@
+Explicitly decompose the circuit and print the decomposed circuit to ensure the decomposition is displayed correctly.

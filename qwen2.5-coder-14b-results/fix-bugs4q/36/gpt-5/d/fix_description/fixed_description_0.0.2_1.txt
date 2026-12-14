@@ -1,0 +1,1 @@
+Commented out the `circuit.wait(1e-6, qubit)` line as the "wait" gate is not supported and causes a `NotImplementedError`.

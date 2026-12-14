@@ -1,0 +1,1 @@
+Added the `basis_gates` parameter to the `transpile` function to ensure that the circuits are valid DAGs.

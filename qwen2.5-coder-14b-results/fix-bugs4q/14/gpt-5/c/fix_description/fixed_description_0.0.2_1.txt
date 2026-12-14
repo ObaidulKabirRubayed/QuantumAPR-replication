@@ -1,0 +1,1 @@
+The issue arises because the observable is non-Hermitian, and the default expectation value computation might not handle it correctly. By using `PauliExpectation`, we ensure that the expectation value is computed correctly for non-Hermitian observables.

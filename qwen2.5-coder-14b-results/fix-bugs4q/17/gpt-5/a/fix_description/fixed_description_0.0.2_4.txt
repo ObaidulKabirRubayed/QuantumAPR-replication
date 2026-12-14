@@ -1,0 +1,1 @@
+The measurement order was corrected to match the quantum and classical registers. The original code had the order `[1, 0, 2]` for both quantum and classical registers, which is incorrect. The correct order should be `q` for quantum registers and `c` for classical registers.

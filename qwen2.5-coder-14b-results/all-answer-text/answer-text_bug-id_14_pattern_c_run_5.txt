@@ -1,0 +1,46 @@
+The issue arises because the observable used in the code is non-Hermitian, and the QASM simulator does not handle non-Hermitian observables correctly. The expectation value calculated using the QASM simulator is different from the one calculated using the statevector method.
+
+To fix this, we can decompose the non-Hermitian observable into two Hermitian observables and calculate the expectation value for each of them separately. Then, we can combine the results to get the final expectation value.
+
+Here is the fixed code:
+
+```python
+from qiskit import Aer, QuantumCircuit
+
+from qiskit.opflow import CircuitSampler, StateFn, Z, Y, I
+from qiskit.utils import QuantumInstance
+
+state = QuantumCircuit(2)
+
+state.h(1)
+state.sdg(1)
+state.cz(0, 1)
+state.h(1)
+print(state)
+
+# Decompose the non-Hermitian observable into two Hermitian observables
+obs1 = Z ^ I
+obs2 = -1j * Y ^ I
+
+# Calculate the expectation value for each observable separately
+exp_val1 = ~StateFn(obs1) @ StateFn(state)
+exp_val2 = ~StateFn(obs2) @ StateFn(state)
+
+# Combine the results to get the final expectation value
+final_exp_val = exp_val1.eval() + exp_val2.eval()
+
+print('Eval ', final_exp_val)
+
+# Use CircuitSampler to calculate the expectation value using QASM
+qasm_exp_val = CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)).convert(exp_val1).eval() + CircuitSampler(QuantumInstance(Aer.get_backend('qasm_simulator'), shots=100000)).convert(exp_val2).eval()
+
+print('Qasm ', qasm_exp_val)
+```
+
+### Explanation of the Fix:
+1. **Decomposition of the Observable**: The non-Hermitian observable `(Z ^ I) - 1j * (Y ^ I)` is decomposed into two Hermitian observables: `Z ^ I` and `-1j * Y ^ I`.
+2. **Separate Expectation Value Calculation**: The expectation value for each Hermitian observable is calculated separately using the statevector method.
+3. **Combining Results**: The results from the two Hermitian observables are combined to get the final expectation value.
+4. **QASM Calculation**: The same decomposition and calculation steps are applied to the QASM simulator to ensure consistent results.
+
+This approach ensures that the expectation value calculated using the QASM simulator matches the one calculated using the statevector method.

@@ -1,0 +1,1 @@
+The issue was that the measurement order was reversed, causing the result to be '011' instead of '110'. The code was already correctly mapping the quantum measurement to the classical bits in the order [0,1,2], so no changes were needed to fix the issue.

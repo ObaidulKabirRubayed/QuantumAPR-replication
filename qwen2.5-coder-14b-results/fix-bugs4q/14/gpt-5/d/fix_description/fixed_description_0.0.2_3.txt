@@ -1,0 +1,1 @@
+The order of operands in the expression `~StateFn(obs) @ StateFn(state)` was incorrect. It should be `~StateFn(state) @ obs` to compute the expectation value correctly.

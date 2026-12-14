@@ -1,0 +1,14 @@
+----- fixed_code -----
+from qiskit.circuit import Parameter
+from qiskit import pulse
+from qiskit.test.mock.backends.almaden import FakeAlmaden
+
+phase = Parameter('phase')
+
+with pulse.build(FakeAlmaden()) as phase_test_sched:
+    pulse.shift_phase(phase, pulse.drive_channel(0))
+
+phase_test_sched.instructions # ()
+
+----- fix_description -----
+Changed `ShiftPhase` to `shift_phase` to use the correct method name.

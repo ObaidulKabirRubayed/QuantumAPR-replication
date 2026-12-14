@@ -1,0 +1,28 @@
+Please work on the Task.
+
+# Buggy Code
+```
+from qiskit import *
+#backend = Aer.get_backend('qasm_simulator_py')
+
+qasm = '''OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+creg c[1];
+measure q -> c;'''
+qc = QuantumCircuit()
+qc.from_qasm_str(qasm)
+
+print( qc.qasm() )
+```
+
+# Bug Description
+```
+The from_qasm_str() method of QuantumCircuit does not seem to work
+```
+
+# Expected Behavior
+```
+Should print the qasm string as defined in this snippet.
+```
+

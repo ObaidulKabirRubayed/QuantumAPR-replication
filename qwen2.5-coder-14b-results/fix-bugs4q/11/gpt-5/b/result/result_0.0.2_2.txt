@@ -1,0 +1,12 @@
+----- fixed_code -----
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.circuit.library import EfficientSU2
+circuit = EfficientSU2(1)
+x = Parameter("x")
+circuit.global_phase = x
+circuit.assign_parameters({x: 0.001}, inplace=True)
+print(circuit.parameters)
+print(circuit.global_phase)
+
+----- fix_description -----
+The issue arises because the global phase is being set to a parameter and then immediately assigned a value, which results in the parameter being removed from the circuit's parameters. To fix this, we need to ensure that the global phase remains a parameter and is not replaced by its assigned value. This can be achieved by removing the `assign_parameters` method call, or by ensuring that the global phase is not set to a parameter in the first place if it is not intended to be a dynamic parameter.

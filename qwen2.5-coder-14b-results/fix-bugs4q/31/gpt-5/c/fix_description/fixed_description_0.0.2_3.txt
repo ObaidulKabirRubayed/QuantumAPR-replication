@@ -1,0 +1,1 @@
+The issue was caused by the reversed order of measurement in the `circuit.measure` method. The correct order should match the qubit indices, so the measurement order was changed from `[0,1,2]` to `[2,1,0]`.

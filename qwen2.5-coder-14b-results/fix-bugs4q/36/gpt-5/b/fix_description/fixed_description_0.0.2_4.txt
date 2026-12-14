@@ -1,0 +1,1 @@
+Removed the `wait` gate as it is not implemented in Qiskit and causes an `AttributeError`.

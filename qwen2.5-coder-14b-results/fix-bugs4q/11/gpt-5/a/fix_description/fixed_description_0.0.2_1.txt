@@ -1,0 +1,1 @@
+Added the parameter `x` to the circuit's parameters to ensure it is included in the `ParameterView`.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(1)\nqc.p(0.24, 0)\nprint(qc.decompose())\n```\nfix_description: Replaced the deprecated `u1` method with the `p` method, which is the recommended alternative in newer versions of Qiskit.\n---"
+        }
+      ]
+    }
+  ]
+}

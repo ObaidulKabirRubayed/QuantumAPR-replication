@@ -1,0 +1,1 @@
+Added the number of qubits and classical bits to the QuantumCircuit constructor when creating `qc`.

@@ -1,0 +1,1 @@
+The QASM result was being treated as a real number, which could lead to incorrect comparisons with the complex `eval` result. By ensuring the QASM result is complex, we can accurately compare the two values.

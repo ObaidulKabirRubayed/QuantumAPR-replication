@@ -1,0 +1,1 @@
+Decomposed the `outer_level` circuit to its lowest level before making it controlled to resolve the issue with nested QuantumCircuit objects.

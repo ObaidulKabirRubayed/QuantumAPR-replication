@@ -1,0 +1,1 @@
+Changed the execution backend from QasmSimulator() to Aer.get_backend('qasm_simulator') to fix the issue with measure when given a permutation.

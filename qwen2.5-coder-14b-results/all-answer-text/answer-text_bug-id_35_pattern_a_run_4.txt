@@ -1,0 +1,31 @@
+---
+fixed_code:
+```python
+import qiskit as qk
+from qiskit.ignis.mitigation import *
+
+qreg = qk.QuantumRegister(7)
+layout = {qreg[0]: 12, 
+          qreg[1]: 11,
+          qreg[2]: 13, 
+          qreg[3]: 17, 
+          qreg[4]: 14, 
+          qreg[5]: 12, 
+          qreg[6]: 6}
+
+########## error mitigation ##########
+
+meas_calibs, state_labels = complete_meas_cal(
+    qubit_list=[0, 1, 2], qr=qreg, circlabel='mcal') 
+print(meas_calibs[0])
+
+# This line below is causing error if I add "initial_layout" in both qk.compiler.transpile and qk.execute
+qk.compiler.transpile(meas_calibs, initial_layout=layout)
+```
+fix_description: The error "not a DAG" typically occurs when the input circuits are not in a valid DAG format. In this case, the issue arises because `meas_calibs` is a list of circuits, and the `transpile` function expects a single circuit. To fix this, you should transpile each circuit in the list individually. Here's the corrected code:
+```python
+for circuit in meas_calibs:
+    qk.compiler.transpile(circuit, initial_layout=layout)
+```
+This ensures that each circuit in the list is transpiled with the specified initial layout.
+---

@@ -1,0 +1,1 @@
+The bug is caused by the `initial_layout` parameter being specified in both `qk.compiler.transpile` and `qk.execute`. To fix this, you should specify the `initial_layout` only in one of these calls. Since the error occurs in the `transpile` call, I have removed the `initial_layout` parameter from the `transpile` call to avoid the conflict.

@@ -1,0 +1,1 @@
+The issue was with the measurement mapping in the circuit. The qubits were being measured in the reverse order, leading to the incorrect results. The line `circuit.measure([0,1,2], [0,1,2])` was corrected to ensure the qubits are measured in the correct order.

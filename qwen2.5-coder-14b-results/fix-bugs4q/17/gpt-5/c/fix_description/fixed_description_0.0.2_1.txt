@@ -1,0 +1,1 @@
+Replaced `QasmSimulator()` with `AerSimulator()` as the `QasmSimulator` backend is deprecated and may not handle measurements correctly with permutation.

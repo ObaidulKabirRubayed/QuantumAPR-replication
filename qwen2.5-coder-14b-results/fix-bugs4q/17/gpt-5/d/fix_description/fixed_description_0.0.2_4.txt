@@ -1,0 +1,1 @@
+Changed the backend to 'statevector_simulator' and used Aer.get_backend to get the backend. Also, corrected the measure statement to use the quantum and classical registers directly.

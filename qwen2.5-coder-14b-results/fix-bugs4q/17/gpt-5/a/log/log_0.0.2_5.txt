@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, Aer, execute\n\nn = 3\nq = QuantumCircuit(n)\nq.x(0)\nq.measure([1, 0, 2], [1, 0, 2])\nBACKEND_OPTS_SV = {\"method\": \"statevector\"}\nres_SV = execute(q, Aer.get_backend('qasm_simulator'), backend_options=BACKEND_OPTS_SV, shots=1).result()\nprint(\"counts = \" + str(res_SV.get_counts()))\n```\nfix_description: Changed the execution backend from QasmSimulator() to Aer.get_backend('qasm_simulator') to fix the issue with measure when given a permutation.\n---"
+        }
+      ]
+    }
+  ]
+}

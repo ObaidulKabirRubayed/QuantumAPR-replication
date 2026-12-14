@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import Parameter\nfrom qiskit import pulse\nfrom qiskit.test.mock.backends.almaden import *\n\nphase = Parameter('phase')\n\nwith pulse.build(FakeAlmaden()) as phase_test_sched:\n    pulse.set_frequency(1.0e9, pulse.drive_channel(0))  # Set a frequency to enable frame change\n    pulse.ShiftPhase(phase, pulse.drive_channel(0))\n\nphase_test_sched.instructions  # Should now include the ShiftPhase instruction\n```\nfix_description: Added a `set_frequency` instruction to enable frame change, which is required for parametrized phase shifts in Qiskit.\n---"
+        }
+      ]
+    }
+  ]
+}

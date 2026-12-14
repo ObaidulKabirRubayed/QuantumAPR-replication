@@ -1,0 +1,1 @@
+The issue arises because the `control()` method is being applied directly to a `QuantumCircuit` that contains another `QuantumCircuit`. Instead, we should first append the `outer_level` circuit to the `qc` circuit and then apply the `control()` method to the entire `qc` circuit. This ensures that the nested structure is properly handled before creating the controlled version.

@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit.circuit import QuantumCircuit, Parameter\nfrom qiskit.circuit.library import EfficientSU2\ncircuit = EfficientSU2(1)\nx = Parameter(\"x\")\ncircuit.global_phase = x\ncircuit.assign_parameters({x: 0.001}, inplace=True)\nprint(circuit.parameters)\nprint(circuit.global_phase)\n```\nfix_description: The `global_phase` of the circuit is set to a parameter `x`, and the parameter is correctly assigned with the value `0.001`. The `global_phase` should be a symbolic parameter `x` in the `ParameterView`, and it should print `x` when accessed. The current behavior is correct, and no changes are needed in the code.\n---"
+        }
+      ]
+    }
+  ]
+}

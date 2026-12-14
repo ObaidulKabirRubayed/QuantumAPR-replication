@@ -1,0 +1,1 @@
+Added `basis_gates` parameter to the `transpile` function call to avoid the 'not a DAG' error.

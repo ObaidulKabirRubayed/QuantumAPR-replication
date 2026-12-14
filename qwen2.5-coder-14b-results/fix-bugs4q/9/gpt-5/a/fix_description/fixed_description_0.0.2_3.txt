@@ -1,0 +1,1 @@
+Added a `set_frequency` instruction to enable frame change, which is required for parametrized phase shifts in Qiskit.

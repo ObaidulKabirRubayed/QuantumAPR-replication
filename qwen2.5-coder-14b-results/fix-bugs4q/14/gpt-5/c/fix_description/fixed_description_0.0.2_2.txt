@@ -1,0 +1,1 @@
+Replaced `QasmSimulator` with `AerSimulator` to ensure compatibility and consistency in the simulation backend.

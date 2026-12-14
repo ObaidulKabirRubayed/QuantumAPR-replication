@@ -1,0 +1,1 @@
+The QASM output was varying from the eval outcome due to the use of the QASM simulator, which introduces shot noise. By switching to the statevector simulator, we can obtain a more accurate result that matches the eval outcome.

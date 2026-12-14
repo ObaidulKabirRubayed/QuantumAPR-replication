@@ -1,0 +1,1 @@
+The issue arises because the `control()` method requires the circuit to be composed of basic gates. By decomposing the `outer_level` circuit using the `decompose()` method, we ensure that all operations are converted to basic gates, allowing the controlled unitary to be created successfully.

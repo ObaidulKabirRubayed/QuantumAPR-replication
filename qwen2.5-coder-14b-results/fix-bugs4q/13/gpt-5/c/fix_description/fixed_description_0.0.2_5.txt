@@ -1,0 +1,1 @@
+Converted `inner_level` to a gate using `to_gate()` before appending it to `outer_level`. This ensures that the nested operations are properly handled when creating the controlled version.

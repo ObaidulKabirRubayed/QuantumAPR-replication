@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import *\n\nq1 = QuantumCircuit(2)\nq1.save_statevector('state1') # Save initial state\nq1.h(0)\nq1.save_statevector('state2') # Save state after Hadamard\nq1.cx(0, 1)\nq1.save_statevector('state3') # Save state after CNOT (also a final state)\njob = execute(q1, backend=Aer.get_backend('aer_simulator'), shots=1024)\nresult = job.result()\nstatevectors = [result.get_statevector(label) for label in ['state1', 'state2', 'state3']]\n```\nfix_description: Added labels to the `save_statevector` method calls to save state vectors at different locations in the quantum circuit. This allows retrieving the state vectors for each saved location using the labels.\n---"
+        }
+      ]
+    }
+  ]
+}

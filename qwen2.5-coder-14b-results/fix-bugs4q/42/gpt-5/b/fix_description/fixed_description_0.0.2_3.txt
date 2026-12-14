@@ -1,0 +1,2 @@
+Replaced deprecated methods `u1` and `cu1` with their updated counterparts `p` and `cp`, respectively. Additionally, corrected the method to retrieve counts from the result object by using `result.get_counts(qc)` instead of `result.get_data("solve_linear_sys")['counts']`.
+```

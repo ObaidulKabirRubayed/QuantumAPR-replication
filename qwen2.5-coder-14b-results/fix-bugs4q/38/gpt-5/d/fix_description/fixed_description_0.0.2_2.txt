@@ -1,0 +1,1 @@
+The issue arises because the `get_statevector` method requires the quantum circuit to be specified when called. Adding `q1` as an argument to `get_statevector` resolves the error.

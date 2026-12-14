@@ -1,0 +1,2 @@
+Added the `wires=node.qargs` parameter to the `substitute_node_with_dag` method to ensure that the wires are not shuffled when substituting the node with the DAG.
+```

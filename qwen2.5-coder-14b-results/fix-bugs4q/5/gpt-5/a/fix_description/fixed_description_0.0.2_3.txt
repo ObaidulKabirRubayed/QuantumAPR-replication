@@ -1,0 +1,1 @@
+Changed the way the QuantumCircuit is instantiated from `QuantumCircuit()` to `QuantumCircuit.from_qasm_str(qasm)`.

@@ -1,0 +1,1 @@
+Commented out the line with `qc.ccx(0, 1, 2, label='Label', ctrl_state=1)` because the `ccx` method in `QuantumCircuit` does not accept `label` or `ctrl_state` as parameters.

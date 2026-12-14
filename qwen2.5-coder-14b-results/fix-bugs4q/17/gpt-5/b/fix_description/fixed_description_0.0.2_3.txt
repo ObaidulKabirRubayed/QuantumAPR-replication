@@ -1,0 +1,1 @@
+Changed the measurement order to match the quantum register order and updated the backend to `AerSimulator` to avoid deprecation warnings.

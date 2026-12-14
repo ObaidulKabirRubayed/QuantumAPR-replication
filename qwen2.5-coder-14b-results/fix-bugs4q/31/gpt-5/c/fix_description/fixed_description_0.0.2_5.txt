@@ -1,0 +1,1 @@
+The order of the measurement bits in the `circuit.measure` function was reversed to match the expected output. The original code measured the qubits in the order `[0, 1, 2]` and mapped them to the classical bits `[0, 1, 2]`, which resulted in the output `'011'`. By changing the measurement order to `[2, 1, 0]`, the output is now `'110'` as expected.

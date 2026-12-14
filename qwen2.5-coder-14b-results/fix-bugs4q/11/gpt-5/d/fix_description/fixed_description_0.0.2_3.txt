@@ -1,0 +1,1 @@
+Added `circuit.assign_parameters({x: x}, inplace=True)` to ensure the parameter `x` is included in the circuit parameters.

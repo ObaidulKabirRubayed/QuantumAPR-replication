@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\nqasm = '''OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\ncreg c[1];\nmeasure q -> c;'''\nqc = QuantumCircuit(1, 1)\nqc.from_qasm_str(qasm)\n\nprint(qc.qasm())\n```\nfix_description: The `QuantumCircuit` object was initialized without specifying the number of qubits and classical bits. This caused the `from_qasm_str` method to fail. By initializing the `QuantumCircuit` with `1` qubit and `1` classical bit, the method works correctly.\n---"
+        }
+      ]
+    }
+  ]
+}

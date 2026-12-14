@@ -1,0 +1,1 @@
+Changed `BasicAer` to `Aer` and updated the `get_statevector` call to use the circuit object `ghz`.

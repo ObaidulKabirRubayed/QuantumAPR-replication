@@ -1,0 +1,1 @@
+Added `outer_level = outer_level.decompose()` to decompose the outer_level circuit to its lowest level before making it controlled. This resolves the issue where the circuit contains non-unitary operations and cannot be controlled.

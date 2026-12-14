@@ -1,0 +1,1 @@
+Adjusted the qubit mapping in the `qc.append(U, [2, qae[0], reg_b[0], reg_b[1]])` line to ensure that the unitary matrix acts on the correct qubits. This change aligns the implementation with the expected behavior.

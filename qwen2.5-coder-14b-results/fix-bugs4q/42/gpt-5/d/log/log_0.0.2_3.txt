@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "The provided text is a structured representation of mutation testing results for a specific codebase. Each entry in the list represents a mutation operation applied to the code and the outcome of the test suite run against that mutated code. The mutation operations are applied using various mutation operators like QGR and QMD. The results are categorized based on the outcome of the test suite run, which can be either \"timeout,\" indicating that the test suite did not complete within a specified time limit, or \"survived,\" indicating that the mutation was not detected by the test suite, meaning that the tests did not fail when run against the mutated code. The mutation operator QGR stands for a specific type of mutation that likely involves altering a code construct, while QMD stands for another type of mutation that might involve modifying data. The mutation operations are applied at specific line numbers within the codebase, and the results provide insights into the robustness of the test suite and the potential weaknesses in the code that were not detected by the tests."
+        }
+      ]
+    }
+  ]
+}
