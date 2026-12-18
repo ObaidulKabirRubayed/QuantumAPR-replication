@@ -14,7 +14,7 @@ bug_id,bug_type,prompt_type,fixed_at_least_once,fixed_all_five_times,try_1,try_2
 9,Wrong Command,A,fail,fail,fail,fail,fail,fail,fail,0
 ,,B,fail,fail,fail,fail,fail,fail,fail,0
 ,,C,fail,fail,fail,fail,fail,fail,fail,0
-,,D,fail,fail,fail,fail,fail,fail,fail,0
+,,D,ok,fail,fail,fail,fail,fail,ok,1
 11,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
 ,,B,ok,fail,fail,fail,ok,fail,fail,1
 ,,C,fail,fail,fail,fail,fail,fail,fail,0

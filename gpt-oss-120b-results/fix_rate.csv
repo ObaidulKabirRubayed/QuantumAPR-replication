@@ -13,7 +13,7 @@ bug_id,bug_type,prompt_type,fixed_at_least_once,fixed_all_five_times,try_1,try_2
 ,,D,ok,fail,ok,ok,ok,ok,fail,4
 9,Wrong Command,A,fail,fail,fail,fail,fail,fail,fail,0
 ,,B,fail,fail,fail,fail,fail,fail,fail,0
-,,C,fail,fail,fail,fail,fail,fail,fail,0
+,,C,ok,fail,fail,fail,fail,ok,fail,1
 ,,D,fail,fail,fail,fail,fail,fail,fail,0
 11,Output Wrong,A,ok,ok,ok,ok,ok,ok,ok,5
 ,,B,ok,ok,ok,ok,ok,ok,ok,5
@@ -24,13 +24,13 @@ bug_id,bug_type,prompt_type,fixed_at_least_once,fixed_all_five_times,try_1,try_2
 ,,C,ok,ok,ok,ok,ok,ok,ok,5
 ,,D,ok,fail,ok,ok,fail,ok,ok,4
 16,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
-,,B,fail,fail,fail,fail,fail,fail,fail,0
+,,B,ok,fail,fail,ok,ok,fail,fail,2
 ,,C,fail,fail,fail,fail,fail,fail,fail,0
-,,D,fail,fail,fail,fail,fail,fail,fail,0
+,,D,ok,fail,fail,fail,fail,ok,fail,1
 17,Output Wrong,A,fail,fail,fail,fail,fail,fail,fail,0
 ,,B,fail,fail,fail,fail,fail,fail,fail,0
 ,,C,fail,fail,fail,fail,fail,fail,fail,0
-,,D,fail,fail,fail,fail,fail,fail,fail,0
+,,D,ok,fail,fail,fail,fail,fail,ok,1
 28,Throw Exceptions,A,ok,fail,ok,fail,ok,ok,ok,4
 ,,B,ok,fail,ok,ok,ok,ok,fail,4
 ,,C,ok,fail,fail,ok,ok,fail,ok,3

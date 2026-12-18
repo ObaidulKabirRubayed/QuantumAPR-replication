@@ -16,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUGS_DIR = ROOT / "bugs4q"
-PATCH_ROOT = ROOT / "qwen2.5-coder-results" / "fix-bugs4q"
-OUT_CSV = ROOT / "qwen2.5-coder-results" / "fix_rate.csv"
+PATCH_ROOT = ROOT / "qwen2.5-coder-7b-results" / "fix-bugs4q"
+OUT_CSV = ROOT / "qwen2.5-coder-7b-results" / "fix_rate.csv"
 
 BUGS = [
     (1, "Throw Exceptions"),
@@ -49,12 +49,12 @@ RETURN_EXPRESSIONS = {
     5: "qc.qasm()",
     7: "circuit, dag_to_circuit(dag), dag_to_circuit(unctl_dag)",
     8: "uni, qc",
-    9: "phase",
+    9: "phase_test_sched.instructions",
     10: "qc",
     11: "circuit.global_phase",
-    14: "exp_val_eval",
-    16: "sim_result_get_statevector",
-    17: "res_SV_counts",
+    14: "exp_val.eval()",
+    16: "sim_result.get_statevector(0)",
+    17: "res_SV.get_counts()",
     31: "counts.get('011', 0)",
 }
 
