@@ -443,3 +443,22 @@ MODEL_RESULTS/
 ├── explanation_check_rater_A.csv
 └── explanation_check_rater_B.csv
 ```
+
+# 6. Additions Beyond the Original Replication
+
+## 6.1. Corrected Return Expressions in the Evaluator
+
+In every model's `06_make_fix_rate.py`, the `RETURN_EXPRESSIONS` entries for
+bugs 9, 14, 16 and 17 are valid Python expressions returning the value each
+Bugs4Q test checks (for example `sim_result.get_statevector(0)` instead of
+`sim_result_get_statevector`). All `fix_rate.csv` files in the model
+directories were generated with these corrected expressions.
+
+## 6.2. Ablation: Corrected QGR Mutation Operator
+
+`ablation-qgr-fix/` contains an ablation in which qmutpy's quantum gate
+replacement (QGR) operator only swaps gates with the same number of qubits and
+parameters. The QGR mutants, mutation reports, prompts C and D, and gpt-oss-120b
+repairs were regenerated for the 9 affected bugs. The original results above are
+unchanged. See [`ablation-qgr-fix/README.md`](ablation-qgr-fix/README.md) for
+the patch, results, and reproduction steps.

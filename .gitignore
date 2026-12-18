@@ -27,3 +27,10 @@ slurm-*.out
 # Temporary files
 *.tmp
 .cache/
+
+# macOS
+.DS_Store
+
+# Cloned by clone_repos.sh (QGR fix: ablation-qgr-fix/qmutpy-qgr-fix.patch)
+qmutpy/
+qiskit-aqua/
