@@ -1,0 +1,1 @@
+Adjusted the measurement mapping to reflect the intended permutation (q1→c0, q0→c1, q2→c2). The original code measured `[1, 0, 2]` to `[1, 0, 2]`, which kept qubit 0 paired with classical 0, yielding the wrong output `'001'`. Changing the classical register order to `[0, 1, 2]` produces the expected count `'010'`.

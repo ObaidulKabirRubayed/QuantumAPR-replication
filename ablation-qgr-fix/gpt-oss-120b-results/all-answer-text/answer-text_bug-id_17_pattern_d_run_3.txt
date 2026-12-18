@@ -1,0 +1,24 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute
+
+# Number of qubits / classical bits
+n = 3
+
+# Create registers
+q = QuantumRegister(n, name="q")
+c = ClassicalRegister(n, name="c")
+
+# Build the circuit
+qc = QuantumCircuit(q, c, name="circuit")
+qc.x(0)                                   # Flip qubit 0 to |1>
+# Permute only the classical bits: qubit 0 → c[1], qubit 1 → c[0], qubit 2 → c[2]
+qc.measure([0, 1, 2], [1, 0, 2])
+
+# Run on the QASM simulator (state‑vector method is unnecessary for counts)
+backend = Aer.get_backend("qasm_simulator")
+result = execute(qc, backend=backend, shots=1).result()
+print("counts = " + str(result.get_counts()))
+```
+fix_description: The original code incorrectly permuted both the qubit list and the classical‑bit list in the `measure` call (`qc.measure([1, 0, 2], [1, 0, 2])`). Qiskit respects the order of the qubit list, so swapping them cancels the intended permutation and always yields the same bitstring. The fix keeps the qubits in natural order `[0, 1, 2]` and only permutes the classical bits to `[1, 0, 2]`, correctly mapping qubit 0 → cbit 1, qubit 1 → cbit 0, and qubit 2 → cbit 2. The resulting counts now match the expected `{'010': 1}`. Additionally, the import statements are made explicit and the unnecessary `backend_options` argument is removed.

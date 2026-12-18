@@ -1,0 +1,130 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 100.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_17 ''
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 1
+  status: timeout
+  tests_run: null
+  time: 23.20621609687805
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 2
+  status: timeout
+  tests_run: null
+  time: 23.19258975982666
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 3
+  status: timeout
+  tests_run: null
+  time: 23.21602201461792
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 4
+  status: timeout
+  tests_run: null
+  time: 23.20944881439209
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 5
+  status: timeout
+  tests_run: null
+  time: 23.18983268737793
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 6
+  status: timeout
+  tests_run: null
+  time: 23.23049259185791
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 7
+  status: timeout
+  tests_run: null
+  time: 23.20322847366333
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 8
+  status: timeout
+  tests_run: null
+  time: 23.229368925094604
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 9
+  status: timeout
+  tests_run: null
+  time: 23.217809915542603
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 10
+  status: timeout
+  tests_run: null
+  time: 23.2092342376709
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/17/test_b17.py\"\
+    , line 8, in test_b17\n    res_SV_counts = main()\n  File \"buggy_17\", line 9,\
+    \ in main\nAttributeError: 'QuantumCircuit' object has no attribute 'iden'\n"
+  killer: test_b17 (test_b17.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 11
+  status: killed
+  tests_run: 1
+  time: 0.19611787796020508
+number_of_tests: 1
+targets:
+- buggy_17.py
+tests:
+- name: test_b17
+  target: null
+  time: 2.3148415088653564
+time_stats:
+  create_mutant_module: 0.0376429557800293
+  create_target_ast: 0.009502887725830078
+  mutate_module: 239.3657741546631
+  run_tests_with_mutant: 232.35607504844666
+total_time: 243.41982746124268

@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate (`inner_gate = inner_level.to_gate()`) before appending it to `outer_level`. This removes the non‑gate instruction that caused the `QiskitError`, allowing `outer_level.control()` to be created successfully.

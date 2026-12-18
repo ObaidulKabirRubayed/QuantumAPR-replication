@@ -1,0 +1,1 @@
+Added explicit labels to each `save_statevector` call, switched to `AerSimulator`, transpiled the circuit, and retrieved the multiple saved statevectors from the snapshot data structure instead of using `get_statevector()`. This resolves the runtime error and correctly captures statevectors at multiple points in the circuit.

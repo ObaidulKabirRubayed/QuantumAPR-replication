@@ -1,0 +1,1 @@
+Replaced the invalid `result.get_data()` call with the correct `result.get_counts()` method to obtain measurement outcomes. Added safe dictionary access using `dict.get` to avoid `KeyError` when a specific bitstring is absent. Updated imports for clarity and ensured the ratio calculation handles division by zero. This resolves the `AttributeError` and makes the script functional.

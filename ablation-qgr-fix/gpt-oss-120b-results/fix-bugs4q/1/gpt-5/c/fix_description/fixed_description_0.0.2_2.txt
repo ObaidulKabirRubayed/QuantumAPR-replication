@@ -1,0 +1,1 @@
+Removed the `label` and `ctrl_state` keyword arguments from `ccx` (and the `ctrl_state` argument from `cx`) because these parameters are not supported by the corresponding Qiskit gate methods, eliminating the TypeError.

@@ -1,0 +1,1 @@
+Replaced the obsolete `circuit.wait` call with the modern `circuit.delay` instruction (specifying the delay time and unit) and removed the unused `wait` import. This resolves the `AttributeError` / `NotImplementedError` caused by the missing `wait` gate in current Qiskit versions.

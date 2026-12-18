@@ -1,0 +1,1 @@
+Replaced the deprecated and unsupported `circuit.wait` call with the supported `circuit.delay` instruction, which prevents the `NotImplementedError` for the "wait" gate. Updated imports to only include needed Qiskit symbols. This allows the circuit to execute correctly on the statevector simulator.

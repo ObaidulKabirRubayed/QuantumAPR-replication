@@ -1,0 +1,123 @@
+Please work on the Task.
+
+# Buggy Code
+``` 
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+
+outer_level = QuantumCircuit(2, name='outer')
+inner_level = QuantumCircuit(2, name='inner')
+inner_level.x(0)
+outer_level.append(inner_level, [0,1])
+
+qc.append(outer_level.control(), [0,1,2])
+```
+
+# Bug Description
+```
+If I try to create a controlled unitary from a QuantumCircuit which contains another QuantumCircuit, I get the error
+QiskitError: 'One or more instructions cannot be converted to a gate. "inner" is not a gate instruction'
+where "inner" is shown in the "Steps to reproduce the problem".
+It only seems to work correctly if the top level QuantumCircuit is decomposed to its lowest level before making it controlled.
+```
+
+# Expected Behavior 
+```
+I would expect the ability to create controlled unitaries should be independent of the number of nested QuantumCircuit objects.
+```
+
+# Current Result
+```
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py", line 647, in control
+    gate = self.to_gate()
+  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py", line 1474, in to_gate
+    return circuit_to_gate(self, parameter_map, label=label)
+  File "/usr/local/lib/python3.9/site-packages/qiskit/converters/circuit_to_gate.py", line 54, in circuit_to_gate
+    raise QiskitError(
+qiskit.exceptions.QiskitError: 'One or more instructions cannot be converted to a gate. "inner" is not a gate instruction'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/13/buggy_13.py", line 9, in <module>
+    qc.append(outer_level.control(), [0,1,2])
+  File "/usr/local/lib/python3.9/site-packages/qiskit/circuit/quantumcircuit.py", line 649, in control
+    raise CircuitError(
+qiskit.circuit.exceptions.CircuitError: 'The circuit contains non-unitary operations and cannot be controlled. Note that no qiskit.circuit.Instruction objects may be in the circuit for this operation.'
+```
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 13
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 13
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+```
+

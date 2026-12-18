@@ -1,0 +1,103 @@
+# Buggy Code
+``` 
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+```
+
+
+# Bug Description
+```
+Some Quantum Circuit methods have label parameter, some not. 
+The following controlled-gate methods in QuantumCircuit do not accept label or ctrl_state as a param.
+- ccx, toffoli, mcx, rccx, rcccx, fredkin, mcu1
+```
+
+
+# Expected Behavior 
+```
+All the above gates should accept label and ctrl_state
+```
+
+
+# Test Code
+```
+```
+
+
+# Current Result
+```
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/1/buggy_1.py", line 5, in <module>
+    qc.ccx(0, 1, 2, label='Label', ctrl_state=1)
+TypeError: ccx() got an unexpected keyword argument 'label'
+```
+
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 8
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 8
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 6
+  - mutation_operator: QGD
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/1/test_b1.py",
+    line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n'
+  status: killed
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 5
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 6
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/1/test_b1.py",
+    line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n'
+  status: killed
+```

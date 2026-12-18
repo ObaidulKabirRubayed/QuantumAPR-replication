@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import *\nfrom qiskit.providers.aer.library import *\n\n# Create a 2‑qubit circuit\nq1 = QuantumCircuit(2)\n\n# Save the statevector at three different points with unique labels\nq1.save_statevector(label=\"sv_initial\")   # initial state\nq1.h(0)\nq1.save_statevector(label=\"sv_after_h\")   # after Hadamard\nq1.cx(0, 1)\nq1.save_statevector(label=\"sv_final\")     # after CNOT (final state)\n\n# Execute the circuit on the Aer simulator\nbackend = Aer.get_backend(\"aer_simulator\")\njob = execute(q1, backend=backend, shots=1)\n\n# Retrieve all saved statevectors from the snapshot results\nresult = job.result()\nstatevectors = result.data()[\"snapshots\"][\"statevector\"]\n\nprint(statevectors)   # {'sv_initial': [array(... )], 'sv_after_h': [...], 'sv_final': [...]}\n```\nfix_description: Added unique labels to each `save_statevector` call to avoid duplicate snapshot keys, and changed the result extraction to obtain the dictionary of saved statevectors from the snapshot data instead of using `get_statevector()`, which only works when a single statevector is saved. This resolves the \"Duplicate key 'statevector' in save instruction\" error."
+        }
+      ]
+    }
+  ]
+}

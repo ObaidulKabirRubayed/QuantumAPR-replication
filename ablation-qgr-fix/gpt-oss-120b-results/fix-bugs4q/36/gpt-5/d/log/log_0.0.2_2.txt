@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit, Aer, execute\n\n# Define a quantum register with one qubit\nqubit = QuantumRegister(1, 'qubit')\ncircuit = QuantumCircuit(qubit)\n\n# Apply an X gate\ncircuit.x(qubit)\n\n# Insert a delay (idle) instead of the unsupported 'wait' gate.\n# The delay duration is given in integer \"dt\" units (here we use 1 dt).\ncircuit.delay(1, qubit)   # replaces circuit.wait(1e-6, qubit)\n\n# Apply an Rx rotation\ncircuit.rx(3.1416, qubit)\n\n# Run the circuit on the statevector simulator\nbackend = Aer.get_backend('statevector_simulator')\njob = execute(circuit, backend)\nresult = job.result()\noutputstate = result.get_statevector(circuit, decimals=3)\nprint(outputstate)\n```\nfix_description: Replaced the unsupported `circuit.wait` gate (which raises a NotImplementedError) with the supported `circuit.delay` instruction. The delay serves the same purpose of inserting idle time in the circuit and is compatible with the statevector simulator. Unnecessary imports were removed for clarity."
+        }
+      ]
+    }
+  ]
+}

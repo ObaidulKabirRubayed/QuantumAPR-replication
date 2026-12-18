@@ -1,0 +1,1 @@
+Fixed the wire‑shuffle bug by creating the replacement DAG only once, sorting the target qubits by their register index before applying the base gate, and removing the duplicated DAG construction. This preserves the original qubit ordering when the controlled gate is replaced, yielding the expected circuit layout.

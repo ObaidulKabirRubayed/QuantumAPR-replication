@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\n# Create a 3‑qubit GHZ state and turn it into a controlled gate\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\n\n# Append the controlled gate to the circuit (control on qubit 3)\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\n# Convert to a DAG for manipulation\ndag = circuit_to_dag(circuit)\n\n# Iterate over all operation nodes; when we find a ControlledGate we replace it\n# with a DAG that contains only the underlying (uncontrolled) gate.\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # Build a temporary DAG that has the same registers as the original circuit\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        # Apply the base (uncontrolled) gate on the target qubits.\n        # The control qubits are simply left untouched, effectively becoming idle.\n        unctl_dag.apply_operation_back(\n            node.op.base_gate,\n            node.qargs[node.op.num_ctrl_qubits :],\n            node.op.params,\n        )\n        print(dag_to_circuit(unctl_dag))\n\n        # Substitute the original controlled node with the new DAG.\n        # The wire_map preserves the original ordering of qubits.\n        wire_map = {qb: qb for qb in node.qargs}\n        dag.substitute_node_with_dag(node, unctl_dag, wire_map=wire_map)\n\n# Convert the transformed DAG back to a circuit and display it\nprint(dag_to_circuit(dag))\n```\nfix_description: Fixed the UnboundLocalError and corrected wire shuffling when removing a ControlledGate. The duplicate creation of `unctl_dag` was removed, and a proper wire map is supplied to `substitute_node_with_dag` so that the original qubit ordering is preserved. The temporary DAG now includes all registers, applies the base gate only to target qubits (leaving control qubits idle), and is correctly substituted back into the main DAG. This restores the expected circuit layout. \n---"
+        }
+      ]
+    }
+  ]
+}

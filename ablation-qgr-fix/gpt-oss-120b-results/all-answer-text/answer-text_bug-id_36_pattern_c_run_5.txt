@@ -1,0 +1,28 @@
+---
+fixed_code:
+```python
+# Imports
+from qiskit import QuantumRegister, QuantumCircuit, Aer, execute
+
+# Create a quantum register with one qubit
+qubit = QuantumRegister(1, "qubit")
+circuit = QuantumCircuit(qubit)
+
+# Apply an X gate
+circuit.x(qubit)
+
+# Insert a delay (wait) of 1 µs. The 'delay' instruction replaces the deprecated 'wait' gate.
+circuit.delay(1e-6, qubit, unit="s")
+
+# Apply an RX rotation of π radians
+circuit.rx(3.1416, qubit)
+
+# Run the circuit on the statevector simulator
+backend = Aer.get_backend("statevector_simulator")
+job = execute(circuit, backend)
+result = job.result()
+outputstate = result.get_statevector(circuit, decimals=3)
+
+print(outputstate)
+```
+fix_description: Replaced the removed `circuit.wait` method with the current `circuit.delay` instruction (using `unit="s"` for seconds). Updated imports to only include the needed Qiskit symbols, eliminating the deprecated `qiskit.extensions.simulator` import. This resolves the AttributeError and enables the circuit to execute correctly.

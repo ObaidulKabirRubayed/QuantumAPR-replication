@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\nn = 3\nq = QuantumRegister(n, name='q')\nc = ClassicalRegister(n, name='c')\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Apply X gate to qubit 0\nqc.x(q[0])\n\n# Measure with a specific permutation.\n# Use explicit Qubit and ClassicalBit objects to avoid the internal sorting\n# that occurs when integer indices are supplied as lists.\nqc.measure(q[1], c[1])\nqc.measure(q[0], c[0])\nqc.measure(q[2], c[2])\n\n# Run on the statevector simulator (shots=1 is sufficient for a deterministic state)\nbackend_opts = {\"method\": \"statevector\"}\nresult = execute([qc], backend=Aer.get_backend(\"qasm_simulator\"),\n                 backend_options=backend_opts, shots=1).result()\n\nprint(\"counts = \" + str(result.get_counts()))\n```\nfix_description: Replaced the list‑based `measure([1,0,2], [1,0,2])` call with explicit per‑bit measurements (`qc.measure(q[i], c[i])`). Supplying integer indices as lists causes Qiskit to sort them internally, ignoring the intended permutation and yielding identical results regardless of order. Using Qubit and ClassicalBit objects preserves the specified mapping, fixing the incorrect measurement outcome. Additionally, imports were cleaned up and the backend acquisition made explicit."
+        }
+      ]
+    }
+  ]
+}

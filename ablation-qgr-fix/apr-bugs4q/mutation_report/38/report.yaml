@@ -1,0 +1,110 @@
+- mutations:
+  - line_number: 14
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 14
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: incompetent
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 7
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: timeout

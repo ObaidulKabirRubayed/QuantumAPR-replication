@@ -1,0 +1,1 @@
+Replaced the non‑existent `circuit.wait` method with the supported `circuit.delay` instruction (specifying time in seconds). Updated imports to avoid wildcard imports and clarified comments. This resolves the AttributeError and allows the circuit to run on the statevector simulator.

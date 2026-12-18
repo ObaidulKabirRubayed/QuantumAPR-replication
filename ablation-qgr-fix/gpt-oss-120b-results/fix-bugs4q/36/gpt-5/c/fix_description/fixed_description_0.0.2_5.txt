@@ -1,0 +1,1 @@
+Replaced the removed `circuit.wait` method with the current `circuit.delay` instruction (using `unit="s"` for seconds). Updated imports to only include the needed Qiskit symbols, eliminating the deprecated `qiskit.extensions.simulator` import. This resolves the AttributeError and enables the circuit to execute correctly.

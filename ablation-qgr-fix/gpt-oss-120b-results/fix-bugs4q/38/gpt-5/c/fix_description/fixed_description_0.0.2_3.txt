@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` call to avoid duplicate keys, retrieved snapshots from the result’s snapshot dictionary, and organized the code with proper imports and variable names. This resolves the execution error and correctly returns the multiple saved statevectors.

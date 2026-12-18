@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, Aer, execute\n\n# Create a quantum register with a single qubit.\nqubit = QuantumRegister(1, 'qubit')\ncircuit = QuantumCircuit(qubit)\n\n# Apply an X gate.\ncircuit.x(qubit)\n\n# The original code used the deprecated ``wait`` gate, which has no decomposition\n# rules in the Aer simulators and therefore raises a NotImplementedError.\n# Replace it with the supported ``delay`` instruction.  We specify the delay\n# in seconds (unit='s') so that Aer can interpret it correctly.\ncircuit.delay(1e-6, qubit, unit='s')\n\n# Apply an Rx rotation.\ncircuit.rx(3.1416, qubit)\n\n# Run the circuit on the state‑vector simulator.\nbackend = Aer.get_backend('statevector_simulator')\njob = execute(circuit, backend)\nresult = job.result()\noutputstate = result.get_statevector(circuit, decimals=3)\nprint(outputstate)\n```\nfix_description: Replaced the unsupported `circuit.wait` gate with the supported `circuit.delay` instruction (specifying the unit), and removed unnecessary imports. This resolves the NotImplementedError raised by the Aer simulators when encountering the deprecated wait gate."
+        }
+      ]
+    }
+  ]
+}

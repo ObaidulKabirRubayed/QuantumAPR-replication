@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, execute\nfrom qiskit.providers.aer import AerSimulator\n\n# Create a 2‑qubit circuit\nqc = QuantumCircuit(2)\n\n# Save the statevector at several points.  A label is required for each snapshot.\nqc.save_statevector(label=\"sv_initial\")   # before any gates\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")   # after Hadamard\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")    # after CNOT (final state)\n\n# Use the AerSimulator backend (no shots needed for statevector snapshots)\nsimulator = AerSimulator()\njob = execute(qc, backend=simulator)\n\n# Retrieve the saved statevectors from the snapshot data\nresult = job.result()\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevectors = {\n    \"initial\": snapshots[\"sv_initial\"][0],\n    \"after_h\": snapshots[\"sv_after_h\"][0],\n    \"final\": snapshots[\"sv_final\"][0],\n}\n\n# Optional: print the final statevector\nprint(\"Final statevector:\", statevectors[\"final\"])\n```\nfix_description: Added explicit labels to each `save_statevector` call and switched to the `AerSimulator` backend (which supports statevector snapshots). Retrieved the saved statevectors from the snapshot data dictionary instead of using `get_statevector()`, which only returns the final state. This resolves the execution error and correctly captures multiple statevectors during the circuit execution."
+        }
+      ]
+    }
+  ]
+}

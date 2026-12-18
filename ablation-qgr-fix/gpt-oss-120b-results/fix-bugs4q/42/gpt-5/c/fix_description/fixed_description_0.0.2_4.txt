@@ -1,0 +1,1 @@
+Replaced the nonexistent `Result.get_data` call with the correct `Result.get_counts` method to retrieve measurement counts. Adjusted the accumulation of specific outcomes using the returned counts dictionary and added a safe division check. This resolves the AttributeError and aligns the code with the current Qiskit API.

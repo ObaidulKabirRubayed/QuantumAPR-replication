@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit\n\n# Main circuit with three qubits; the last qubit will act as the control.\nqc = QuantumCircuit(3)\n\n# ---- Inner circuit ---------------------------------------------------------\n# A simple 2‑qubit circuit that flips the first qubit.\ninner = QuantumCircuit(2, name='inner')\ninner.x(0)\n\n# Convert the inner circuit to a gate first.  This makes it a valid instruction\n# that can later be placed inside another circuit which we will try to control.\ninner_gate = inner.to_gate()\n\n# ---- Outer circuit ---------------------------------------------------------\n# The outer circuit contains the inner gate.\nouter = QuantumCircuit(2, name='outer')\nouter.append(inner_gate, [0, 1])\n\n# ---- Controlled version ----------------------------------------------------\n# Now the outer circuit is composed solely of gate instructions, so it can be\n# turned into a controlled operation without needing to decompose it first.\nqc.append(outer.control(), [0, 1, 2])\n```\nfix_description: Converted the nested `inner` circuit to a gate (`inner.to_gate()`) before appending it to `outer`. This ensures `outer` consists only of gate instructions, allowing `outer.control()` to create a controlled unitary without requiring prior decomposition."
+        }
+      ]
+    }
+  ]
+}

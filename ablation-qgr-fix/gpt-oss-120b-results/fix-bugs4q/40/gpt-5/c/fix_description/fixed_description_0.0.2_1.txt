@@ -1,0 +1,1 @@
+Replaced invalid `initialize` calls with a unitary‑compatible state preparation (`qc.x(1)`) and cleaned up imports. The circuit now starts in the required |0⟩⊗|1⟩ state, uses only unitary operations, and correctly runs on the `unitary_simulator`.

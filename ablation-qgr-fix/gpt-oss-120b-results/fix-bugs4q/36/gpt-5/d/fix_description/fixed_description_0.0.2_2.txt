@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait` gate (which raises a NotImplementedError) with the supported `circuit.delay` instruction. The delay serves the same purpose of inserting idle time in the circuit and is compatible with the statevector simulator. Unnecessary imports were removed for clarity.

@@ -1,0 +1,1 @@
+Added a helper that filters out unsupported keyword arguments before calling a QuantumCircuit method. This prevents TypeError for gates like ``ccx`` that don’t accept ``label`` or ``ctrl_state`` while preserving intended behaviour for gates that do support them. The original calls are replaced with this safe wrapper.

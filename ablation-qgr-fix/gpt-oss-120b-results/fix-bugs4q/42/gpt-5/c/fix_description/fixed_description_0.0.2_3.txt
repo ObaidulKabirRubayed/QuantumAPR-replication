@@ -1,0 +1,1 @@
+Replaced the nonexistent `Result.get_data` call with the correct `Result.get_counts` method. The code now retrieves the measurement counts dictionary, safely accesses the `'1000'` and `'1100'` outcomes using `.get` (defaulting to 0 when absent), and updates the accumulated totals accordingly. This resolves the AttributeError and correctly aggregates the desired results.

@@ -1,0 +1,1 @@
+Removed the unsupported `label` and `ctrl_state` keyword arguments from the `ccx` gate call, which caused a TypeError because `ccx` does not accept those parameters. The `cx` call remains unchanged as it correctly supports the arguments. This resolves the runtime error while preserving valid usage of supported gates.

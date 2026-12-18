@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\n# Import only the required classes/functions\nfrom qiskit import QuantumCircuit\nfrom qiskit.providers.aer import AerSimulator\n\n# Build the circuit and insert state‑vector snapshots\nqc = QuantumCircuit(2)\nqc.save_statevector(label=\"sv_initial\")   # initial state\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")   # after Hadamard\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")     # after CNOT (final state)\n\n# Run the circuit on the Aer statevector simulator\nbackend = AerSimulator()\nresult = backend.run(qc).result()\n\n# Retrieve the saved statevectors\nstatevectors = {\n    \"initial\": result.data()[\"sv_initial\"][\"statevector\"],\n    \"after_h\": result.data()[\"sv_after_h\"][\"statevector\"],\n    \"final\": result.data()[\"sv_final\"][\"statevector\"],\n}\n```\nfix_description: Replaced the problematic wildcard imports with explicit imports and used `AerSimulator` (the correct backend for state‑vector snapshots). Added labels to each `save_statevector` call and accessed the snapshots from the result object, which resolves the runtime error that occurred at the `execute` step."
+        }
+      ]
+    }
+  ]
+}

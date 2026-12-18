@@ -1,0 +1,1 @@
+Replaced the non‑existent `circuit.wait` call with the correct `circuit.delay` instruction, specifying the delay unit as seconds (`unit='s'`). Unused and deprecated imports were removed, ensuring the circuit runs without raising an AttributeError.

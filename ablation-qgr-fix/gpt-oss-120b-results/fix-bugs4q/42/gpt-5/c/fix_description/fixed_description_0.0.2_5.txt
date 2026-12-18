@@ -1,0 +1,1 @@
+Replaced the non‑existent `Result.get_data` call with the correct `Result.get_counts` method. Counts are now accessed safely using `.get()` to avoid `KeyError`, and the ratio calculation guards against division by zero. This resolves the `AttributeError` and aligns the code with the current Qiskit API.

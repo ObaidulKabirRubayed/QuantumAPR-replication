@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit.providers.aer import AerSimulator\n\n# ----------------------------------------------------------------------\n# Build a circuit that saves the statevector at three different points.\n# ----------------------------------------------------------------------\nqc = QuantumCircuit(2)\n\n# Save the initial state (|00⟩)\nqc.save_statevector(label=\"sv_initial\")\n\n# Apply a Hadamard on qubit 0 and save the state\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")\n\n# Apply a CNOT and save the final state\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")\n\n# ----------------------------------------------------------------------\n# Run the circuit on the Aer simulator.  The simulator must be used\n# (not `execute` with an arbitrary backend) because the ``save_statevector``\n# instruction is a *snapshot* that is only understood by the AerSimulator.\n# ----------------------------------------------------------------------\nsimulator = AerSimulator()\n\n# Transpile the circuit for the simulator (optional but recommended)\ntranspiled_qc = transpile(qc, simulator)\n\n# Execute the circuit\nresult = simulator.run(transpiled_qc).result()\n\n# ----------------------------------------------------------------------\n# Retrieve the saved statevectors.  Snapshots are stored in the\n# ``snapshots`` entry of the result data, keyed by the label we gave each\n# ``save_statevector`` call.\n# ----------------------------------------------------------------------\nsnapshots = result.data()[\"snapshots\"][\"statevector\"]\nstatevector_initial = snapshots[\"sv_initial\"]\nstatevector_after_h = snapshots[\"sv_after_h\"]\nstatevector_final   = snapshots[\"sv_final\"]\n\n# If you also want the final statevector (without using snapshots) you can\n# call ``result.get_statevector()`` – it will be identical to ``statevector_final``.\n```\nfix_description: Replaced the generic ``execute`` call with an explicit ``AerSimulator`` run, because ``save_statevector`` is a snapshot instruction that only the AerSimulator understands. Added distinct labels to each ``save_statevector`` call and retrieved the saved statevectors from the result’s snapshot dictionary. Also transpiled the circuit for the simulator and removed the unnecessary ``shots`` argument. This resolves the runtime error and correctly returns multiple saved statevectors."
+        }
+      ]
+    }
+  ]
+}

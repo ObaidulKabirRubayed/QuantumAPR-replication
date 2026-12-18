@@ -1,0 +1,1 @@
+Replaced incorrect `qc.initialize(0,0)` calls with proper initialization using state vectors and explicit qubit lists (`qc.initialize([1,0],[0])` for |0⟩ and `qc.initialize([0,1],[1])` for |1⟩). Added explicit imports for clarity. This fixes the “Invalid qobj ’initialize’ instruction” error and correctly sets the desired initial quantum state.

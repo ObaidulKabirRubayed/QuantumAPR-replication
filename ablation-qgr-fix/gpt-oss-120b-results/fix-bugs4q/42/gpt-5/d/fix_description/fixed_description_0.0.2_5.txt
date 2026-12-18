@@ -1,0 +1,1 @@
+Replaced the incorrect `Result.get_data` call with the correct `Result.get_counts` API. The code now retrieves the measurement counts using `result.get_counts("solve_linear_sys")` and safely updates the cumulative counts `n0` and `n1`. Added a guard for division by zero when computing `p`. This resolves the `AttributeError` and aligns the script with the current Qiskit interface.

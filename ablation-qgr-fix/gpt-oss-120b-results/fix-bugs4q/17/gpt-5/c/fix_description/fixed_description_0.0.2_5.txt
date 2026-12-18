@@ -1,0 +1,1 @@
+Changed the measurement mapping to `qc.measure([0, 1, 2], [1, 0, 2])` so that qubit 0 is measured into classical bit 1. This corrects the permutation handling, producing the expected count `{'010': 1}` instead of `{'001': 1}`.

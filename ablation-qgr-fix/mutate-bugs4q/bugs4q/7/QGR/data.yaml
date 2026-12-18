@@ -1,0 +1,302 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 12.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_7 ''
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.10324358940124512
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.08826208114624023
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.08974552154541016
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.09890937805175781
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/7/test_b7.py\"\
+    , line 40, in test_b7\n    ret1, ret2, ret3 = main()\n  File \"buggy_7\", line\
+    \ 9, in main\nAttributeError: 'QuantumCircuit' object has no attribute 'iden'\n"
+  killer: test_b7 (test_b7.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 5
+  status: killed
+  tests_run: 1
+  time: 0.02873539924621582
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.09129619598388672
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.0891110897064209
+- exception_traceback: "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:\
+    \ 'NoneType' object has no attribute 'global_phase'\n\nThe above exception was\
+    \ the direct cause of the following exception:\n\nTraceback (most recent call\
+    \ last):\n  File \"/src/bugs4q/7/test_b7.py\", line 40, in test_b7\n    ret1,\
+    \ ret2, ret3 = main()\n  File \"buggy_7\", line 13, in main\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py\"\
+    , line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 59, in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,\
+    \ label=label, ctrl_state=ctrl_state)\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 268, in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File\
+    \ \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: \"Error\
+    \ decomposing node of instruction 'id': 'NoneType' object has no attribute 'global_phase'.\
+    \ Unable to define instruction 'id' in the given basis.\"\n"
+  killer: test_b7 (test_b7.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 8
+  status: killed
+  tests_run: 1
+  time: 0.037161827087402344
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.09000301361083984
+- exception_traceback: "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 73, in run\n    phase = node.op.definition.global_phase\nAttributeError:\
+    \ 'NoneType' object has no attribute 'global_phase'\n\nThe above exception was\
+    \ the direct cause of the following exception:\n\nTraceback (most recent call\
+    \ last):\n  File \"/src/bugs4q/7/test_b7.py\", line 40, in test_b7\n    ret1,\
+    \ ret2, ret3 = main()\n  File \"buggy_7\", line 13, in main\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/gate.py\"\
+    , line 118, in control\n    return add_control(self, num_ctrl_qubits, label, ctrl_state)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 59, in add_control\n    cgate = control(operation, num_ctrl_qubits=num_ctrl_qubits,\
+    \ label=label, ctrl_state=ctrl_state)\n  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 113, in control\n    unrolled_gate = _unroll_gate(operation, basis_gates=basis)\n\
+    \  File \"/usr/local/lib/python3.9/site-packages/qiskit/circuit/add_control.py\"\
+    , line 268, in _unroll_gate\n    opqc = dag_to_circuit(unroller.run(dag))\n  File\
+    \ \"/usr/local/lib/python3.9/site-packages/qiskit/transpiler/passes/basis/unroller.py\"\
+    , line 76, in run\n    raise QiskitError(\nqiskit.exceptions.QiskitError: \"Error\
+    \ decomposing node of instruction 'id': 'NoneType' object has no attribute 'global_phase'.\
+    \ Unable to define instruction 'id' in the given basis.\"\n"
+  killer: test_b7 (test_b7.Test)
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 10
+  status: killed
+  tests_run: 1
+  time: 0.03557920455932617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 9
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.08032774925231934
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 12
+  status: survived
+  tests_run: 1
+  time: 0.141387939453125
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 13
+  status: survived
+  tests_run: 1
+  time: 0.1947007179260254
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 14
+  status: survived
+  tests_run: 1
+  time: 0.12495207786560059
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 15
+  status: survived
+  tests_run: 1
+  time: 0.10572552680969238
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 16
+  status: survived
+  tests_run: 1
+  time: 0.1018681526184082
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 17
+  status: survived
+  tests_run: 1
+  time: 0.10485053062438965
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 10
+    operator: QGR
+  number: 18
+  status: survived
+  tests_run: 1
+  time: 0.10957050323486328
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 19
+  status: survived
+  tests_run: 1
+  time: 0.12606549263000488
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 20
+  status: survived
+  tests_run: 1
+  time: 0.12005186080932617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 21
+  status: survived
+  tests_run: 1
+  time: 0.09258389472961426
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 22
+  status: survived
+  tests_run: 1
+  time: 0.09712696075439453
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 23
+  status: survived
+  tests_run: 1
+  time: 0.1034250259399414
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 24
+  status: survived
+  tests_run: 1
+  time: 0.10284805297851562
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 11
+    operator: QGR
+  number: 25
+  status: survived
+  tests_run: 1
+  time: 0.10947299003601074
+number_of_tests: 1
+targets:
+- buggy_7.py
+tests:
+- name: test_b7
+  target: null
+  time: 0.19094133377075195
+time_stats:
+  create_mutant_module: 0.08819174766540527
+  create_target_ast: 0.01955890655517578
+  mutate_module: 9.312415599822998
+  run_tests_with_mutant: 2.516164541244507
+total_time: 9.510875701904297

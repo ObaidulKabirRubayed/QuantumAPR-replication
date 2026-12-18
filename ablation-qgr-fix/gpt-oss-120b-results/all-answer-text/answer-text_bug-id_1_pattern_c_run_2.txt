@@ -1,0 +1,10 @@
+---
+fixed_code:
+```python
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label')          # removed unsupported ctrl_state argument
+qc.ccx(0, 1, 2)                     # removed unsupported label and ctrl_state arguments
+```
+fix_description: Removed the `label` and `ctrl_state` keyword arguments from `ccx` (and the `ctrl_state` argument from `cx`) because these parameters are not supported by the corresponding Qiskit gate methods, eliminating the TypeError.

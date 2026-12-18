@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit, Aer, execute\n\n# Create a single‑qubit quantum register and a circuit using it\nqubit = QuantumRegister(1, 'qubit')\ncircuit = QuantumCircuit(qubit)\n\n# Apply an X gate\ncircuit.x(qubit)\n\n# Insert a delay (the modern replacement for the deprecated ``wait`` gate)\n# 1 µs expressed in seconds; ``unit='s'`` tells Qiskit the delay is in seconds.\ncircuit.delay(1e-6, qubit, unit='s')\n\n# Apply an RX rotation\ncircuit.rx(3.1416, qubit)\n\n# Run the circuit on the state‑vector simulator\nbackend = Aer.get_backend('statevector_simulator')\njob = execute(circuit, backend)\nresult = job.result()\noutputstate = result.get_statevector(circuit, decimals=3)\n\nprint(outputstate)\n```\nfix_description: Replaced the obsolete `circuit.wait` call with the modern `circuit.delay` instruction (specifying the delay time and unit) and removed the unused `wait` import. This resolves the `AttributeError` / `NotImplementedError` caused by the missing `wait` gate in current Qiskit versions."
+        }
+      ]
+    }
+  ]
+}

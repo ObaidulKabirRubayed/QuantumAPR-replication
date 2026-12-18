@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate (`inner_level.to_gate()`) before appending it to `outer_level`. This removes the non‑gate instruction that prevented `outer_level.control()` from working, enabling the creation of a controlled unitary regardless of circuit nesting.

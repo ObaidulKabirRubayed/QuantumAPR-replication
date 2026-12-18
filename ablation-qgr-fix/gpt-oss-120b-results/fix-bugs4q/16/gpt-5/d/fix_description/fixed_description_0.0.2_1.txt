@@ -1,0 +1,1 @@
+Removed the measurement step before running the statevector simulator (measurements collapse the superposition) and corrected the `get_statevector` call to omit the unnecessary circuit index. This yields the correct GHZ statevector with amplitudes 0.70710678 at the |00000⟩ and |11111⟩ positions.

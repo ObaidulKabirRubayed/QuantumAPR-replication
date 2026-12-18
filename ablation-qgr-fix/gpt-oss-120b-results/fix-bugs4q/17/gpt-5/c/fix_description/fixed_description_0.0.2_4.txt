@@ -1,0 +1,1 @@
+Wrapped the circuit creation and execution in a `main()` function (as expected by the test) and corrected the measurement mapping. The qubits are measured in natural order while the classical bits are permuted (`[1, 0, 2]`) so that the flipped qubit 0 is recorded in classical bit 1, yielding the expected count `{'010': 1}`.

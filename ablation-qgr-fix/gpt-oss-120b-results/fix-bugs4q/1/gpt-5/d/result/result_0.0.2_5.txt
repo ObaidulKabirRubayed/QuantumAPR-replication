@@ -1,0 +1,9 @@
+----- fixed_code -----
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+qc.ccx(0, 1, 2)
+
+----- fix_description -----
+Removed the `label` and `ctrl_state` arguments from the `ccx` call because `QuantumCircuit.ccx` (and other listed multi‑controlled gates) does not accept those parameters, preventing a `TypeError` at runtime. The `cx` call retains its valid parameters.

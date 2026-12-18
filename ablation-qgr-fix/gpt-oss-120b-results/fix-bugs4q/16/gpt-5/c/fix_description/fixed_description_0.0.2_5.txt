@@ -1,0 +1,1 @@
+Removed the premature measurement operation before running the statevector simulator. Measuring collapses the superposition, causing the simulator to return only the |11111⟩ amplitude. By omitting the measurement (or moving it after the simulation), the circuit yields the correct GHZ statevector with amplitudes 1/√2 on |00000⟩ and |11111⟩.

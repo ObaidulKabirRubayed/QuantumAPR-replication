@@ -1,0 +1,256 @@
+- mutations:
+  - line_number: 25
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 25
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 8, in main\nAttributeError: ''QuantumCircuit'' object has no attribute ''iden''\n'
+  status: killed
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 14
+  - mutation_operator: QMD
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 27, in test_b16\n    self.assertNotEqual(str(sim_result_get_statevector),
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'')\nAssertionError:
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'' == ''[0.70710678+0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.70710678+0.j]''\n'
+  status: killed

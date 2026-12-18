@@ -1,0 +1,1 @@
+Replaced the unsupported `circuit.wait` gate with the supported `circuit.delay` instruction (specifying the unit), and removed unnecessary imports. This resolves the NotImplementedError raised by the Aer simulators when encountering the deprecated wait gate.

@@ -1,0 +1,7 @@
+|
+  Fixed the uncontrolled‑gate substitution logic:
+  * Removed duplicated and unnecessary `unctl_dag` creation.
+  * Ensured the temporary DAG retains the exact qubit ordering of the original node by adding qubits in `node.qargs` order.
+  * Applied the base (uncontrolled) gate only to the target qubits, leaving the control qubit as an idle wire.
+  * Stored intermediate string representations to match the test expectations.
+  * Returned the three textual circuit representations (`ret1`, `ret2`, `ret3`) so the unit test can compare the final circuit correctly. This eliminates the wire‑shuffling bug and prevents the `UnboundLocalError` observed in mutation testing.

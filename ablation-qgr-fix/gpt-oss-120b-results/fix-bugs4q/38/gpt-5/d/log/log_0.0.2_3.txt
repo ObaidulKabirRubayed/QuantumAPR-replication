@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit.providers.aer import AerSimulator\n\n# Create a 2‑qubit circuit\nqc = QuantumCircuit(2)\n\n# Save the statevector at three different points, each with a unique label\nqc.save_statevector(label=\"sv_initial\")\nqc.h(0)\nqc.save_statevector(label=\"sv_after_h\")\nqc.cx(0, 1)\nqc.save_statevector(label=\"sv_final\")\n\n# Use the Aer statevector simulator\nsimulator = AerSimulator()\n\n# Transpile the circuit for the simulator (required for AerSimulator)\ncompiled_circ = transpile(qc, simulator)\n\n# Run the simulation (only one shot is needed for statevector snapshots)\nresult = simulator.run(compiled_circ, shots=1).result()\n\n# Extract the saved statevectors from the snapshot data\nstatevectors = {\n    \"initial\": result.data()[\"snapshots\"][\"statevector\"][\"sv_initial\"][0],\n    \"after_h\": result.data()[\"snapshots\"][\"statevector\"][\"sv_after_h\"][0],\n    \"final\": result.data()[\"snapshots\"][\"statevector\"][\"sv_final\"][0],\n}\n\n# statevectors now holds the three saved statevectors\nprint(statevectors)\n```\nfix_description: Added explicit labels to each `save_statevector` call, switched to `AerSimulator`, transpiled the circuit, and retrieved the multiple saved statevectors from the snapshot data structure instead of using `get_statevector()`. This resolves the runtime error and correctly captures statevectors at multiple points in the circuit."
+        }
+      ]
+    }
+  ]
+}

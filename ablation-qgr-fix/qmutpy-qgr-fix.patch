@@ -1,0 +1,68 @@
+diff --git a/mutpy/operators/qgates.py b/mutpy/operators/qgates.py
+index 8f7d1a0..d7a2a69 100644
+--- a/mutpy/operators/qgates.py
++++ b/mutpy/operators/qgates.py
+@@ -1117,23 +1117,45 @@ class QuantumGateReplacement(MutationOperator):
+             len([arg for arg in signature(f2).parameters.values() if arg.default is arg.empty])
+ 
+     def equivalent_gates(self, discard_named_args=True):
+-        existing_gate_names = ['ch', 'cp', 'cx', 'cy', 'cz', 'crx', 'cry', 'crz', 'ccx', 'cswap',
+-                                'csx', 'cu', 'cu1', 'cu3', 'dcx', 'h', 'i', 'id', 'iden', 'iswap',
+-                                'ms', 'p', 'r', 'rx', 'rxx', 'ry', 'ryy', 'rz', 'rzx', 'rzz', 's',
+-                                'sdg', 'swap', 'sx', 'x', 'y', 'z', 't', 'tdg', 'u', 'u1', 'u2',
+-                                'u3']
+-        gate_functions = [o for o in getmembers(QuantumCircuit) if isfunction(o[1]) and o[0] in existing_gate_names]
+-        gate_to_gate = { g: set() for g in existing_gate_names }
+-        done = set()
+-        for gate, func in gate_functions:
+-            for gate_, func_ in gate_functions:
+-                if gate == gate_:
+-                    continue
+-                if self.compare_gate_functions(func, func_, discard_named_args):
+-                    gate_to_gate[gate].add(gate_)
+-                    gate_to_gate[gate_].add(gate_)
+-                    done.add(gate)
+-                    done.add(gate_)
++        # existing_gate_names = ['ch', 'cp', 'cx', 'cy', 'cz', 'crx', 'cry', 'crz', 'ccx', 'cswap',
++        #                         'csx', 'cu', 'cu1', 'cu3', 'dcx', 'h', 'i', 'id', 'iden', 'iswap',
++        #                         'ms', 'p', 'r', 'rx', 'rxx', 'ry', 'ryy', 'rz', 'rzx', 'rzz', 's',
++        #                         'sdg', 'swap', 'sx', 'x', 'y', 'z', 't', 'tdg', 'u', 'u1', 'u2',
++        #                         'u3']
++        # gate_functions = [o for o in getmembers(QuantumCircuit) if isfunction(o[1]) and o[0] in existing_gate_names]
++        # gate_to_gate = { g: set() for g in existing_gate_names }
++        # done = set()
++        # for gate, func in gate_functions:
++        #     for gate_, func_ in gate_functions:
++        #         if gate == gate_:
++        #             continue
++        #         if self.compare_gate_functions(func, func_, discard_named_args):
++        #             gate_to_gate[gate].add(gate_)
++        #             gate_to_gate[gate_].add(gate_)
++        #             done.add(gate)
++        #             done.add(gate_)
++        # return gate_to_gate
++        buckets = {
++            (1, 0): ['h', 'x', 'y', 'z', 's', 'sdg', 't', 'tdg', 'sx', 'i', 'id', 'iden'],
++            (1, 1): ['rx', 'ry', 'rz', 'p', 'u1'],
++            (1, 2): ['r', 'u2'],
++            (1, 3): ['u', 'u3'],
++            (2, 0): ['cx', 'cy', 'cz', 'ch', 'csx', 'swap', 'iswap', 'dcx'],
++            (2, 1): ['crx', 'cry', 'crz', 'cp', 'cu1', 'rxx', 'ryy', 'rzz', 'rzx'],
++            (3, 0): ['ccx', 'cswap'],
++        }
++        gate_to_bucket = {}
++        for bucket, gates in buckets.items():
++            for g in gates:
++                gate_to_bucket[g] = bucket
++        existing_gate_names = list(gate_to_bucket.keys())
++        gate_to_gate = {g: set() for g in existing_gate_names}
++        for gate in existing_gate_names:
++            bucket = gate_to_bucket[gate]
++            gate_to_gate[gate].add(gate)  
++            for other in buckets[bucket]:
++                if other != gate:
++                    gate_to_gate[gate].add(other)
+         return gate_to_gate
+     
+         
+\ No newline at end of file

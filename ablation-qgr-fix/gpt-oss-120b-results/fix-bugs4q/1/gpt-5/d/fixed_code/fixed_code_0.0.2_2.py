@@ -1,0 +1,7 @@
+from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(3)
+qc.cx(0, 1, label='Label', ctrl_state=0)
+# Removed unsupported parameters for ccx (Toffoli) gate
+qc.ccx(0, 1, 2)
+

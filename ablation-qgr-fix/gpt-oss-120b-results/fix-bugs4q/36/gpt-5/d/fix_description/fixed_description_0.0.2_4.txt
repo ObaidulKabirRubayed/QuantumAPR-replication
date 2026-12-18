@@ -1,0 +1,1 @@
+Replaced the deprecated `circuit.wait` gate with the supported `circuit.delay` gate (specifying the delay duration and unit). The original `wait` gate has no decomposition rules in recent Qiskit versions, causing a `NotImplementedError`. Using `delay` achieves the same temporal pause while being compatible with simulators. All unnecessary imports were removed for clarity.

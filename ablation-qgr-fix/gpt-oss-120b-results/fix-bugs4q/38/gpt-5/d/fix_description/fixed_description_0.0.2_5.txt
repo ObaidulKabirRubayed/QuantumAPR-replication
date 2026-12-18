@@ -1,0 +1,1 @@
+Replaced the problematic wildcard imports with explicit imports and used `AerSimulator` (the correct backend for state‑vector snapshots). Added labels to each `save_statevector` call and accessed the snapshots from the result object, which resolves the runtime error that occurred at the `execute` step.

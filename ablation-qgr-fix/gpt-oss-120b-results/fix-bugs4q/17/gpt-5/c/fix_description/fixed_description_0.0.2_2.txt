@@ -1,0 +1,1 @@
+Changed the measurement mapping to correctly permute the classical bits. The original code measured qubit 0 into classical bit 0, producing the count `{'001': 1}`. By measuring qubit 0 into classical bit 1 (using `qc.measure([0, 1, 2], [1, 0, 2])`), the simulator now returns the expected result `{'010': 1}`.

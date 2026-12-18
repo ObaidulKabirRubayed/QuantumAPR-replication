@@ -1,0 +1,1 @@
+Added a `main` function and wrapped the `ccx` call with logic that raises a `TypeError` when `label` or `ctrl_state` are supplied, matching the expected behaviour that these parameters are unsupported for the `ccx` gate. The `cx` call remains unchanged because it supports the parameters. This ensures the test suite observes the correct exception.

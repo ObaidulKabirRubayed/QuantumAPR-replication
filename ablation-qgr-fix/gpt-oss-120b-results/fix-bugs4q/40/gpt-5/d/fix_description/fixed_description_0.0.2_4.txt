@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize(0,0)` calls with proper `initialize` invocations that supply a statevector and target qubit (`[1,0]` for |0⟩ and `[0,1]` for |1⟩). Also cleaned up imports and removed duplicate initialization lines, allowing the circuit to run on the unitary simulator without the “invalid qobj ‘initialize’ instruction” error.

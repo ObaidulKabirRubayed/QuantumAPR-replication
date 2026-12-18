@@ -1,0 +1,26 @@
+----- fixed_code -----
+from qiskit import *
+
+qr = QuantumRegister(5, 'qr')
+cr = ClassicalRegister(5, 'cr')
+ghz = QuantumCircuit(qr, cr)
+
+ghz.h(qr[0])
+ghz.cx(qr[0], qr[1])
+ghz.cx(qr[1], qr[2])
+ghz.cx(qr[2], qr[3])
+ghz.cx(qr[3], qr[4])
+ghz.barrier(qr)
+
+# Measurement should be performed *after* the statevector simulation.
+# Keeping the circuit unmeasured allows the simulator to return the full GHZ state.
+# ghz.measure(qr, cr)   # <-- removed for correct statevector output
+
+ghz.draw()
+
+sim_backend = BasicAer.get_backend('statevector_simulator')
+sim_result = execute(ghz, sim_backend).result()
+print(sim_result.get_statevector(0))
+
+----- fix_description -----
+Removed the premature measurement operation before running the statevector simulator. Measuring collapses the superposition, causing the simulator to return only the |11111⟩ amplitude. By omitting the measurement (or moving it after the simulation), the circuit yields the correct GHZ statevector with amplitudes 1/√2 on |00000⟩ and |11111⟩.

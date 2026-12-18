@@ -1,0 +1,99 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 12.5
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_1 ''
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.03389334678649902
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.01716470718383789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.043253421783447266
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.03487443923950195
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.02741861343383789
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.026841163635253906
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 5
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.026523113250732422
+- exception_traceback: "Traceback (most recent call last):\n  File \"/src/bugs4q/1/test_b1.py\"\
+    , line 9, in test_b1\n    main()\nAssertionError: Exception not raised\n"
+  killer: test_b1 (test_b1.Test)
+  module: *id001
+  mutations:
+  - lineno: 6
+    operator: QGR
+  number: 8
+  status: killed
+  tests_run: 1
+  time: 0.029885530471801758
+number_of_tests: 1
+targets:
+- buggy_1.py
+tests:
+- name: test_b1
+  target: null
+  time: 0.003427743911743164
+time_stats:
+  create_mutant_module: 0.013360261917114258
+  create_target_ast: 0.008600950241088867
+  mutate_module: 0.9425380229949951
+  run_tests_with_mutant: 0.2545816898345947
+total_time: 0.967465877532959

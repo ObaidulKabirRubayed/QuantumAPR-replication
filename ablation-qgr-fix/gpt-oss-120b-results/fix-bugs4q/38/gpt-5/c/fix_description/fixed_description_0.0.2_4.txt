@@ -1,0 +1,1 @@
+Added unique labels to each `save_statevector` call to avoid the duplicate‑key error. Retrieved the saved statevectors from the result's snapshot dictionary instead of using `result.get_statevector()`, which only works when a single statevector is stored. This resolves the execution error and allows access to all intermediate statevectors.

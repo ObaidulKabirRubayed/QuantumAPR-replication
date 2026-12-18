@@ -1,0 +1,1 @@
+Removed the measurement operation (and the classical register) that collapsed the GHZ state to a basis state before simulation. By omitting measurement and returning the statevector directly from the statevector simulator, the circuit now yields the correct superposition |00000⟩ + |11111⟩ with amplitudes 0.70710678, matching the expected result.

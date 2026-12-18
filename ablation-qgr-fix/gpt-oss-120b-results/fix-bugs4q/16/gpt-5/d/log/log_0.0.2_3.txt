@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\n# Create quantum and classical registers\nqr = QuantumRegister(5, 'qr')\ncr = ClassicalRegister(5, 'cr')\nghz = QuantumCircuit(qr, cr)\n\n# Build GHZ state\nghz.h(qr[0])\nghz.cx(qr[0], qr[1])\nghz.cx(qr[1], qr[2])\nghz.cx(qr[2], qr[3])\nghz.cx(qr[3], qr[4])\n\n# (Optional) visual separator – does not affect the state\nghz.barrier(qr)\n\n# NOTE: Do NOT add measurement before obtaining the statevector.\n# Measurement collapses the quantum state, giving an incorrect result.\n# ghz.measure(qr, cr)   # <-- removed\n\n# Simulate the circuit using the statevector simulator\nsim_backend = Aer.get_backend('statevector_simulator')\nsim_result = execute(ghz, sim_backend).result()\n\n# Retrieve and print the statevector\nstatevector = sim_result.get_statevector()\nprint(statevector)\n```\nfix_description: Removed the measurement operation before running the statevector simulation because measuring collapses the quantum state, causing the GHZ circuit to return a classical basis state instead of the intended superposition. The corrected code now builds the GHZ state, simulates it with the statevector simulator, and prints the correct GHZ statevector. Additionally, imports were refined and the simulator backend updated to `Aer.get_backend`."
+        }
+      ]
+    }
+  ]
+}

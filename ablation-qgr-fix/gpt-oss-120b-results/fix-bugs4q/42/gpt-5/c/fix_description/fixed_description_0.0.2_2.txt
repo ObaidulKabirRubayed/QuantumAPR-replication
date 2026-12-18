@@ -1,0 +1,1 @@
+Replaced the nonexistent `Result.get_data` call with the correct `Result.get_counts` method. The code now retrieves the measurement counts dictionary, safely accesses the `'1000'` and `'1100'` keys using `dict.get`, and updates the accumulated counters accordingly. This resolves the `AttributeError` and allows the script to run and report results as intended.

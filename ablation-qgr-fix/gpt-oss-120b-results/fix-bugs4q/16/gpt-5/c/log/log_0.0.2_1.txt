@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, BasicAer, execute\n\ndef main():\n    # Create quantum and classical registers\n    qr = QuantumRegister(5, 'qr')\n    cr = ClassicalRegister(5, 'cr')\n    ghz = QuantumCircuit(qr, cr)\n\n    # Prepare GHZ state\n    ghz.h(qr[0])\n    ghz.cx(qr[0], qr[1])\n    ghz.cx(qr[1], qr[2])\n    ghz.cx(qr[2], qr[3])\n    ghz.cx(qr[3], qr[4])\n    ghz.barrier(qr)\n\n    # Do NOT measure before extracting the statevector.\n    # Measurement collapses the superposition and yields the wrong result.\n    # The statevector should be obtained directly from the circuit that\n    # contains only the unitary operations preparing the GHZ state.\n\n    sim_backend = BasicAer.get_backend('statevector_simulator')\n    sim_result = execute(ghz, sim_backend).result()\n    return sim_result.get_statevector(0)\n\nif __name__ == \"__main__\":\n    # When run as a script, print the GHZ statevector\n    print(main())\n```\nfix_description: Removed the measurement operation that collapsed the GHZ superposition before running the statevector simulator and wrapped the circuit in a `main()` function that returns the statevector. This restores the correct GHZ state `[0.70710678+0.j, ..., 0.70710678+0.j]` as expected by the tests."
+        }
+      ]
+    }
+  ]
+}

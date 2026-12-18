@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, Aer, execute\n\nn = 3\nq = QuantumRegister(n, name=\"q\")\nc = ClassicalRegister(n, name=\"c\")\nqc = QuantumCircuit(q, c, name=\"circuit\")\n\n# Apply X gate to qubit 0\nqc.x(0)\n\n# Measure with a specific permutation:\n#   qubit 0 -> classical bit 1\n#   qubit 1 -> classical bit 0\n#   qubit 2 -> classical bit 2\nqc.measure(q[0], c[1])\nqc.measure(q[1], c[0])\nqc.measure(q[2], c[2])\n\n# Run on the statevector‑based QasmSimulator\nbackend_opts = {\"method\": \"statevector\"}\nresult = execute([qc], Aer.get_backend(\"qasm_simulator\"),\n                 backend_options=backend_opts, shots=1).result()\nprint(\"counts = \" + str(result.get_counts()))\n```\nfix_description: Replaced the single `measure` call with explicit per‑qubit measurements to correctly map each quantum bit to the intended classical bit. This resolves the issue where the QasmSimulator ignored the order of the lists, ensuring the output reflects the specified permutation (producing `{'010': 1}` as expected)."
+        }
+      ]
+    }
+  ]
+}

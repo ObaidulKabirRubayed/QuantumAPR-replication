@@ -1,0 +1,1 @@
+Replaced the incorrect `qc.initialize(0,0)` calls (which caused a “params is incorrect length” error) with proper state preparation using `reset` and an `x` gate to set qubit 1 to |1⟩ while leaving qubit 0 in |0⟩. Also cleaned up duplicate initialization lines and used the correct backend execution pattern (`backend.run(qobj)`) for the unitary simulator.

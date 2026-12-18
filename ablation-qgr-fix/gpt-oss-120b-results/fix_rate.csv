@@ -1,0 +1,19 @@
+bug_id,bug_type,prompt_type,fixed_at_least_once,fixed_all_five_times,try_1,try_2,try_3,try_4,try_5,num_successes
+1,Throw Exceptions,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,fail,ok,ok,ok,fail,ok,4
+7,Output Wrong,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+13,Throw Exceptions,C,ok,ok,ok,ok,ok,ok,ok,5
+,,D,ok,ok,ok,ok,ok,ok,ok,5
+16,Output Wrong,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+17,Output Wrong,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+36,Throw Exceptions,C,ok,fail,ok,ok,ok,fail,ok,4
+,,D,ok,ok,ok,ok,ok,ok,ok,5
+38,Throw Exceptions,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+40,Throw Exceptions,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,fail,fail,fail,fail,fail,fail,fail,0
+42,Throw Exceptions,C,fail,fail,fail,fail,fail,fail,fail,0
+,,D,ok,fail,ok,fail,fail,ok,fail,2

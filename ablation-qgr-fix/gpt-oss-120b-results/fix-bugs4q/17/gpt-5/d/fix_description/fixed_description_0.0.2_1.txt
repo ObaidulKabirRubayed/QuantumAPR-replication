@@ -1,0 +1,1 @@
+Replaced the single `qc.measure([1, 0, 2], [1, 0, 2])` call with explicit per‑qubit measurements using a loop. This guarantees that each qubit is measured into the intended classical bit, fixing the simulator’s incorrect handling of list‑based (permuted) measurements and producing the expected count `{'010': 1}`.

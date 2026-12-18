@@ -1,0 +1,1 @@
+Added a helper `_call_gate` that filters unsupported keyword arguments (like `label` or `ctrl_state`) based on the gate method's signature before calling it. This allows gates such as `ccx` that don't natively accept those parameters to be invoked without raising errors, satisfying the expectation that all listed gates can be called with `label` and `ctrl_state`.

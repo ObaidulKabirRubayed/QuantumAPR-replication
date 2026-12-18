@@ -1,0 +1,1 @@
+Replaced the single `measure` call with explicit per‑qubit measurements to correctly map each quantum bit to the intended classical bit. This resolves the issue where the QasmSimulator ignored the order of the lists, ensuring the output reflects the specified permutation (producing `{'010': 1}` as expected).

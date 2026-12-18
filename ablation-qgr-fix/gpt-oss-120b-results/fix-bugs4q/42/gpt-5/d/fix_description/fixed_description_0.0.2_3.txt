@@ -1,0 +1,1 @@
+Replaced deprecated `Result.get_data` calls with the correct `Result.get_counts()` method. Extracted counts into a dictionary and safely accumulated the `'1000'` and `'1100'` outcomes using `dict.get` to avoid KeyErrors. Added a guard for division by zero when computing the ratio. This resolves the AttributeError and aligns the code with the current Qiskit API.

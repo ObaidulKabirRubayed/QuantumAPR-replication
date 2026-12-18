@@ -1,0 +1,1 @@
+Removed measurement operations (which collapse the quantum state) and the unnecessary classical register, switched to the Aer backend, and wrapped the logic in a `main()` function that returns the statevector. This produces the correct GHZ statevector `[0.7071… , 0, … , 0.7071]` as expected.

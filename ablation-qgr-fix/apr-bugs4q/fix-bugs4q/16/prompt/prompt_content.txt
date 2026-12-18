@@ -1,0 +1,358 @@
+# Buggy Code
+``` 
+from qiskit import *
+
+qr = QuantumRegister(5,'qr')
+cr = ClassicalRegister(5, 'cr')
+ghz = QuantumCircuit(qr, cr)
+
+ghz.h(qr[0])
+ghz.cx(qr[0],qr[1])
+ghz.cx(qr[1],qr[2])
+ghz.cx(qr[2],qr[3])
+ghz.cx(qr[3],qr[4])
+ghz.barrier(qr)
+ghz.measure(qr,cr)
+ghz.draw()
+
+sim_backend = BasicAer.get_backend('statevector_simulator')
+sim_result = execute(ghz, sim_backend).result()
+print(sim_result.get_statevector(0))
+```
+
+
+# Bug Description
+```
+Statevector simulator gives incorrect result for ghz
+```
+
+
+# Expected Behavior 
+```
+array([0.70710678+0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.        +0.j,
+       0.        +0.j, 0.        +0.j, 0.        +0.j, 0.70710678+0.j])
+```
+
+
+# Test Code
+```
+import unittest
+from qiskit import *
+
+class Test(unittest.TestCase):
+    def test_b16(self):
+        
+        qr = QuantumRegister(5,'qr')
+        cr = ClassicalRegister(5, 'cr')
+        ghz = QuantumCircuit(qr, cr)
+
+        ghz.h(qr[0])
+        ghz.cx(qr[0],qr[1])
+        ghz.cx(qr[1],qr[2])
+        ghz.cx(qr[2],qr[3])
+        ghz.cx(qr[3],qr[4])
+        ghz.barrier(qr)
+        ghz.measure(qr,cr)
+        ghz.draw()
+
+        sim_backend = BasicAer.get_backend('statevector_simulator')
+        sim_result = execute(ghz, sim_backend).result()
+        print(sim_result.get_statevector(0))
+        
+
+        self.assertEqual(str(sim_result.get_statevector(0)),'[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]')
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[''])
+```
+
+
+# Current Result
+```
+[0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j
+ 0.+0.j 1.+0.j]
+F
+======================================================================
+FAIL: test_b16 (__main__.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/mutate-bugs4q/../original-bugs4q/16/test_b16.py", line 25, in test_b16
+    self.assertEqual(str(sim_result.get_statevector(0)),'[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]')
+AssertionError: '[0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0[183 chars]0.j]' != '[0.70710678+0.j 0.        +0.j 0.        +0.[447 chars]0.j]'
+Diff is 741 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.606s
+
+FAILED (failures=1)
+```
+
+
+# Mutation Analysis Result
+```
+- mutations:
+  - line_number: 25
+  - mutation_operator: COI
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 25
+  - mutation_operator: ROR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGD
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 8, in test_b16\n    sim_result_get_statevector = main()\n  File "buggy_16",
+    line 8, in main\nAttributeError: ''QuantumCircuit'' object has no attribute ''iden''\n'
+  status: killed
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 8
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 9
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 10
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 11
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 12
+  - mutation_operator: QGR
+  exception_traceback: ''
+  status: survived
+- mutations:
+  - line_number: 14
+  - mutation_operator: QMD
+  exception_traceback: 'Traceback (most recent call last):\n  File "/src/bugs4q/16/test_b16.py",
+    line 27, in test_b16\n    self.assertNotEqual(str(sim_result_get_statevector),
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'')\nAssertionError:
+    ''[0.70710678+0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.70710678+0.j]'' == ''[0.70710678+0.j
+    0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j
+    0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n
+    0.        +0.j 0.        +0.j 0.        +0.j 0.        +0.j\n 0.        +0.j 0.        +0.j
+    0.        +0.j 0.70710678+0.j]''\n'
+  status: killed
+```

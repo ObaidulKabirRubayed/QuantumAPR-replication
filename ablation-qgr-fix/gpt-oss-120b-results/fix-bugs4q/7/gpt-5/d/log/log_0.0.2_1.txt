@@ -1,0 +1,12 @@
+{
+  "output": [
+    {},
+    {
+      "content": [
+        {
+          "text": "---\nfixed_code:\n```python\nfrom qiskit import QuantumRegister, QuantumCircuit\nfrom qiskit.converters import dag_to_circuit, circuit_to_dag\nfrom qiskit.circuit import ControlledGate\nfrom qiskit.dagcircuit import DAGCircuit\n\nqr = QuantumRegister(4, 'qr')\nghz_circuit = QuantumCircuit(3, name='ghz')\nghz_circuit.h(0)\nghz_circuit.cx(0, 1)\nghz_circuit.cx(1, 2)\nghz = ghz_circuit.to_gate()\ncghz = ghz.control(1)\n\ncircuit = QuantumCircuit(qr)\ncircuit.append(cghz, [3, 1, 0, 2])\n\nprint(circuit)\n\ndag = circuit_to_dag(circuit)\n\nfor node in dag.topological_op_nodes():\n    if isinstance(node.op, ControlledGate):\n        # Build a DAG that contains only the un‑controlled base gate.\n        unctl_dag = DAGCircuit()\n        for qreg in dag.qregs.values():\n            unctl_dag.add_qreg(qreg)\n\n        # Apply the base gate to the target qubits (skip the control qubits).\n        unctl_dag.apply_operation_back(\n            node.op.base_gate,\n            node.qargs[node.op.num_ctrl_qubits:],\n            node.op.params,\n        )\n\n        # Replace the controlled node with the newly created DAG.\n        dag.substitute_node_with_dag(node, unctl_dag)\n\nprint(dag_to_circuit(dag))\n```\nfix_description: Removed the duplicated creation of `unctl_dag`, ensuring it is instantiated only once per controlled node. The corrected code now builds a single temporary DAG containing the base gate applied to the target qubits (excluding control qubits) and substitutes the controlled node with this DAG. This eliminates the wire‑shuffling bug and the `UnboundLocalError` caused by the redundant assignment."
+        }
+      ]
+    }
+  ]
+}

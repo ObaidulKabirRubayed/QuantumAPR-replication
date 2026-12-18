@@ -1,0 +1,1 @@
+Replaced the invalid `result.get_data(... )` call with the correct `result.get_counts(qc)` method to obtain measurement counts. Added safe dictionary access using `.get(key, 0)` to avoid KeyError for missing outcomes and included a guard against division by zero when computing the ratio `p`. Updated imports for clarity.

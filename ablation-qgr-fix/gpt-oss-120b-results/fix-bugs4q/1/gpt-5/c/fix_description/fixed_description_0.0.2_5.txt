@@ -1,0 +1,1 @@
+Removed unsupported `label` and `ctrl_state` keyword arguments from the `ccx` (Toffoli) gate call, which does not accept them, while keeping the valid `label` argument for the `cx` gate. This prevents the `TypeError` and allows the circuit to be built correctly.

@@ -1,0 +1,1 @@
+Converted the nested `inner_level` circuit to a gate with `to_gate()` before appending it to `outer_level`. Then converted `outer_level` itself to a gate, allowing `.control()` to be called without needing to decompose the circuit first. This resolves the `QiskitError` caused by trying to control a circuit that contains non‑gate sub‑circuits.

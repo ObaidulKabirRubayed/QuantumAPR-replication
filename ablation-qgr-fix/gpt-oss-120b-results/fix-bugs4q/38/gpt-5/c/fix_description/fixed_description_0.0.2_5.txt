@@ -1,0 +1,1 @@
+Added unique `label` arguments to each `save_statevector` call to avoid the duplicate‑key error, switched to explicit imports, and accessed the multiple saved statevectors through the snapshot dictionary returned by the Aer result. This allows storing and retrieving statevectors at several circuit locations without runtime errors.

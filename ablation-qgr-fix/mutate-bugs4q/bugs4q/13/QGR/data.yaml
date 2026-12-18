@@ -1,0 +1,128 @@
+coverage:
+  all_nodes: 0
+  covered_nodes: 0
+mutation_score: 0.0
+mutations:
+- exception_traceback: null
+  killer: null
+  module: &id001 python/module:buggy_13 ''
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 1
+  status: survived
+  tests_run: 1
+  time: 0.033998966217041016
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 2
+  status: survived
+  tests_run: 1
+  time: 0.017064809799194336
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 3
+  status: survived
+  tests_run: 1
+  time: 0.02856898307800293
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 4
+  status: survived
+  tests_run: 1
+  time: 0.031439781188964844
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 5
+  status: survived
+  tests_run: 1
+  time: 0.02942824363708496
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 6
+  status: survived
+  tests_run: 1
+  time: 0.028345346450805664
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 7
+  status: survived
+  tests_run: 1
+  time: 0.026873350143432617
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 8
+  status: survived
+  tests_run: 1
+  time: 0.029206037521362305
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 9
+  status: survived
+  tests_run: 1
+  time: 0.03324270248413086
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 10
+  status: survived
+  tests_run: 1
+  time: 0.01809525489807129
+- exception_traceback: null
+  killer: null
+  module: *id001
+  mutations:
+  - lineno: 8
+    operator: QGR
+  number: 11
+  status: survived
+  tests_run: 1
+  time: 0.027936697006225586
+number_of_tests: 1
+targets:
+- buggy_13.py
+tests:
+- name: test_b13
+  target: null
+  time: 0.007262468338012695
+time_stats:
+  create_mutant_module: 0.018006324768066406
+  create_target_ast: 0.0075588226318359375
+  mutate_module: 1.6759765148162842
+  run_tests_with_mutant: 0.3213164806365967
+total_time: 1.7079856395721436

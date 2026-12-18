@@ -1,0 +1,1 @@
+Added a dynamic wrapper for the listed quantum‑gate methods that filters out unsupported keyword arguments (like ``label`` and ``ctrl_state``). This lets the code call these gates with those keywords without raising a TypeError, matching the expected behavior.

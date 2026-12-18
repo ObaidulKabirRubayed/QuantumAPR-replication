@@ -1,0 +1,1 @@
+Replaced the removed `circuit.wait` method with the current `circuit.delay` operation, which provides the intended wait functionality. Updated imports to include only necessary Qiskit components. This resolves the AttributeError and allows the circuit to execute correctly on the statevector simulator.
